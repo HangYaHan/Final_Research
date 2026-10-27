@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Raw and large data (external junction)
+data/raw/
+data/interim/
+data/processed/toy/*.png
+data/**/checkpoints/
+data/**/weights/
+data/legacy_results/dye_camera/More_iterator/
+
+# Model artifacts
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+*.pkl
+*.joblib
+*.tflite
+*.pb
+
+# Archives
+*.7z
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Logs / temp
+*.log
+*.tmp
+tmp/
+
+# LaTeX build outputs
+*.aux
+*.bbl
+*.blg
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+
+# Keep these tracked
+!data/processed/
+!data/legacy_results/**/*.csv
+!results/metrics.json
+!docs/refs/**/*.pdf
+!MainText/**/*.pdf

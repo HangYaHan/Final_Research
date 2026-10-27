@@ -1,0 +1,14 @@
+new_id,old_id,title,status,notes
+R01,20,ams OSRAM TCS3448 Data Sheet,existing,Existing metadata id 20
+R02,21,ams OSRAM TCS3448 Evaluation Kit documentation,new,TODO local PDF
+R03,22,CIE 018:2019 The Basis of Physical Photometry,new,TODO metadata; standard may require institutional access
+R04,19,CIE 015:2018 Colorimetry,existing,Existing metadata id 19
+R05,23,NIST Radiometry and Photometry references,new,TODO reading card
+R06,24,Ocean Insight Integration Time and Scans to Average,new,TODO reading card
+R07,25,Lin and Finlayson 2020 Physically Plausible Spectral Reconstruction,new,TODO local PDF
+R08,26,2022 Quadcolor Weighted PCA,new,TODO local PDF
+R09,27,Jolliffe and Cadima 2016 PCA review,new,TODO local PDF
+R10,28,Halko et al. 2011 Randomized Matrix Decompositions,new,TODO local PDF
+R11,29,Golub and Van Loan Matrix Computations,new,Book index only
+R12,30,Hansen Discrete Inverse Problems,new,Book index only
+R13,31,Candes et al. 2006 Robust Uncertainty Principles,new,TODO local PDF
