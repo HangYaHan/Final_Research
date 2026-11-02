@@ -1,8 +1,8 @@
 # C0 数据与评价约定
 
-版本：v0.1 草案
-日期：2026-10-27
-状态：采集前冻结中；HPCS-320 状态待确认。
+版本：v1.0 已冻结
+日期：2026-10-28
+状态：C0 已冻结；G0 2026-11-02 数据已归档并完成审计，严格 C0 状态为 `conditional`。
 适用范围：所有新采集数据；旧数据不适用。
 配套计划：`docs/notes/experiments/EXPERIMENT_PLAN.md`
 
@@ -11,7 +11,7 @@
 C0 不是实验包，不产生论文结论。它冻结：
 
 1. 我们恢复的物理量是什么、单位是什么；
-2. 每帧数据必须带哪些 metadata；
+2. 每样本数据必须带哪些 metadata；
 3. 什么数据算合格、什么必须剔除；
 4. 训练/验证/测试如何隔离；
 5. 指标如何定义、如何报告；
@@ -19,9 +19,8 @@ C0 不是实验包，不产生论文结论。它冻结：
 
 规则：
 
-- C0 未冻结，不启动 E1。
-- G0 未通过，不启动 E1。
-- HPCS-320 状态未确认前：`absolute_spd_allowed=false`、`lux_allowed=false`。
+- C0 已冻结（v1.0）；G0 未通过，不启动 E1。
+- HPCS-320 绝对量按厂家校准与一级照度准确度使用；不是独立溯源。`absolute_spd_allowed=true`，但论文必须注明依据和几何。
 - 旧数据不进入本约定；旧结果不引用为 current。
 
 ## 1. 量与单位
@@ -39,8 +38,8 @@ C0 不是实验包，不产生论文结论。它冻结：
 ### 1.1 两种任务
 
 - **shape_target**：只评价光谱形状；必须声明归一化方式（峰值、面积、L2 等）。
-- **absolute_target**：评价绝对 SPD；必须保存可溯源的辐射度尺度。只有 HPCS-320 绝对标定合格时才启用。
-- **Lux**：只有绝对 SPD 或独立绝对照度标定合格时才报告。
+- **absolute_target**：评价绝对 SPD；按 HPCS-320 厂家绝对校准使用，注明“厂家校准、未独立验证”。
+- **Lux**：可用 HPCS-320 的照度输出；必须绑定测量几何，并注明厂家一级准确度 ±4% 读数 ±1 个读数。
 
 ### 1.2 禁止
 
@@ -50,24 +49,32 @@ C0 不是实验包，不产生论文结论。它冻结：
 
 ## 2. 参考仪、光源与几何
 
-### 2.1 HPCS-320 状态（待确认）
+### 2.1 HPCS-320 状态（厂家校准，未独立验证）
 
-必须记录：
+已记录（详见 `src/C0/HPCS320/README.md`）：
 
-- 型号、序列号、校准日期；
-- 导出纵坐标单位：W/nm、W/(m²·nm)、相对 SPD 或其他；
-- 是否绝对辐照度标定；
-- 是否有独立照度/Lux 标定；
-- 波长范围、采样间隔、分辨率/带宽；
-- 测量几何：距离、孔径、入射角、光斑大小；
-- 导出文件格式与版本。
+- 型号：HPCS-320 精华版；系统版本 1.38.3；
+- 波长范围 380–780 nm；样例间隔 1 nm；光谱带宽 FWHM 4 nm；
+- 波长准确度 ±0.5 nm；照度准确度一级（±4% 读数 ±1 个读数）；
+- 样例单位 `[mW/m2/nm]`；手册称 P(λ) 为相对光谱功率分布，需在论文中说明；
+- 样例日期 2026-09-16，积分时间 15 ms，暗信号 3136，峰值信号 52615。
 
-在确认前：
+绝对量使用前提：
+
+- 使用 HPCS-320 的绝对光谱/照度输出；
+- 每次测量记录几何照片 + 备注；
+- 论文注明“厂家校准、未独立溯源”，不写成独立绝对标定；
+- 序列号、校准日期暂缺时写 `unknown`。
+
+当前状态：
 
 ```yaml
-reference_status: pending
-absolute_spd_allowed: false
-lux_allowed: false
+reference_status: manufacturer_calibrated
+relative_spd_allowed: true
+absolute_spd_allowed: true
+absolute_spd_verified: false
+lux_allowed: true
+lux_basis: manufacturer_class_1_plus_geometry
 ```
 
 ### 2.2 单色仪
@@ -91,18 +98,37 @@ lux_allowed: false
 
 功率计读数 W 不等于 W/(m²·nm)；转换成光谱辐照度需要面积、带宽和几何。
 
+### 2.4 TCS3448 余弦矫正器
+
+TCS3448 已加装余弦矫正器，参数暂记 `unknown`：
+
+```yaml
+modification: cosine_corrector
+model: unknown
+thickness_mm: unknown
+distance_mm: unknown
+aperture_change: unknown
+install_date: unknown
+```
+
+- 厂商 irradiance responsivity 和旧 A 不能直接作为本机响应。
+- E1 只评价线性、曝光、增益、暗场和噪声。
+- E2 必须重新标定 A，并记录矫正器与几何。
+- 绝对 SPD/Lux 不能用旧 A 推导。
+
 ## 3. 波长网格与 A 的约定
 
 ### 3.1 默认网格
 
-建议先锁定：
+C0 冻结：
 
-- 分析区间：380–780 nm；
-- 分析步长：1 nm（仅表示网格，不表示真实分辨率）；
-- 单色仪扫描：按实际需要，可 380–900 nm、step 2 nm，但必须注明；
-- 重采样：在物理单位下积分/重采样，避免插值后总能量失真。
+- 原始保存：380–780 nm，1 nm；
+- 主指标计算：400–780 nm，1 nm；
+- 380–400 nm 保留但不进入主指标，单独标注低信噪/短波异常；
+- 单色仪扫描：380–900 nm、step 2 nm，用于观察带外响应；
+- 1 nm 是网格间隔，不是真实分辨率。
 
-最终网格在 C0 冻结时确认。
+若 400–410 nm 重复性差，可把主指标改为 410–780 nm，并在结果中注明。
 
 ### 3.2 A 的离散化
 
@@ -129,87 +155,72 @@ z ≈ A x + n
 
 ## 4. Metadata schema
 
-### 4.1 每帧必填
+### 4.1 每样本最小必填
 
 ```text
-sample_id, run_id, experiment_id,
-source_id, source_family, batch_id,
-wavelength_nm, reference_value, reference_unit,
-raw_channels, dark_channels,
-atime, astep, gain_nominal, gain_effective,
-integration_time_ms, saturation,
-measurement_geometry, acquisition_time,
-firmware_commit, script_commit,
-operator, qc_status, notes
+sample_id, run_id, timestamp, source,
+tcs_raw_file, hpcs_reference_file, dark_file,
+atime, astep, gain, integration_time_ms, saturation,
+geometry_note, geometry_photo, qc_status, notes
 ```
 
-### 4.2 YAML 模板
+可选字段：`source_family`、`batch_id`、`gain_effective`、`operator`、`firmware_commit`、`script_commit`、`tcs_timestamp`、`hpcs_timestamp`。
+
+### 4.2 文件分工
+
+- `meta.yaml`：run 级信息，如实验 ID、日期、操作者、仪器、默认几何。
+- `samples.csv`：一行一个样本，保存上表字段。
+- `qc.csv`：run 级 QC 汇总；样本级问题写 `samples.csv` 的 `qc_status` 和 `notes`。
+- 几何照片放 `geometry/`，文件名写进 `geometry_photo`。
+
+### 4.3 YAML 模板
 
 ```yaml
-sample_id: null
-run_id: null
 experiment_id: null
-source:
-  source_id: null
-  source_family: null
-  batch_id: null
-reference:
-  instrument: HPCS-320
-  value: null
-  unit: null
-  wavelength_nm: null
-  calibration_date: null
-sensor:
-  model: TCS3448
-  channels: []
-  atime: null
-  astep: null
-  gain_nominal: null
-  gain_effective: null
-  integration_time_ms: null
-  firmware_commit: null
-optics:
-  geometry: null
-  distance_mm: null
-  aperture: null
-  incidence_angle_deg: null
-acquisition:
-  time: null
-  operator: null
-  script_commit: null
-qc:
-  status: null
-  saturation: null
-  notes: null
+run_id: null
+date: null
+operator: null
+reference_instrument: HPCS-320
+sensor: TCS3448
+default_optics:
+  geometry_note: null
+  geometry_photo: null
+notes: null
 ```
 
-### 4.3 通道口径
+### 4.4 samples.csv 示例
+
+```csv
+sample_id,run_id,timestamp,source,tcs_raw_file,hpcs_reference_file,dark_file,atime,astep,gain,integration_time_ms,saturation,geometry_note,geometry_photo,qc_status,notes
+E1_20261029_001_s03,20261029_E1_001,2026-10-29T14:32:10+08:00,LED_mix_03,frames/E1_20261029_001_s03.csv,reference/E1_20261029_001_s03_ref.csv,dark/E1_20261029_001_s03_dark.csv,35,999,128,100.08,false,"同轴 300 mm，0°",geometry/20261029_001.jpg,ok,
+```
+
+### 4.5 通道口径
 
 - 官方 14-channel：11 spectral + clear + IR + flicker。
-- 当前重建若用 13 维，必须写清是哪 13 个、哪些仅辅助。
-- flicker 不作为独立光谱通道。
+- C0 冻结的重建 13 维：`F1, F2, FZ, F3, F4, FY, F5, FXL, F6, F7, F8, NIR, VIS`。
+- `VIS` 作为 clear 通道；`flicker` 不作为独立光谱通道。
+- 后续如与固件通道名不一致，以本列表和实际 CSV 列名对照表为准。
 
 ## 5. 目录与文件命名
 
 ### 5.1 原始数据根目录
 
 ```text
-D:\Data\Final_Research\raw\
-└─ <YYYYMMDD>_<experiment_id>_<run_id>\
-   ├─ meta.yaml
-   ├─ frames\
-   ├─ dark\
-   ├─ reference\
-   ├─ logs\
-   ├─ qc.csv
-   └─ checksums.sha256
+src/<experiment_id>/raw/<YYYYMMDD>_<run_id>/
+├─ meta.yaml
+├─ samples.csv
+├─ frames/
+├─ dark/
+├─ reference/
+├─ geometry/
+├─ logs/
+└─ qc.csv
 ```
 
-工作区通过 junction 访问：
-
-```text
-data/raw -> D:\Data\Final_Research\raw
-```
+- `src/**/raw/` 不进 git。
+- 采集完成后按文本约定视为只读；脚本只读不写。
+- 不加 ACL，不依赖 Windows 文件夹只读属性。
 
 ### 5.2 命名
 
@@ -222,27 +233,19 @@ logs/<run_id>.log
 
 `sample_id` 必须唯一；不得用“1、2、3”这类跨 run 重复编号。
 
-## 6. Hash 与 manifest
+## 6. manifest
 
 ### 6.1 规则
 
-- 原始文件采集后立即计算 SHA-256。
-- 每个 run 写 `checksums.sha256`。
-- 全局 `data/manifest.csv` 记录每个资产。
-- 派生文件记录由哪个 raw hash 生成。
-- hash 不一致，默认数据不可用于正文。
+- 每个实验包在 `src/<experiment_id>/manifest.csv` 记录每个资产。
+- 派生文件记录由哪个 raw 文件生成。
+- 不计算文件哈希。
 
 ### 6.2 manifest 字段
 
 ```text
-asset_id, path, sha256, bytes, run_id, experiment_id,
+asset_id, path, bytes, run_id, experiment_id,
 created_at, source, qc_status, derived_from, notes
-```
-
-### 6.3 命令示例
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\frames\sample_0001.csv
 ```
 
 ## 7. QC
@@ -326,34 +329,34 @@ L4 复杂 SPD（窄带、双峰、多峰）
 用 10 条样本走通：
 
 ```text
-原始文件 → SHA-256 → metadata → QC → 参考谱配对 → 指标计算
+原始文件 → metadata → QC → 参考谱配对 → 指标代码测试
 ```
 
 验收项：
 
-- [ ] 任选一条样本可追溯采集参数、单位、原始文件 hash、参考谱。
-- [ ] `meta.yaml` 字段完整。
-- [ ] `checksums.sha256` 可验证。
+- [ ] 任选一条样本可追溯采集参数、单位、原始文件、参考谱。
+- [ ] `meta.yaml` 与 `samples.csv` 字段完整。
 - [ ] `qc_status` 有明确结论。
 - [ ] 参考谱与传感器时间对齐。
 - [ ] 指标代码在 toy 数据上通过单元测试。
 - [ ] 划分表已定义，未使用测试集调参。
-- [ ] HPCS-320 状态已记录；未确认时绝对量任务关闭。
+- [ ] HPCS-320 绝对量注明厂家校准与几何；TCS3448 改装参数已记录。
 
 G0 不通过，不启动 E1。
 
 ## 11. 待确认
 
-1. HPCS-320 导出纵坐标单位与绝对标定状态。
+1. HPCS-320 序列号、校准日期；绝对量按厂家校准、未独立验证。
 2. 单色仪实际带宽、杂散、order-sorting 状态。
 3. 功率计波长校准与几何。
-4. 最终分析波长网格：380–780 nm / 1 nm 是否合适。
+4. 主指标区间：400–780 nm；若 400–410 重复性差，改 410–780 nm。
 5. TCS3448 固定配置：ATIME、ASTEP、gain、积分时间、AGC 策略。
 6. 数据集划分的具体物理光源清单。
-7. 是否保留任何旧数据作为历史对照；默认不保留。
+7. TCS3448 余弦矫正器型号、厚度、距离、孔径；当前 `unknown`。
 
 ## 12. 变更记录
 
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-10-27 | v0.1 | 建立 C0；E0 取消；旧数据全部降级为 legacy |
+| 2026-10-28 | v1.0 | 冻结 C0：取消 hash；数据放 `src/<experiment_id>/raw`；HPCS 绝对量按厂家校准；主指标 400–780 nm；TCS3448 余弦矫正器 unknown |

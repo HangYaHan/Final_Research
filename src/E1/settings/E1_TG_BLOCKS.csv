@@ -1,0 +1,23 @@
+block,setting_id,atime,astep,gain_idx,source_level,nd_filter,notes
+T,T_x64_2p78,0,999,7,S1,,T sweep
+T,T_x64_5p56,1,999,7,S1,,T sweep
+T,T_x64_11p12,3,999,7,S1,,T sweep
+T,T_x64_22p24,7,999,7,S1,,T sweep
+T,T_x64_44p48,15,999,7,S1,,T sweep
+T,T_x64_100p08,35,999,7,S1,,T sweep
+T,T_x64_200p16,71,999,7,S1,,T sweep
+T,T_x64_400p32,143,999,7,S1,,T sweep
+G1,G1_x1,35,999,1,S1,,low gain
+G1,G1_x2,35,999,2,S1,,low gain
+G1,G1_x4,35,999,3,S1,,low gain
+G1,G1_x8,35,999,4,S1,,low gain
+G1,G1_x16,35,999,5,S1,,low gain
+G1,G1_x32,35,999,6,S1,,low gain
+G1,G1_x64,35,999,7,S1,,low gain / overlap
+G2,G2_x64,35,999,7,S2,TBD,overlap
+G2,G2_x128,35,999,8,S2,TBD,mid gain
+G2,G2_x256,35,999,9,S2,TBD,mid gain
+G2,G2_x512,35,999,10,S2,TBD,mid gain / overlap
+G3,G3_x512,35,999,10,S3,TBD,overlap
+G3,G3_x1024,35,999,11,S3,TBD,high gain
+G3,G3_x2048,35,999,12,S3,TBD,high gain

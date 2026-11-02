@@ -1,0 +1,11 @@
+keep_file,deleted_file,keep_time,deleted_time,E_lx,CCT,reason
+OHS-152953.csv,OHS-152946.csv,15:29:53,15:29:46,37.04,6520,exact duplicate spectrum; kept later save
+OHS-153128.csv,OHS-153120.csv,15:31:28,15:31:20,11420.58,4851,exact duplicate spectrum; kept later save
+OHS-153207.csv,OHS-153200.csv,15:32:07,15:32:00,19252.07,2931,exact duplicate spectrum; kept later save
+OHS-153321.csv,OHS-153317.csv,15:33:21,15:33:17,19326.13,2932,exact duplicate spectrum; kept later save
+OHS-153404.csv,OHS-153359.csv,15:34:04,15:33:59,2364.35,6778,exact duplicate spectrum; kept later save
+OHS-153511.csv,OHS-153507.csv,15:35:11,15:35:07,21837.57,6800,exact duplicate spectrum; kept later save
+OHS-153608.csv,OHS-153602.csv,15:36:08,15:36:02,28540.22,3319,exact duplicate spectrum; kept later save
+OHS-153634.csv,OHS-153629.csv,15:36:34,15:36:29,38407.47,4286,exact duplicate spectrum; kept later save
+OHS-153659.csv,OHS-153655.csv,15:36:59,15:36:55,28140.75,5729,exact duplicate spectrum; kept later save
+OHS-153723.csv,OHS-153719.csv,15:37:23,15:37:19,42328.36,4284,exact duplicate spectrum; kept later save

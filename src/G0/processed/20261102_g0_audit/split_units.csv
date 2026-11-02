@@ -1,0 +1,10 @@
+unit_id,label,sample_ids,source_family,split_role,notes
+SRC-ENV,ENV,S00003,environment,g0_dry_run_unassigned,G0 does not assign train/val/test; E1/E5 must assign outer split by physical source.
+SRC-L1-MAX,L1 MAX,S00004,LED,g0_dry_run_unassigned,G0 does not assign train/val/test; E1/E5 must assign outer split by physical source.
+SRC-L2-MAX,L2 MAX,S00005;S00006,LED,g0_dry_run_unassigned,G0 does not assign train/val/test; E1/E5 must assign outer split by physical source.
+SRC-L3-RANDOM,L3 RANDOM,S00007,LED,g0_dry_run_unassigned,G0 does not assign train/val/test; E1/E5 must assign outer split by physical source.
+SRC-L3-MAX,L3 MAX,S00008,LED,g0_dry_run_unassigned,G0 does not assign train/val/test; E1/E5 must assign outer split by physical source.
+SRC-L1-L2-MAX,L1+L2 MAX,S00009,LED,g0_dry_run_unassigned,G0 does not assign train/val/test; E1/E5 must assign outer split by physical source.
+SRC-L2-L3-MAX,L2+L3 MAX,S00010,LED,g0_dry_run_unassigned,G0 does not assign train/val/test; E1/E5 must assign outer split by physical source.
+SRC-L1-L3-MAX,L1+L3 MAX,S00011,LED,g0_dry_run_unassigned,G0 does not assign train/val/test; E1/E5 must assign outer split by physical source.
+SRC-L1-L2-L3-MAX,L1+L2+L3 MAX,S00012,LED,g0_dry_run_unassigned,G0 does not assign train/val/test; E1/E5 must assign outer split by physical source.

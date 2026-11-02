@@ -1,0 +1,49 @@
+asset_id,path,bytes,run_id,experiment_id,created_at,source,qc_status,derived_from,notes
+G0-TCS-S00001,src/G0/raw/20261102_G0_pairing/tcs/S00001.CSV,167,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,excluded,,TRIAL
+G0-TCS-S00002,src/G0/raw/20261102_G0_pairing/tcs/S00002.CSV,166,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,excluded,,ENV
+G0-TCS-S00003,src/G0/raw/20261102_G0_pairing/tcs/S00003.CSV,192,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,ENV
+G0-TCS-S00004,src/G0/raw/20261102_G0_pairing/tcs/S00004.CSV,185,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,L1 MAX
+G0-TCS-S00005,src/G0/raw/20261102_G0_pairing/tcs/S00005.CSV,188,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,L2 MAX
+G0-TCS-S00006,src/G0/raw/20261102_G0_pairing/tcs/S00006.CSV,207,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,L2 MAX with diff GAIN/TIME
+G0-TCS-S00007,src/G0/raw/20261102_G0_pairing/tcs/S00007.CSV,210,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,L3 RANDOM
+G0-TCS-S00008,src/G0/raw/20261102_G0_pairing/tcs/S00008.CSV,211,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,L3 MAX
+G0-TCS-S00009,src/G0/raw/20261102_G0_pairing/tcs/S00009.CSV,211,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,L1+L2 MAX
+G0-TCS-S00010,src/G0/raw/20261102_G0_pairing/tcs/S00010.CSV,212,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,L2+L3 MAX
+G0-TCS-S00011,src/G0/raw/20261102_G0_pairing/tcs/S00011.CSV,209,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,L1+L3 MAX
+G0-TCS-S00012,src/G0/raw/20261102_G0_pairing/tcs/S00012.CSV,212,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,L1+L2+L3 MAX
+G0-HPCS-OHS-152808,src/G0/raw/20261102_G0_pairing/hpcs/OHS-152808.csv,6716,20261102_G0_pairing,G0,2026-11-02T15:28:08+08:00,reference_export,excluded,,HPCS-320 GB18030 export
+G0-HPCS-OHS-152953,src/G0/raw/20261102_G0_pairing/hpcs/OHS-152953.csv,6757,20261102_G0_pairing,G0,2026-11-02T15:29:52+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-HPCS-OHS-153128,src/G0/raw/20261102_G0_pairing/hpcs/OHS-153128.csv,7247,20261102_G0_pairing,G0,2026-11-02T15:31:28+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-HPCS-OHS-153207,src/G0/raw/20261102_G0_pairing/hpcs/OHS-153207.csv,7296,20261102_G0_pairing,G0,2026-11-02T15:32:06+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-HPCS-OHS-153321,src/G0/raw/20261102_G0_pairing/hpcs/OHS-153321.csv,7311,20261102_G0_pairing,G0,2026-11-02T15:33:22+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-HPCS-OHS-153404,src/G0/raw/20261102_G0_pairing/hpcs/OHS-153404.csv,6979,20261102_G0_pairing,G0,2026-11-02T15:34:04+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-HPCS-OHS-153511,src/G0/raw/20261102_G0_pairing/hpcs/OHS-153511.csv,7319,20261102_G0_pairing,G0,2026-11-02T15:35:12+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-HPCS-OHS-153608,src/G0/raw/20261102_G0_pairing/hpcs/OHS-153608.csv,7379,20261102_G0_pairing,G0,2026-11-02T15:36:08+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-HPCS-OHS-153634,src/G0/raw/20261102_G0_pairing/hpcs/OHS-153634.csv,7423,20261102_G0_pairing,G0,2026-11-02T15:36:34+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-HPCS-OHS-153659,src/G0/raw/20261102_G0_pairing/hpcs/OHS-153659.csv,7364,20261102_G0_pairing,G0,2026-11-02T15:37:00+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-HPCS-OHS-153723,src/G0/raw/20261102_G0_pairing/hpcs/OHS-153723.csv,7416,20261102_G0_pairing,G0,2026-11-02T15:37:22+08:00,reference_export,ok,,HPCS-320 GB18030 export
+G0-LOG-serial,src/G0/raw/20261102_G0_pairing/logs/serial.log,3715,20261102_G0_pairing,G0,2026-11-02T15:30:46+08:00,raw_export,ok,,TCS export log; export wall time only
+G0-LOG-export-readme,src/G0/raw/20261102_G0_pairing/logs/export_readme.md,934,20261102_G0_pairing,G0,2026-11-02T15:31:04+08:00,raw_export,ok,,TCS export note
+G0-RAW-README,src/G0/raw/20261102_G0_pairing/README.md,1753,20261102_G0_pairing,G0,2026-11-02T15:49:06+08:00,documentation,ok,,Archive note; labels superseded by g0_audit outputs
+G0-PROC-PAIRING,src/G0/processed/20261102_pairing.csv,1601,20261102_G0_pairing,G0,2026-11-02T16:08:02+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,paired table
+G0-PROC-HPCS-DUPLICATES,src/G0/processed/20261102_HPCS_duplicates.csv,1109,20261102_G0_pairing,G0,2026-11-02T16:08:02+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,duplicate record
+G0-PROC-DARK-SUMMARY,src/G0/processed/dark_summary.csv,7652,20261029_G0_dark,G0,2026-10-29T15:58:54+08:00,derived,ok,src/G0/raw/20261029_G0_dark_T*_G*,dark long table
+G0-PROC-DARK-OVERALL,src/G0/processed/dark_summary_overall.csv,606,20261029_G0_dark,G0,2026-10-29T15:58:54+08:00,derived,ok,src/G0/raw/20261029_G0_dark_T*_G*,dark overall table
+G0-PROC-LIGHT-SUMMARY,src/G0/processed/light_summary.csv,455,20261029_G0_light,G0,2026-10-29T16:04:32+08:00,derived,ok,src/G0/raw/20261029_G0_light_*,light verification summary
+G0-AUDIT-META,src/G0/processed/20261102_g0_audit/meta.yaml,858,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,run metadata
+G0-AUDIT-SAMPLES,src/G0/processed/20261102_g0_audit/samples.csv,6560,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,sample metadata
+G0-AUDIT-QC,src/G0/processed/20261102_g0_audit/qc.csv,1346,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,run QC
+G0-AUDIT-MISSING,src/G0/processed/20261102_g0_audit/missing_fields.csv,1643,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,source gaps
+G0-AUDIT-SPLIT,src/G0/processed/20261102_g0_audit/split_units.csv,1335,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,physical-source units
+G0-AUDIT-SANITY,src/G0/processed/20261102_g0_audit/sanity_summary.md,1991,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,sanity summary
+G0-AUDIT-ACCEPTANCE,src/G0/processed/20261102_g0_audit/g0_acceptance.md,1764,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,G0 acceptance
+G0-PRELIM-SUMMARY,src/G0/processed/20261102_g0_audit/preliminary.csv,2595,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,per-sample preliminary
+G0-PRELIM-SHAPE,src/G0/processed/20261102_g0_audit/preliminary_shape.csv,3122,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,normalized TCS shape
+G0-PRELIM-CORR,src/G0/processed/20261102_g0_audit/preliminary_correlations.csv,21115,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,exploratory correlations
+G0-PRELIM-PAIRS,src/G0/processed/20261102_g0_audit/preliminary_pairs.csv,374,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,same-source repeat check
+G0-PRELIM-README,src/G0/processed/20261102_g0_audit/preliminary_summary.md,1544,20261102_G0_pairing,G0,2026-11-02T16:10:48+08:00,derived,ok,src/G0/raw/20261102_G0_pairing,preliminary summary
+G0-CODE-g0_data,src/G0/scripts/g0_data.py,3011,20261102_G0_pairing,G0,2026-11-02T16:05:27+08:00,code,ok,,G0 audit/preliminary code
+G0-CODE-g0_audit,src/G0/scripts/g0_audit.py,23881,20261102_G0_pairing,G0,2026-11-02T16:10:40+08:00,code,ok,,G0 audit/preliminary code
+G0-CODE-metrics,src/G0/scripts/metrics.py,5054,20261102_G0_pairing,G0,2026-11-02T16:05:36+08:00,code,ok,,G0 audit/preliminary code
+G0-CODE-preliminary_20261102,src/G0/scripts/preliminary_20261102.py,10506,20261102_G0_pairing,G0,2026-11-02T16:07:38+08:00,code,ok,,G0 audit/preliminary code
+G0-CODE-test_metrics,src/G0/tests/test_metrics.py,2375,20261102_G0_pairing,G0,2026-11-02T16:07:19+08:00,code,ok,,G0 audit/preliminary code

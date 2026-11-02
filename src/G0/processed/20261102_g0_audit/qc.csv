@@ -1,0 +1,15 @@
+qc_id,scope,check,status,observed,expected,notes
+QC-01,run,raw_file_presence,ok,12 TCS; 11 unique HPCS,12 TCS; 11 unique HPCS,S00001 trial; S00002 zero reference
+QC-02,run,paired_valid_count,ok,10 valid pairs,10 valid pairs,S00003-S00012
+QC-03,run,excluded_count,ok,2 excluded,2 excluded,S00001 trial; S00002 reference_zero
+QC-04,run,tcs_field_count,ok,21 fields,21 fields,13 raw channels + metadata
+QC-05,run,hpcs_wavelength_points,ok,401,401 points,"380-780 nm, 1 nm"
+QC-06,run,hpcs_reference_zero,excluded,OHS-152808.csv all-zero,nonzero reference,S00002 excluded
+QC-07,run,tcs_saturation,ok,none,no sat,all sat=0
+QC-08,run,near_fullscale,warn,S00009:61709/65535,below 90% fullscale,S00009 near fullscale; not saturated
+QC-09,run,duplicate_hpcs,ok,10 duplicates removed,documented,kept later save
+QC-10,run,timestamp_alignment,conditional,acquisition order,aligned,no per-sample wall clock; TCS ms is uptime
+QC-11,run,dark_status,conditional,approximated from 2026-10-29,per-run dark,dark counts <=3; user accepted approximation
+QC-12,run,geometry_status,conditional,operator_confirmed_fixed,note + photo,photo missing
+QC-13,run,metadata_status,partial,see missing_fields.csv,complete,source gaps documented
+QC-14,run,g0_result,conditional,dry-run chain processed,strict C0 pass,strict C0 not fully closed; see g0_acceptance.md

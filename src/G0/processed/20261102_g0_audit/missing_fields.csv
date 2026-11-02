@@ -1,0 +1,13 @@
+field,scope,required_by,status,evidence,action,category
+timestamp,sample,C0 4.1,partial,"HPCS test time available; TCS ms is uptime, not wall clock",use HPCS time with timestamp_basis=acquisition_order,accepted_deviation
+tcs_wall_clock,sample,C0 4.1,missing,no per-sample wall clock recorded,document order-based pairing; do not use ms as wall clock,accepted_deviation
+dark_file,sample,C0 4.1,missing,no 2026-11-02 dark run; 2026-10-29 dark used as approximation,record dark_model=approximated_from_20261029; measure exact dark in E1,accepted_deviation
+geometry_photo,sample,C0 4.1,missing,operator confirms fixed geometry; no photo archived,record operator_confirmed_no_photo,accepted_deviation
+operator,run,C0 4.3,missing,not recorded,record unknown,source_gap
+firmware_commit,run,C0 4.1 optional,missing,not recorded,record unknown,source_gap
+script_commit,run,C0 4.1 optional,missing,not recorded,record unknown,source_gap
+hpcs_serial,run,C0 2.1,missing,not recorded in HPCS export,record unknown; manufacturer calibration only,source_gap
+hpcs_calibration_date,run,C0 2.1,missing,not recorded,record unknown; manufacturer calibration only,source_gap
+hpcs_absolute_traceability,run,C0 2.1,partial,manufacturer-calibrated HPCS-320; not independently traceable,state manufacturer calibration and geometry in any absolute use,source_gap
+tcs_cosine_corrector_params,run,C0 2.4,missing,"model, thickness, distance, aperture unknown",record unknown; E2 must recalibrate A,source_gap
+source_id,run,C0 8,present,operator labels #9-11 corrected; mapping by HPCS time order,use label values in samples.csv and split_units.csv,source_gap

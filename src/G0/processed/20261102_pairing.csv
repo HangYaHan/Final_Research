@@ -1,0 +1,13 @@
+tcs_id,tcs_file,label,tcs_ms,T_ms,gain,tcs_max,hpcs_file,hpcs_time,E_lx,CCT,cie_x,cie_y,status,pairing_basis,exclude_reason
+1,S00001.CSV,TRIAL,114041,100.08,x128,26,,,,,,,trial,acquisition_order,trial_no_reference
+2,S00002.CSV,ENV,64333,27.80,x512,35,OHS-152808.csv,15:28:08,0.00,0,0.0000,0.0000,excluded,acquisition_order,reference_zero
+3,S00003.CSV,ENV,87807,400.32,x1024,1854,OHS-152953.csv,15:29:53,37.04,6520,0.3113,0.3371,paired,acquisition_order,
+4,S00004.CSV,L1 MAX,53824,11.12,x64,1167,OHS-153128.csv,15:31:28,11420.58,4851,0.3509,0.3679,paired,acquisition_order,
+5,S00005.CSV,L2 MAX,100491,11.12,x64,2009,OHS-153207.csv,15:32:07,19252.07,2931,0.4451,0.4121,paired,acquisition_order,
+6,S00006.CSV,L2 MAX with diff GAIN/TIME,183721,200.16,x64,36373,OHS-153321.csv,15:33:21,19326.13,2932,0.4449,0.4118,paired,acquisition_order,
+7,S00007.CSV,L3 RANDOM,225883,200.16,x512,52082,OHS-153404.csv,15:34:04,2364.35,6778,0.3094,0.3196,paired,acquisition_order,
+8,S00008.CSV,L3 MAX,295533,200.16,x64,53612,OHS-153511.csv,15:35:11,21837.57,6800,0.3092,0.3187,paired,acquisition_order,
+9,S00009.CSV,L1+L2 MAX,350936,200.16,x64,61709,OHS-153608.csv,15:36:08,28540.22,3319,0.4152,0.3942,paired,acquisition_order,
+10,S00010.CSV,L2+L3 MAX,379243,200.16,x32,43760,OHS-153634.csv,15:36:34,38407.47,4286,0.3663,0.3584,paired,acquisition_order,
+11,S00011.CSV,L1+L3 MAX,403332,200.16,x32,37004,OHS-153659.csv,15:36:59,28140.75,5729,0.3275,0.3347,paired,acquisition_order,
+12,S00012.CSV,L1+L2+L3 MAX,428026,200.16,x32,52452,OHS-153723.csv,15:37:23,42328.36,4284,0.3667,0.3596,paired,acquisition_order,

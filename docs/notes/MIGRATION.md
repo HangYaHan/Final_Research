@@ -1,16 +1,16 @@
 # 迁移台账
 
-最后更新：2026-10-27
-状态：阶段 1 文本迁移基本完成；代码迁移待执行；旧数据全部降级为 legacy；新数据重新采集。
+最后更新：2026-11-02
+状态：C0 v1.0 已冻结；19 篇文献 PDF 与全文索引已建；G0 2026-11-02 数据已归档；代码迁移待执行；旧数据不进入仓库。
 
 ## 1. 迁移原则
 
 1. `docs/manuscript/` 是唯一正文源，不再复制第二份正文。
 2. 所有实验数据重新采集；旧数据不进入新训练/验证/测试/标定。
-3. 新原始数据放 `D:\Data\Final_Research\raw`，工作区通过 `data/raw` junction 访问。
-4. 旧数据不链接、不迁移；只在 `docs/data/LEGACY_DATA.md` 登记路径与问题。
+3. 实验原始数据放 `src/<experiment_id>/raw/<YYYYMMDD>_<run_id>`；`src/**/raw/` 不进 git。
+4. 旧数据不链接、不迁移、不进入仓库。
 5. 旧代码可迁移，旧结果只标 `legacy`。
-6. 每个迁入资产登记来源、去向、大小、哈希、状态。
+6. 每个迁入资产登记来源、去向、大小、状态。
 7. 不迁 `.git`、`.venv`、`__pycache__`、模型 checkpoint、压缩包、重复 PDF。
 8. 不修改 `D:\Code\Graduation`、`D:\Code\TCS3448` 原文件。
 
@@ -23,11 +23,11 @@
 | `docs/manuscript/` | 六章需求稿，已就位 |
 | `docs/notes/experiments/` | `EXPERIMENT_PLAN.md`、`C0_DATA_PROTOCOL.md` |
 | `docs/notes/theory/` | `measurement_to_pca_svd.md` |
-| `docs/refs/` | 20 条文献元数据、技术索引 R01–R13、crosswalk |
+| `docs/refs/` | 20 条文献元数据、19 篇 PDF、`text/` Markdown、本地 FTS5 索引、技术索引 R01–R13、crosswalk |
 | `docs/archive/import_2026-10-27/` | 原 `unarchived` 四份文件，只读归档 |
-| `docs/data/` | `LEGACY_DATA.md` |
+| `src/C0/` | HPCS320、TCS3448 手册与参考资产 |
+| `src/G0/` | G0 2026-11-02 数据：11 个唯一 HPCS、12 条 TCS、配对/去重表；raw 不进 git |
 | `src/teaching/` | `toy_spectrometer.py` |
-| `data/raw/` | junction → `D:\Data\Final_Research\raw` |
 | `MainText/`、`src/tcs3448/`、`src/legacy_dye/`、`talks/` | 待填充或待迁移 |
 
 ### 2.2 Graduation（legacy，只读）
@@ -58,11 +58,12 @@
 | `unarchived/01_参考文献索引.md` | `docs/refs/technical_index_2026-10-27.md` | 完成 |
 | `unarchived/02_E0-E5实验包.md` | `docs/notes/experiments/EXPERIMENT_PLAN.md` | 完成，已改写为 C0 + E1–E5 重采版 |
 | `unarchived/03_从光电测量到PCA_SVD的数学推导.md` | `docs/notes/theory/measurement_to_pca_svd.md` | 完成 |
-| `unarchived/04_toy_spectrometer.py` | `src/teaching/toy_spectrometer.py` | 完成，输出改到 `data/processed/toy/` |
+| `unarchived/04_toy_spectrometer.py` | `src/teaching/toy_spectrometer.py` | 完成，输出改到 `src/teaching/processed/toy/` |
 | `unarchived/` 原件 | `docs/archive/import_2026-10-27/` | 完成，只读归档 |
-| 新建 | `docs/notes/experiments/C0_DATA_PROTOCOL.md` | 完成草案 |
+| 新建 | `docs/notes/experiments/C0_DATA_PROTOCOL.md` | 完成，v1.0 已冻结 |
 | 新建 | `docs/refs/technical_crosswalk.csv` | 完成 |
-| 新建 | `docs/data/LEGACY_DATA.md` | 完成 |
+| `unarchived/hpcs-320.md`、`EXAMPLE.csv`；HPCS-320 手册 PDF | `src/C0/HPCS320/` | 完成，取消文件哈希 |
+| `unarchived/TCS3448_DS001121_1-01.pdf` | `src/C0/TCS3448/` | 完成，v1-01；refs 另存 v2-00 |
 
 ## 4. 待迁入文本
 
@@ -83,7 +84,7 @@
 |---|---|---|
 | `TCS3448/{src,lib,tools,platformio.ini,AGENTS.md}` | `src/tcs3448/` | 待执行 |
 | `TCS3448/TODO.md` | `docs/notes/tcs3448_todo.md` | 待执行 |
-| `TCS3448/result/*.csv` | 不迁；只登记在 `docs/data/LEGACY_DATA.md` | 旧结果只作 legacy |
+| `TCS3448/result/*.csv` | 不迁 | 旧结果只作 legacy |
 | `Graduation/src/*` | `src/legacy_dye/` | 待执行，保持相对导入 |
 | `Fuck_Compile/*` | 暂不迁 | TODO |
 | `Spectrum_ML_44/*` | 暂不迁 | TODO |
@@ -93,55 +94,44 @@
 ### 6.1 根目录
 
 ```text
-D:\Data\Final_Research\raw\
-```
-
-工作区：
-
-```powershell
-cmd /c mklink /J "D:\Code\Final_Research\data\raw" "D:\Data\Final_Research\raw"
+src/<experiment_id>/raw/<YYYYMMDD>_<run_id>/
 ```
 
 约定：
 
-- `data/raw` 不进 git。
-- 新数据只写入 `D:\Data\Final_Research\raw`。
+- `src/**/raw/` 不进 git。
+- 采集后按文本约定视为只读，脚本只读不写。
+- 不加 ACL，不依赖 Windows 文件夹只读属性。
 - 旧数据不链接、不复制。
-- 备份策略独立于本仓库。
 
 ### 6.2 run 目录
 
 ```text
-<YYYYMMDD>_<experiment_id>_<run_id>/
+<YYYYMMDD>_<run_id>/
 ├─ meta.yaml
+├─ samples.csv
 ├─ frames/
 ├─ dark/
 ├─ reference/
+├─ geometry/
 ├─ logs/
-├─ qc.csv
-└─ checksums.sha256
+└─ qc.csv
 ```
 
-### 6.3 工作区数据目录
+### 6.3 实验包目录
 
 ```text
-data/
-├─ raw/           # junction
-├─ interim/       # 按 run 清洗后的中间数据
-├─ processed/     # 分析用数据
-├─ legacy/        # 旧数据索引，不放原始文件
-└─ manifest.csv   # 新数据资产清单
+src/<experiment_id>/
+├─ raw/           # 原始数据，不进 git
+├─ processed/     # 派生数据
+├─ scripts/       # 实验脚本
+├─ results/       # 结果表
+└─ manifest.csv   # 资产清单
 ```
 
-## 7. 旧数据登记
+## 7. 旧数据
 
-旧数据只登记在 `docs/data/LEGACY_DATA.md`，包括：
-
-- 路径、规模、日期；
-- 为什么不用；
-- 已知问题：缺 metadata、单位不明、几何不一致、划分泄漏、A 失配等；
-- 状态统一为 `legacy`；
-- 不写 hash，不进入新 manifest。
+旧数据不进入仓库，不建 junction，不进入新实验。历史路径只在迁移记录或项目上下文中作文字说明；不恢复旧的 `data/` 或 `LEGACY_DATA` 索引。
 
 ## 8. TCS3448 数据白名单
 
@@ -166,10 +156,10 @@ data/
 
 ## 9. 资产清单字段
 
-`data/manifest.csv` 在首次新数据采集后生成：
+`src/<experiment_id>/manifest.csv` 在首次新数据采集后生成：
 
 ```text
-asset_id,path,sha256,bytes,run_id,experiment_id,
+asset_id,path,bytes,run_id,experiment_id,
 created_at,source,qc_status,derived_from,notes
 ```
 
@@ -186,6 +176,13 @@ created_at,source,qc_status,derived_from,notes
 | 2026-10-27 | 1 | 新 raw 根目录与 junction | 完成 |
 | 2026-10-27 | 1 | 旧数据 legacy 索引 | 完成 |
 | 2026-10-27 | 1 | scope/decisions/proposal/Midterm/legacy 文本迁移 | 完成 |
+| 2026-10-28 | 1 | 删除 `docs/archive/proposal/`、`midterm/`、`legacy/`（含旧代码） | 完成 |
+| 2026-10-28 | 1 | C0 v1.0 冻结；数据改为 `src/<experiment_id>/raw`；取消 hash | 完成 |
+| 2026-10-28 | 1 | C0 资产移到 `src/C0/`；G0 入口保留 `src/G0/raw` | 完成 |
+| 2026-10-28 | 1 | MarkItDown 逐页转换 + SQLite FTS5 文献库 | 完成 |
+| 2026-11-02 | 1 | TCS3448 storage_scan 12 条样本导出；S00001 试采 | 完成 |
+| 2026-11-02 | 1 | HPCS 11 个唯一文件归档；删除 10 个完全重复文件 | 完成 |
+| 2026-11-02 | 1 | G0 配对表与重复记录生成；数据移到 `src/G0/raw/20261102_G0_pairing/` | 完成 |
 | 2026-10-27 | 2 | TCS3448 代码、Graduation src | 待执行 |
 | 2026-10-27 | 3 | 新数据采集与 manifest | 待 C0/G0 |
 
@@ -201,7 +198,7 @@ created_at,source,qc_status,derived_from,notes
 
 ## 12. 待确认
 
-1. HPCS-320 输出单位与绝对标定状态。
+1. HPCS-320 序列号、校准日期与测量几何；绝对量按厂家校准、未独立验证。
 2. 单色仪带宽/杂散/order-sorting、功率计波长校准与几何。
 3. 学校最终论文模板位置。
 4. LED 30/32、通道 13/14、染料 9/31、样本 8000/4000 的口径。

@@ -13,10 +13,11 @@
 1. `docs/notes/PROJECT_CONTEXT.md`
 2. `docs/manuscript/ch01_intro.md` 至 `ch06_validation.md`
 3. `G_TODO.md`
-4. `docs/notes/experiments/EXPERIMENT_PLAN.md`、`C0_DATA_PROTOCOL.md`
-5. `docs/notes/scope.md`、`docs/notes/decisions.md`
-6. `docs/notes/TODO.md`
-7. `docs/notes/MIGRATION.md`
+4. `src/G0/README.md`、`src/G0/raw/20261102_G0_pairing/README.md`
+5. `docs/notes/experiments/EXPERIMENT_PLAN.md`、`C0_DATA_PROTOCOL.md`
+6. `docs/notes/scope.md`、`docs/notes/decisions.md`
+7. `docs/notes/TODO.md`
+8. `docs/notes/MIGRATION.md`
 
 ## Source hierarchy
 
@@ -25,7 +26,7 @@
 3. `docs/notes/experiments/`：当前实验计划与 C0 数据约定。
 4. `docs/notes/scope.md`、`decisions.md`：范围与待定决策。
 5. `docs/notes/archive/outline_v0.1_original.md`：完整旧大纲，只追溯。
-6. `docs/archive/`：开题、中期、旧稿，历史材料。
+6. `docs/archive/`：导入原件等历史材料；开题、中期、旧稿已于 2026-10-28 删除。
 7. `legacy` 结果：未复核前不得写成正文结论。
 
 `docs/notes/TODO.md` 只负责论文写作、图、表、引用，不承担全局实验调度。
@@ -45,7 +46,7 @@
 9. 未完成的方法不能写成成果。
 10. 旧结果只能标 `legacy`，不能当 `current`。
 11. 所有实验数据重新采集；旧数据不进入新训练/验证/测试/标定。
-12. C0 未冻结、G0 未通过，不启动 E1；HPCS-320 状态未确认前不承诺绝对 SPD/Lux。
+12. C0 未冻结、G0 未通过，不启动 E1；HPCS-320 绝对 SPD/Lux 只按 C0 记录的厂家校准与几何写，不写成独立溯源。
 
 ## Path rules
 
@@ -53,26 +54,26 @@
 - 研究笔记、决策、迁移记录写在 `docs/notes/`。
 - 历史材料放 `docs/archive/`，不要混入正文。
 - 可运行代码放 `src/`；旧染料管线放 `src/legacy_dye/`，定位为 legacy。
-- 新原始数据放 `D:\Data\Final_Research\raw`，通过 `data/raw` junction 访问；不链接 Graduation。
-- 小派生数据放 `data/processed/`；旧数据只登记在 `docs/data/LEGACY_DATA.md`。
+- 实验原始数据放 `src/<experiment_id>/raw/`，按 run 分目录；采集后按文本约定视为只读，不加 ACL。
+- 小派生数据放 `src/<experiment_id>/processed/`；旧数据不进入仓库。
 - 最终导出物放 `MainText/`；图表源文件按章节放 `MainText/figures/chXX/`、`MainText/tables/chXX/`。
 - 正文数字只来自 `results/metrics.json` 或已登记的表。
 - 图、表、实验使用稳定 ID，例如 `FIG-3-9`、`TAB-4-2`、`P0-01`。
 
 ## Data policy
 
-- 旧数据不链接、不迁移；只登记在 `docs/data/LEGACY_DATA.md`。
+- 旧数据不链接、不迁移、不进入新实验数据目录。
 - 不迁 5.15 GB `More_iterator/xgboost_results` 权重。
 - 不迁未确认的 TCS3448 原始标定数据。
 - TCS3448 默认只保留：固件/驱动/工具、`result/*_summary.csv`、datasheet、`AGENTS.md`、`TODO.md`。
-- 每个新采集资产登记到 `data/manifest.csv`；每个 run 写 `checksums.sha256`。
-- QC 与 hash 规则见 `docs/notes/experiments/C0_DATA_PROTOCOL.md`。
+- `src/**/raw/` 不进 git；每个新采集资产登记到 `src/<experiment_id>/manifest.csv`；不计算文件哈希。
+- QC 与 manifest 规则见 `docs/notes/experiments/C0_DATA_PROTOCOL.md`。
 - 缺失资产写 `missing`，不要用推测数据填。
 
 ## Code rules
 
 - TCS3448 子项目使用 PlatformIO；每个 env 只编译一个 `src/*.cpp`，见 `platformio.ini`。
-- 活动驱动在 `lib/TCS3448/`，`docs/TCS3448/` 或 datasheet 只读。
+- 当前活动 TCS3448 工程在 `src/G0/tcs3448/`；驱动在 `src/G0/tcs3448/lib/TCS3448/`。`D:\Code\TCS3448` 只读参考。
 - 不要删除 `calculateCCTLux()` 里的项目标定仿射变换和有效性守护，除非有新的标定证据并记录决策。
 - 新脚本放 `src/` 对应子目录，不要散落在仓库根目录。
 - 修改代码后运行能运行的最小验证，并在 `docs/notes/VERIFY.md` 记录命令与结果。
@@ -86,7 +87,7 @@
 
 ## Current phase
 
-C0 数据与评价约定冻结中。下一步：确认 HPCS-320/单色仪/功率计状态，冻结 C0，完成 G0 dry-run。C0/G0 未通过，不启动 E1，也不搭采集软件。
+C0 v1.0 已冻结。G0 2026-11-02 数据已归档：12 条 TCS3448（S00001 试采）、11 个唯一 HPCS，配对表在 `src/G0/processed/20261102_pairing.csv`；G0 验收未完成。E1 未启动。下一步：按 C0 完成 G0 元数据/QC/指标代码验收；确认单色仪/功率计。
 
 ## Communication
 

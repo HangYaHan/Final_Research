@@ -2,14 +2,14 @@
 
 用途：验证 C0/E3 的公式与指标代码，不产生论文结果。
 运行：python src/teaching/toy_spectrometer.py
-输出：data/processed/toy/
+输出：src/teaching/processed/toy/
 """
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'data' / 'processed' / 'toy'
+OUT = ROOT / 'src' / 'teaching' / 'processed' / 'toy'
 OUT.mkdir(parents=True, exist_ok=True)
 np.set_printoptions(precision=4, suppress=True)
 

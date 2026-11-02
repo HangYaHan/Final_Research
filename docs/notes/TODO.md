@@ -100,7 +100,9 @@
 
 - [ ] 合并 R01–R13 与现有 01–20，更新 `metadata.csv`。
 - [ ] 核对 `technical_crosswalk.csv` 与 `metadata.csv` 一致。
-- [ ] 补齐 `papers/`；未取得标 `TODO`。
+- [x] 归档已下载 PDF 到 `docs/refs/papers/`（19 篇，2026-10-28）；未取得标 `TODO`。
+- [x] 建立 MarkItDown 逐页转换与 SQLite FTS5 文献库。
+- [ ] 后续新文献按 `docs/refs/README.md` 流程维护。
 - [ ] 按 GB/T 7714 核对作者、卷期页、DOI。
 - [ ] 正文引用与 `references.bib` 一致。
 - [ ] 厂家资料只作器件事实来源。

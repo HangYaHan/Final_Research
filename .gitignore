@@ -15,13 +15,15 @@ ENV/
 build/
 dist/
 
-# Raw and large data (external junction)
-data/raw/
-data/interim/
-data/processed/toy/*.png
-data/**/checkpoints/
-data/**/weights/
-data/legacy_results/dye_camera/More_iterator/
+# Experiment raw data
+src/**/raw/
+src/teaching/processed/
+
+# PlatformIO
+.pio/
+
+# Derived reference index
+docs/refs/index.sqlite
 
 # Model artifacts
 *.pth
@@ -70,8 +72,6 @@ tmp/
 *.vrb
 
 # Keep these tracked
-!data/processed/
-!data/legacy_results/**/*.csv
 !results/metrics.json
 !docs/refs/**/*.pdf
 !MainText/**/*.pdf

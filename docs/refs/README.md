@@ -11,6 +11,9 @@ refs/
 ├─ technical_index_2026-10-27.md  # 技术讨论补充索引 R01–R13
 ├─ technical_crosswalk.csv        # R 编号与现有 01–20 的映射
 ├─ papers/            # 已获取 PDF
+├─ text/              # MarkItDown 逐页转换的 Markdown
+├─ notes/             # 阅读卡片
+├─ index.sqlite       # SQLite FTS5 全文索引（本地生成，不进 git）
 └─ open/              # 官方开放数据集（CIE CMF 等）
 ```
 
@@ -26,7 +29,7 @@ refs/
 
 ## 当前下载状态
 
-已下载 19 篇：01—18、20。PDF 统一在 `papers/`。
+已归档 19 篇 PDF：01—18、20，统一在 `papers/`（2026-10-28 从 `unarchived/` 移入）。`metadata.csv` 中非空 `pdf_path` 全部可解析。
 
 19 CIE 015:2018 是付费标准，全文不公开。已下载官方开放数据：
 
@@ -45,3 +48,34 @@ refs/
 - 19 是付费标准；只保存官方开放数据集，不保存盗版全文。
 - 20 为 datasheet revision v2-00，PDF 创建日期 2026-06-03。
 - 正式引用前按 GB/T 7714 核实作者、卷期页。
+
+## 全文抽取与检索
+
+使用 MarkItDown 逐页转换，保留 `<!-- page: N -->` 页码锚点；不做 OCR、不提取图片、不计算 hash。
+
+```powershell
+# 首次
+py -3.13 -m venv .venv
+.venv\Scripts\pip install "markitdown[pdf]" pypdf
+
+# 转换全部 metadata 中的 PDF
+.venv\Scripts\python src\refs\extract.py
+
+# 转换单篇或强制重转
+.venv\Scripts\python src\refs\extract.py --id 01 --force
+
+# 重建索引、检查、检索
+.venv\Scripts\python src\refs\build_index.py
+.venv\Scripts\python src\refs\check.py
+.venv\Scripts\python src\refs\search.py "spectrometer"
+```
+
+新增文献流程：
+
+1. PDF 放 `papers/`，按命名规则改名。
+2. 更新 `metadata.csv`，ID 从 21 开始。
+3. 更新 `references.bib`、`reading_notes.md`。
+4. 依次运行 `extract.py`、`build_index.py`、`check.py`。
+5. 检索结果按 ID + 页码回 PDF 核对。
+
+`text/` 的 Markdown 可进 git；`index.sqlite` 是派生文件，留在本地。

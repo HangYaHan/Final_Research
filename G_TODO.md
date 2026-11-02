@@ -1,6 +1,6 @@
 # G_TODO — 全局总领 TODO
 
-最后更新：2026-10-27
+最后更新：2026-11-02
 定位：全局工作流、里程碑与跨项目杂项。
 - 论文写作执行：`docs/notes/TODO.md`
 - 实验计划：`docs/notes/experiments/EXPERIMENT_PLAN.md`
@@ -12,9 +12,27 @@
 
 ## 0. 当前阶段
 
-- [~] C0 数据与评价约定
-- [ ] G0 10 条 dry-run 全链路可追溯
+- [x] C0 数据与评价约定：已冻结 v1.0
+- [~] G0 10 条 dry-run 全链路可追溯（dry-run 完成；严格 C0 `conditional`）
+  - TCS3448 串口调试已完成：COM4、传感器 ID OK、30 帧采集成功。
+  - 已支持 T/g 命令；遮光 3 T × 3 g 暗场已采，每组 30 帧。
+  - 暗场汇总：`src/G0/processed/dark_summary*.csv`；受光验证通过，`light_summary.csv`。
+  - `storage_scan` 脱机存储版已上传，`I/S/V/EXPORT/CLEAR` 自测通过。
+  - Page A 过曝 `OVR`、Page B `FILES`、K1 样本详情已写；待用户确认 OLED 按键。
+  - 2026-11-02 数据已归档到 `src/G0/raw/20261102_G0_pairing/`；S00001 为试采，S00002 HPCS 全零，排除；S00003–S00012 为 10 条有效配对。
+  - HPCS 10 个完全重复文件已删除；配对表：`src/G0/processed/20261102_pairing.csv`。
+  - 标签：#2/#3 ENV，#4 L1 MAX，#5 L2 MAX，#6 L2 MAX diff gain/time，#7 L3 RANDOM，#8 L3 MAX，#9 L1+L2 MAX，#10 L2+L3 MAX，#11 L1+L3 MAX，#12 L1+L2+L3 MAX。
+  - [x] G0 审计输出：`src/G0/processed/20261102_g0_audit/`；含 meta/samples/qc、缺失清单、split units、sanity、G0 验收表。
+  - [x] 指标代码与单测：`src/G0/scripts/metrics.py`、`src/G0/tests/test_metrics.py`；9 项通过。
+  - [x] Preliminary：`preliminary*.csv`、`preliminary_summary.md`；仅探索，不作结论。
+  - [~] 严格 C0 验收：`conditional`；暗场为 10/29 近似、几何无照片、无逐样本墙钟；不得写成 G0 完全通过。
+  - 下一步：E1 前补精确暗场/几何记录或确认接受偏差；G0 严格通过前不启动 E1。
 - [ ] E1 线性、曝光、增益、噪声
+  - [x] Legacy 预分析：旧 09-18 TCS3448 扫描 + 新功率表重算响应；输出 `src/E1/processed/legacy_tcs3448_20260918/`，不是当前 A。
+  - [x] S00013–S00021 已导出到 `unarchived/20261102_TCS3448_S00013-S00021/`；gain 预检输出 `src/E1/processed/20261102_gain_linearity_S00013-S00021/`。
+  - [~] Gain 预检：x1–x16 响应形状稳定；x32/x64 形状变化，源漂移/通道增益不一致无法区分，不能判传感器 gain 非线性；按键切档跳变待查。
+  - 正式 E1 未开始；T 线性、稳定源 gain 重复和 CFG1/ASTATUS 回读需新采集。
+  - [x] E1-TG 采集要求已导出：`docs/notes/experiments/E1_TG_ACQUISITION_REQUIREMENTS.md`、`E1_TG_QUICK_CHECKLIST.md`、`src/E1/settings/E1_TG_BLOCKS.csv`、`src/E1/scripts/e1_capture.py`。
 - [ ] E2 A 重新标定与正向验证
 - [ ] E3 先验维度、AB_k、白化、通道选择
 - [ ] E4 统一协议下的算法比较
@@ -23,28 +41,35 @@
 
 ## 1. 实验与数据主线
 
-- [~] 冻结 C0：单位、metadata、QC、hash、划分、指标。
-- [x] 建立新数据根目录 `D:\Data\Final_Research\raw`。
-- [x] 建 `data/raw` junction，不链接 Graduation。
-- [x] 旧数据只做 legacy 索引，不迁移、不引用。
+- [x] 冻结 C0：单位、metadata、QC、划分、指标。
+- [x] 实验原始数据放 `src/<experiment_id>/raw/<YYYYMMDD>_<run_id>/`；`src/**/raw/` 不进 git。
+- [x] 旧数据不做索引、不链接、不迁移。
 - [ ] 单色仪、功率计、光斑/几何审计。
 - [ ] 采集与 QC 流程。
-- [?] HPCS-320 输出与绝对标定状态
-  - 确认导出纵坐标单位、是否绝对辐照度标定、校准日期、波长范围/间隔、测量几何。
-  - 阻塞 C0/G0；确认前 `absolute_spd_allowed=false`、`lux_allowed=false`。
+- [x] 建立 `src/E1/raw/`、`processed/`、`manifest.csv` 结构。
+- [~] HPCS-320 输出与绝对标定状态
+  - 手册、规格摘要与 `EXAMPLE.csv` 已归档到 `src/C0/HPCS320/`。
+  - 绝对量按厂家校准与一级照度准确度使用；不是独立溯源。
+  - 校准日期、序列号待补；几何用照片 + 备注记录。
+- [~] TCS3448 手册与改装
+  - v1-01 存 `src/C0/TCS3448/`；v2-00 存 `docs/refs/papers/20_...pdf`。
+  - 余弦矫正器参数 `unknown`；旧 A 不作本机响应，E2 必须重标。
 - 详细实验步骤见 `docs/notes/experiments/EXPERIMENT_PLAN.md`。
 
 ## 2. 文献与知识库
 
-- [ ] 更新所有文章 PDF 版本
+- [x] 归档已下载 PDF
+  - `unarchived/` 19 篇（01–18、20）移到 `docs/refs/papers/`；`metadata.csv` 路径全部可解析。
+- [ ] 核对所有文章 PDF 版本
   - 对齐 `docs/refs/metadata.csv` 的 `access_status`、`pdf_path`、`verified`。
   - 缺 PDF 标 `TODO`；付费标准只留元数据。
-- [ ] 寻找 PDF 转文本工具
-  - 候选：PyMuPDF、pdftotext、marker；只处理开放或已授权文献。
-  - 完成标准：选型理由、命令、输出目录、失败样例。
-- [ ] 考虑搭建知识库
-  - 先明确用途：阅读卡片、全文检索、引用管理。
-  - 优先评估 Zotero + Better BibTeX；暂不自建 RAG/向量库。
+- [x] 建立 PDF→Markdown 管线
+  - MarkItDown 逐页转换，保留页码；文本型 PDF，不做 OCR。
+  - 输出 `docs/refs/text/`；手册输出到 `src/C0/<device>/`。
+- [x] 建立本地文献库
+  - SQLite FTS5，CLI 检索，返回 ID 与页码。
+  - 脚本：`src/refs/extract.py`、`build_index.py`、`search.py`、`check.py`。
+- [ ] 后续新文献按 `docs/refs/README.md` 流程维护。
 - [~] 合并 R01–R13 与现有 01–20
   - 保留旧编号；新增从 21 开始。
   - 已建 `docs/refs/technical_crosswalk.csv`；`metadata.csv` 待更新。
@@ -52,20 +77,22 @@
 
 ## 3. 器件、仪器与资料
 
-- [ ] 补充 TCS3448 手册
-  - 核对 DS001121 修订号、发布日期、SHA256。
-  - 存放 `docs/datasheets/`，同步 `docs/refs/metadata.csv`。
-- [ ] 补充单色仪、功率计、HPCS-320 的资料与参数。
+- [x] TCS3448 手册
+  - `docs/refs/papers/20_ams_osram_tcs3448_datasheet.pdf`：v2-00，2026-06-03。
+  - `src/C0/TCS3448/TCS3448_DS001121_1-01.pdf`：v1-01，2025-02-06，作版本对照。
+- [x] 补充 HPCS-320 资料与参数
+  - 手册、规格摘要、`EXAMPLE.csv` 已归档到 `src/C0/HPCS320/`。
+- [ ] 补充单色仪、功率计资料与参数。
 - [ ] 核对口径：30/32 路 LED、13/14 通道、9/31 染料单元、8000/4000 样本。
 
 ## 4. 代码与数据基础设施
 
 - [x] 新采集数据目录规范（见 C0）。
-- [~] metadata schema、QC 字段、SHA-256 清单（C0 草案已写，待冻结）。
-- [ ] 采集软件方案（暂缓，C0/G0 后再定）。
+- [x] metadata schema、QC 字段（C0 v1.0 已冻结）。
+- [ ] 采集软件方案：G0 先做最小串口读取，不做完整软件。
 - [ ] 迁移 TCS3448 代码与染料 legacy 代码。
 - [ ] 建立 `results/metrics.json` 与图表生成流程。
-- [ ] 维护 `data/manifest.csv`。
+- [ ] 维护 `src/<experiment_id>/manifest.csv`。
 
 ## 5. 论文写作与提交
 
@@ -77,5 +104,5 @@
 ## 6. 暂不做
 
 - [-] 旧数据不并入新实验。
-- [-] C0/G0 前不搭采集软件。
+- [-] C0/G0 前不搭完整采集软件。
 - [-] 暂不纳入 Fuck_Compile、Spectrum_ML_44。

@@ -1,0 +1,26 @@
+experiment_id: G0
+run_id: 20261102_G0_pairing
+date: 2026-11-02
+operator: unknown
+reference_instrument: HPCS-320
+sensor: TCS3448
+default_optics:
+  geometry_note: operator_confirmed_fixed
+  geometry_photo: missing
+pairing_basis: acquisition_order
+units:
+  tcs: raw_adc_counts
+  hpcs: mW/m2/nm
+wavelength_grid_nm: "380-780, 1 nm"
+main_metric_range_nm: "400-780"
+reference_status: manufacturer_calibrated
+absolute_spd_allowed: true
+absolute_spd_verified: false
+lux_allowed: true
+dark_model: approximated_from_20261029
+notes: >-
+  2026-11-02 G0 dry-run. TCS uptime is not wall clock.
+  Pairing uses HPCS chronological order, not independent wall-clock alignment.
+  S00001 is trial; S00002 HPCS is all-zero and excluded.
+  Dark subtraction is approximated from the 2026-10-29 dark runs.
+  Geometry is operator-confirmed and has no photo.

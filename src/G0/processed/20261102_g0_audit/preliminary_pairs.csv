@@ -1,0 +1,2 @@
+pair_id,sample_a,sample_b,basis,cosine_shape,rel_l2_shape,scale_ratio_per_exposure,delta_E_pct,delta_CCT,delta_xy,notes
+PAIR-L2-MAX,S00005,S00006,same L2 MAX source; different T/gain; HPCS E/CCT/xy close,0.9999818713569856,0.00639829213478975,0.9905283936392828,0.38321174492772897,1.0,0.00036055512754640544,sanity only; nominal gain is not an effective gain calibration

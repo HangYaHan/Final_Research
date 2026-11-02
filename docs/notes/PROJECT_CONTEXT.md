@@ -1,7 +1,7 @@
 # 项目上下文
 
-最后更新：2026-10-27
-状态：重采版；C0 约定冻结中，E1–E5 尚未开始。
+最后更新：2026-10-28
+状态：C0 v1.0 已冻结；G0 2026-11-02 数据已归档并完成审计，严格 C0 状态为 `conditional`。
 
 ## 文档定位
 
@@ -33,7 +33,7 @@
 - 中期调整后方向：《基于低成本光谱编码器件的计算光谱仪构建与光谱重建研究》。
 - 当前论文工作区：`D:\Code\Final_Research`。
 - 正文源：`docs/manuscript/`，Markdown 维护。
-- 新原始数据根目录：`D:\Data\Final_Research\raw`，通过 `data/raw` junction 访问。
+- 新原始数据根目录：`src/<experiment_id>/raw/<YYYYMMDD>_<run_id>/`；`src/**/raw/` 不进 git。
 - 旧资料库：`D:\Code\Graduation`、`D:\Code\TCS3448`，只读参考；旧数据不链接、不并入新实验。
 - 当前实验计划：C0（数据与评价约定）→ G0 → E1 → G1 → E2 → G2 → E3 → E4 → E5。
 - 所有实验数据重新采集；旧数据只作 legacy。
@@ -168,13 +168,16 @@
 ### 4.3 Final_Research
 
 - `docs/manuscript/`：六章需求稿，当前正文源。
-- `docs/refs/`：20 条文献元数据、BibTeX、阅读队列、CIE 1931 数据、技术索引 R01–R13。
+- `docs/refs/`：20 条文献元数据、BibTeX、阅读队列、CIE 1931 数据、技术索引 R01–R13、`text/` 全文 Markdown 与本地 FTS5 索引。
 - `docs/notes/experiments/`：`EXPERIMENT_PLAN.md`、`C0_DATA_PROTOCOL.md`。
 - `docs/notes/theory/`：`measurement_to_pca_svd.md`，理论讲义。
 - `docs/notes/`：本文件、迁移台账、论文写作 TODO。
 - `src/teaching/`：`toy_spectrometer.py`，教学/单元测试。
+- `src/G0/raw/20261102_G0_pairing/`：2026-11-02 G0 数据；12 条 TCS（S00001 试采）、11 个唯一 HPCS。
+- `src/G0/processed/20261102_pairing.csv`：S00002–S00012 与 HPCS 的配对表。
+- `src/G0/processed/20261102_HPCS_duplicates.csv`：已删除的 10 个 HPCS 完全重复文件记录。
 - `MainText/`、`src/tcs3448/`、`src/legacy_dye/`、`talks/`：待填充或待迁移。
-- `data/raw/`：指向 `D:\Data\Final_Research\raw` 的 junction。
+- `src/<experiment_id>/raw/`：实验原始数据；采集后按文本约定视为只读，不进 git。
 
 ## 5. 已知技术问题
 
@@ -220,9 +223,9 @@
 
 ## 7. 缺失资产与未决状态
 
-1. **HPCS-320 状态待确认**：导出纵坐标单位、是否绝对辐照度标定、校准日期、波长范围/间隔、几何。确认前 `absolute_spd_allowed=false`、`lux_allowed=false`。
+1. **HPCS-320 厂家校准**：手册与样例已归档到 `src/C0/HPCS320/`；型号、系统版本、波长范围/间隔、FWHM、波长/照度准确度已记录。绝对量按厂家校准与一级照度准确度使用，未独立溯源；序列号、校准日期、几何待补。
 2. **单色仪/功率计参数待确认**：实际带宽、杂散、order-sorting、波长校准、光斑几何。
-3. 新原始数据目录已建，但尚无数据；C0 未冻结。
+3. G0 2026-11-02 数据已归档到 `src/G0/raw/20261102_G0_pairing/`；12 条 TCS 中 S00001 为试采，S00002 HPCS 全零排除，S00003–S00012 为 10 条有效对。审计输出在 `src/G0/processed/20261102_g0_audit/`；严格 C0 为 `conditional`，缺口为暗场近似、几何无照片、无逐样本墙钟。
 4. TCS3448 旧原始标定数据：`MONO.CSV`、`absolute_response.csv`、`A`、`SIX/`、`standard/`、power 表均不迁；旧结果只作 legacy。
 5. 文献 PDF：`docs/refs/metadata.csv` 记录已下载，但 `papers/` 不存在；技术索引 R02–R13 多为 `TODO`。
 6. 学校最终论文模板：Word/LaTeX 模板未找到。
@@ -235,13 +238,13 @@
 | ID | 决策 | 状态 |
 |---|---|---|
 | M-01 | 正文以 `docs/manuscript/` 六章大纲为准 | 已定 |
-| M-02 | 所有数据重新采集；新原始数据放 `D:\Data\Final_Research\raw`，不链接 Graduation | 已定 |
+| M-02 | 所有数据重新采集；实验原始数据放 `src/<experiment_id>/raw`，不链接 Graduation | 已定 |
 | M-03 | 旧数据、旧结果只作 legacy，不进入新训练/验证/测试/标定 | 已定 |
 | M-04 | 正文用 Markdown 维护，`MainText/` 只放导出物 | 已定 |
 | M-05 | Fuck_Compile、Spectrum_ML_44 暂不纳入，先记 TODO | 已定 |
 | M-06 | E0 取消，拆为 C0 数据与评价约定；C0 冻结后才启动 E1 | 已定 |
 | M-07 | `G_TODO.md` 为全局总领 TODO；`docs/notes/TODO.md` 只负责论文写作 | 已定 |
-| M-08 | 旧数据不建 junction，只在 `docs/data/LEGACY_DATA.md` 登记 | 已定 |
+| M-08 | 旧数据不建 junction，不进入仓库 | 已定 |
 
 ## 9. 开放决策
 
@@ -249,7 +252,7 @@
 
 - **D-01 第四章中心变量**：以 `AB_k` 有效测量维度为中心，还是以正向模型失配为中心，或两者并重。
 - **D-02 第五章主方法**：物理约束后处理、先验/失配补偿，或基线足够、转为比较/负结果。
-- **D-03 第六章 Lux 验证**：是否具备绝对光谱/照度参考、余弦响应和独立测试条件。当前 HPCS-320 状态待确认，确认前 `lux_allowed=false`。
+- **D-03 第六章 Lux 验证**：是否具备绝对光谱/照度参考、余弦响应和独立测试条件。当前 HPCS-320 按厂家校准使用，未独立溯源；`lux_allowed=true` 但必须记录几何。
 - **D-04 染料路线**：非主体、对照研究、独立章节三选一；先做数据可用性审查。
 - **D-05 操作性定义**：“可见光”“通用”“分辨率”“微型”的论文内定义。
 - **D-06 染料专题进入位置**：与 D-04 联动，不能形成严格可比实验则不放主线。
@@ -271,24 +274,29 @@
 
 ## 11. 当前阶段
 
-阶段：C0 数据与评价约定冻结中。
+阶段：C0 v1.0 已冻结；G0 2026-11-02 数据已归档并完成 dry-run 审计与 preliminary；严格 C0 为 `conditional`。
 
 已完成：
 
 - 阶段 0：上下文、迁移台账、全局/写作 TODO、README/AGENTS/.gitignore；
 - `unarchived/` 四份材料已规范化并归档；
 - 建立 `EXPERIMENT_PLAN.md`（E0 → C0，重采版）；
-- 建立 `C0_DATA_PROTOCOL.md` 草案；
-- 建立 `docs/data/LEGACY_DATA.md` 旧数据索引；
-- 建立新原始数据根目录与 `data/raw` junction；
-- 迁入 `scope.md`、`decisions.md`、旧大纲、开题、中期、旧稿。
+- 建立并冻结 `C0_DATA_PROTOCOL.md` v1.0；
+- 实验原始数据改为 `src/<experiment_id>/raw`；`src/**/raw/` 不进 git；
+- 迁入 `scope.md`、`decisions.md`、旧大纲；开题、中期、旧稿已删除；旧数据索引已移除；
+- HPCS-320 手册、规格摘要与 `EXAMPLE.csv` 已归档到 `src/C0/HPCS320/`；
+- TCS3448 datasheet v1-01 已归档到 `src/C0/TCS3448/`，余弦矫正器参数记 `unknown`；
+- 建立 MarkItDown 逐页转换与 SQLite FTS5 文献库（`docs/refs/text/`、`index.sqlite`）；
+- G0 2026-11-02 数据已归档；HPCS 10 个完全重复文件已删除；配对表已建（1 trial + 1 excluded + 10 paired）；审计、指标单测与 preliminary 已生成。
+- 用 2026-09-18 旧 TCS3448 单色扫描 + 新 200W 钨灯功率表完成 legacy 响应重算；输出 `src/E1/processed/legacy_tcs3448_20260918/`，不是当前 A。
+- S00013–S00021 已导出到 `unarchived/20261102_TCS3448_S00013-S00021/`；gain 预检见 `src/E1/processed/20261102_gain_linearity_S00013-S00021/`。x1–x16 响应形状稳定；x32/x64 形状变化，源漂移/通道增益不一致无法区分，不能判传感器 gain 非线性。
+- E1-TG 采集要求已导出：`docs/notes/experiments/E1_TG_ACQUISITION_REQUIREMENTS.md`、`E1_TG_QUICK_CHECKLIST.md`、`src/E1/settings/E1_TG_BLOCKS.csv`、`src/E1/scripts/e1_capture.py`。
 
 未完成：
 
-- HPCS-320 状态确认；
+- HPCS-320 序列号、校准日期、测量几何确认；
 - 单色仪/功率计参数确认；
-- C0 冻结；
-- G0 dry-run；
+- G0 严格 C0 收尾：精确暗场、几何记录、逐样本时间或确认接受偏差；
 - E1–E5；
 - 代码迁移、写作工作流、最终导出。
 
