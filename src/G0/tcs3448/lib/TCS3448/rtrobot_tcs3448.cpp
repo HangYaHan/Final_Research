@@ -212,6 +212,20 @@ int8_t RTrobot_TCS3448::configFlickerEngine() {
 	return 0;
 }
 
+void RTrobot_TCS3448::setFlickerConfig(uint16_t time, uint8_t gain, bool enable) {
+    bool was_enabled = (_dev.operate_mode & TCS3448_OPERAT_MODE_FDEN) != 0;
+    if (was_enabled) {
+        _dev.operate_mode &= (uint8_t)~TCS3448_OPERAT_MODE_FDEN;
+        setOperateMode();
+    }
+    _dev.flicker_time = time;
+    _dev.flicker_gain = gain;
+    configFlickerEngine();
+    if (enable) _dev.operate_mode |= TCS3448_OPERAT_MODE_FDEN;
+    else _dev.operate_mode &= (uint8_t)~TCS3448_OPERAT_MODE_FDEN;
+    setOperateMode();
+}
+
 void RTrobot_TCS3448::setOperateMode() {
 	if (_dev.wen_mode) {
 		_write(TCS3448_REG_WTIME, &_dev.wait_time, 1);
@@ -370,6 +384,11 @@ int8_t RTrobot_TCS3448::getStatus(rtrobot_tcs3448_status_t* status_data) {
 	return 0;
 }
 
+void RTrobot_TCS3448::clearSaturationStatus(void) {
+    uint8_t status = 0x80;
+    _write(TCS3448_REG_STATUS, &status, 1);
+}
+
 void RTrobot_TCS3448::fifoConfig(const rtrobot_tcs3448_fifo_config_t* config) {
 	uint8_t fifo_map_val = 0;
 	if (config->store_astatus) fifo_map_val |= (1 << 0);
@@ -501,6 +520,27 @@ bool RTrobot_TCS3448::readAllChannels(rtrobot_tcs3448_data_t* data) {
 			break;
 	}
 	return true;
+}
+
+int8_t RTrobot_TCS3448::readRawFrame(uint8_t* astatus, uint8_t* status2, uint8_t* status4, uint16_t* adata18) {
+    if (astatus == NULL || status2 == NULL || status4 == NULL || adata18 == NULL) return -1;
+    _setConfigMode(RTROBOT_DISABLE);
+
+    int8_t i2c_status = _read(TCS3448_REG_STATUS_2, status2, 1);
+    if (i2c_status != 0) return i2c_status;
+
+    i2c_status = _read(TCS3448_REG_STATUS_4, status4, 1);
+    if (i2c_status != 0) return i2c_status;
+
+    uint8_t raw[37] = { 0 };
+    i2c_status = _read(TCS3448_REG_ASTATUS, raw, sizeof(raw));
+    if (i2c_status != 0) return i2c_status;
+
+    *astatus = raw[0];
+    for (uint8_t i = 0; i < 18; i++) {
+        adata18[i] = (uint16_t)raw[1 + i * 2] | ((uint16_t)raw[2 + i * 2] << 8);
+    }
+    return 0;
 }
 
 void RTrobot_TCS3448::calculateCCTLux(rtrobot_tcs3448_data_t* data) {

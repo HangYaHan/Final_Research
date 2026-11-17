@@ -200,6 +200,7 @@ public:
     void setGain(uint8_t gain);
     uint8_t getGain();
     int8_t configFlickerEngine();
+    void setFlickerConfig(uint16_t time, uint8_t gain, bool enable);
     void setOperateMode();
     void setLowPowerMode(bool state);
     
@@ -218,9 +219,11 @@ public:
     void triggerManualAutozero();
 
     int8_t getStatus(rtrobot_tcs3448_status_t* status_data);
+    void clearSaturationStatus(void);
     uint8_t readStatus2(void);
     uint8_t readStatus4(void);
     bool readAllChannels(rtrobot_tcs3448_data_t* data);
+    int8_t readRawFrame(uint8_t* astatus, uint8_t* status2, uint8_t* status4, uint16_t* adata18);
     void calculateCCTLux(rtrobot_tcs3448_data_t* data);
 
     void fifoConfig(const rtrobot_tcs3448_fifo_config_t* config);

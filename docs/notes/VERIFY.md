@@ -1086,3 +1086,82 @@ C:\Users\Dxr\.platformio\penv\Scripts\platformio.exe run -e storage_scan -t uplo
   - CSV header 末尾含 `vis2,vis3,astatus_raw,again_status`.
 - 说明：`frame_sat` 是整帧 OR，VIS2/VIS3 饱和可解释“13 柱不高但 frame_sat=1”；现有数据可据此定位.
 - `samples=81, next_id=82` 未变；未 commit.
+
+## 2026-11-17 RAW 全 18 槽诊断与 ADC5/FD 通道
+- 驱动 `rtrobot_tcs3448`：
+  - 新增 `readRawFrame()`：先读 STATUS2/STATUS4，再从 0x94 起连续读 37 字节（ASTATUS + 18×16bit），按手册锁存语义取同帧数据.
+  - 不做 AVALID 门控；AVALID 随帧输出，便于长积分下诊断.
+- 固件 `storage_scan.cpp`：
+  - 新增只读命令 `RAW [n]`（1–20 帧），输出 `#RAW`、`#RAW_CH`、`#RAW_AUX`.
+  - `#RAW_CH` 明确区分 4/10/16 槽（VIS）与 5/11/17 槽（CH5/ADC5）；后三槽此前从未读取/显示.
+  - 不改 `readAllChannels()`、AGC、CSV、SPIFFS；`samples=81, next_id=82` 未变.
+- 编译/上传：`python -m platformio run -e storage_scan`、`-t upload --upload-port COM4`，均 SUCCESS；RAM 8.0%，Flash 12.6%.
+- 实测 COM4（本机环境光较暗，AE OFF）：
+  - 183.48 ms、x2048：`vis(4/10/16)=372/372/372`（0.6%），`ch5(5/11/17)=9264/9250/9248`（14.1%），12 个光谱槽最大 397（0.6%）.
+  - 1.424 s、x2048：`ch5=65535`，12 槽最大 3076（4.7%），`STATUS2 ASAT_DIG=1`，但 `ASTATUS bit7(frame_sat)=0`.
+  - 8.000 s、x2048：`ch5=65535`，12 槽最大 10950（16.7%），`ASAT_DIG=1`，`frame_sat` 仍为 0.
+- 结论（待核）：
+  - 18 通道 SMUX 每周期是 4 光谱 + 1×VIS（2 个 VIS/CLEAR PD 合并读出）+ 1×ADC5；ADC5 数据在 5/11/17 槽.
+  - 手册 10.2.2.4：`FDEN=0` 时 ADC5 自动使用与 ADC0–4 相同的增益和积分时间；FD 光电二极管无滤波且响应更高，因此先饱和.
+  - 13 柱与 AGC 峰值都不包含 ADC5，所以出现“柱不高但整帧饱和”；ADC5 饱和还会进入 `STATUS2 ASAT_DIG`（FDEN=0 时按 ALS 饱和计）.
+  - 本机只触发数字饱和时 ASTATUS bit7 未置位；`frame_sat` 不能单独当作整帧数字饱和判据，STATUS2 的 ASAT_ANA/ASAT_DIG 必须同时看.
+  - 需在用户实际光照下用 `RAW` 复核：若 `ch5` 先到 65535、12 光谱槽和 VIS 仍低，则确认是 ADC5/FD 先饱和.
+- No commit.
+
+## 2026-11-17 ADC5/FD 饱和复现与 AF/CLR 验证（补充）
+- 复现（AF 0，FDEN=0；183.48 ms、x64、fullscale=65535）：
+  - `RAW_CH`：12 光谱槽最大 7628（11.6%），`vis=4426`（6.8%），`ch5(5/11/17)=65535`（100%）.
+  - `ASTATUS=0x87`（bit7=1），`STATUS2=0x1C`（ASAT_ANA=1, ASAT_DIG=1），`frame_sat=1`.
+  - 即：13 柱均未到满量程，但 ADC5 已饱和并把整帧判为饱和；与用户现象一致.
+  - 同条件下 `AF 1`（FDEN=1, FD_TIME=999, FD_GAIN=x0.5）：`ch5=0`，`ASTATUS=0x07`（bit7=0），`frame_sat=0`；12 光谱槽不变（fy 6950→6930、fxl 7600→7580）.
+- `ASTATUS bit7` 经验判读：
+  - 1.424 s / 8 s 仅数字饱和（`ASAT_ANA=0, ASAT_DIG=1`）时 bit7=0；
+  - 出现 `ASAT_ANA=1` 时 bit7=1.
+  - 当前固件的 `frame_sat` 实际更接近“模拟饱和”指示，而非完整的数字/模拟 OR；待用更多样本确认.
+- `STATUS2` 粘滞：
+  - 条件存在时写 STATUS(0x93) bit7 清不掉（会立即重新置位）；
+  - 条件解除后 `CLR` 可清零，实测 `asat/dsat 1/1 → 0/0`.
+- 固件改动：
+  - 默认初始化 `FDEN=1, FD_TIME=999, FD_GAIN=x0.5`，让 ADC5 走独立低增益，不再参与 ALS 高增益饱和.
+  - 新增 `AF 0|1` 切换 FDEN，`CLR` 清 STATUS 饱和位；`#HELP` 同步.
+  - 实测 `samples=81, next_id=82` 未变；未 commit.
+- 待核（不在本次改动）：
+  - 代码检查发现 `configureWaitFor()` 只改本地 `dev`，而 `tcs` 内部 `_dev` 是 begin 时的副本；WEN/WTIME 是否实际写入需回读 ENABLE(0x80)/WTIME(0x83) 确认.
+  - 若 WEN 未生效，`#INFO` 的 `wen/wtime` 与实际不符，`AVALID` 轮询和 `last_frame_sat` 可能变旧；需单独修复与验证.
+
+
+
+
+## 2026-11-17 E2 单色仪自动扫描（ZolixScan + TCS3448）
+- 新脚本：`src/E2/scripts/mono_scan_capture.py`
+  - ZolixScan 用 pywinauto `win32` backend 读取控件：波长 `1015`、步长 `1006`、目标 `1007`、Go `1024`、状态 `59393`；坐标每次运行时动态取。
+  - 移动方式：目标框 + Go（绝对移动）；不依赖 +10 的固定坐标。
+  - TCS 串口复用 `pair_capture.py` 的 `I/AF/AE/T/G/R/STATE` 函数；采集前发 `CLR` 清粘滞 STATUS2，再校验 `frame_sat/asat/dsat=0`。
+  - 输出 `meta.yaml/samples.csv/qc.csv/frames/logs`；不采功率参考，不生成绝对 A。
+- 权限：ZolixScanBasic 以管理员权限运行；普通进程无法模拟输入。脚本在非 dry-run 时会尝试 UAC 自提权；也可用管理员终端运行。`--dry-run` 只读，不需要管理员。
+- 最小测试：520→530 nm、1 帧、T=183.48 ms、x64。
+  - 回读 520.00/530.00 nm；`frame_sat=0`、`sat=0`；peak 9587→8396。
+- 正式扫描：400–800 nm、10 nm、41 点、每点 5 帧、settle 1 s、无暗场、无功率参考。
+  - 运行：`Start-Process python -ArgumentList '...mono_scan_capture.py','--out','...20261117_E2_mono_400-800',... -Verb RunAs -Wait`
+  - 输出：`src/E2/raw/20261117_E2_mono_400-800/`；`samples.csv` 42 行（含表头），`frames/` 41 个文件，每点 5 帧。
+  - 校验：41 点网格 400:10:800；回读与目标最大误差 0 nm；`qc_status` 全 `ok`；`sat_frames=0`、`frame_sat_frames=0`。
+  - peak 范围 1925–21696 counts（4.1%–33.1% fullscale）；最大在 690 nm；400 nm 最低。
+- 说明/待核：
+  - 本 run 是 TCS3448 原始 counts 扫描，不是功率归一化的 E2 响应矩阵 A；`power_reference: none`。
+  - `meta.yaml` 的 `grating/slit_nm/bandwidth_nm/geometry` 仍为 unknown，需人工补录。
+  - 本次 `dark: skipped`；正式 E2 结论前需补暗场与功率参考。
+  - 已更新 `src/E2/manifest.csv`（assets 行，qc=ok）；未 commit。
+
+## 2026-11-17 E2 三次重复扫描（R2 Go / R3 step）
+- R2：`src/E2/raw/20261117_E2_mono_400-800_R2_goto/`；绝对 Go；41 点 × 5 帧；qc 全 ok；peak 1937–21834，最大 690 nm；无饱和.
+- R3：`src/E2/raw/20261117_E2_mono_400-800_R3_step/`；步进式：先 Go 到 400 nm，步长框设 10，之后每点 `+`；41 点 × 5 帧；qc 全 ok；peak 1945–23974，最大 690 nm；无饱和.
+- 三份数据（R1/R2/R3）：网格均为 400:10:800，回读误差 0 nm，每点 5 帧，`sat=0/frame_sat=0`.
+- 重复性（逐波长 peak）：
+  - R1–R2：median rel-diff 0.52%，max 1.0%，corr 1.00000.
+  - R1–R3：median 10.8%，max 20.2%，corr 0.99624.
+  - R2–R3：median 10.4%，max 19.6%，corr 0.99623.
+  - R3 整体比 R1/R2 高约 10%，时间上 R3 最后；更像光源/单色仪输出漂移，不能据此说步进模式偏高，待核.
+- 临时步进测试（400–420）已删除，`src/E2/manifest.csv` 只保留三份正式数据.
+- `src/E2/scripts/mono_scan_capture.py` 现支持 `--mode goto|step`；步进模式仍需管理员权限，`--dry-run` 只读.
+- 仍缺：功率参考、暗场、grating/slit/bandwidth/geometry；三份均为原始 counts，不是 E2 响应矩阵 A.
+- No commit.

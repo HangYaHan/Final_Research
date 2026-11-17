@@ -206,7 +206,7 @@ static void printInfo() {
 }
 
 static void printHelp() {
-    Serial.println("#HELP,I|STATE|ABORT|RESET|AE 0|1|T <atime> <astep>|G <gain_idx>|A|S|V <id>|R <n>|EXPORT|CLEAR|?");
+    Serial.println("#HELP,I|STATE|ABORT|RESET|AE 0|1|T <atime> <astep>|G <gain_idx>|AF 0|1|CLR|A|S|V <id>|R <n>|RAW [n]|EXPORT|CLEAR|?");
 }
 
 static void abortMeasurement() {
@@ -744,6 +744,50 @@ static void clearSamples() {
     Serial.println("#CLEARED");
 }
 
+static void printRawFrame() {
+    uint8_t astatus = 0;
+    uint8_t status2 = 0;
+    uint8_t status4 = 0;
+    uint16_t adata[18] = {0};
+    int8_t rc = tcs.readRawFrame(&astatus, &status2, &status4, adata);
+    if (rc != 0) {
+        Serial.printf("#RAW_ERROR,code=%d,status2=0x%02X,avalid=%u\n",
+                      rc, status2, (status2 >> 6) & 1);
+        return;
+    }
+
+    uint32_t fs = fullscaleFor(mon_atime, mon_astep);
+    uint16_t vis_max = adata[4];
+    if (adata[10] > vis_max) vis_max = adata[10];
+    if (adata[16] > vis_max) vis_max = adata[16];
+    uint16_t ch5_max = adata[5];
+    if (adata[11] > ch5_max) ch5_max = adata[11];
+    if (adata[17] > ch5_max) ch5_max = adata[17];
+
+    uint16_t spectral_max = 0;
+    const uint8_t spectral_slots[] = {0, 1, 2, 3, 6, 7, 8, 9, 12, 13, 14, 15};
+    for (uint8_t i = 0; i < sizeof(spectral_slots); i++) {
+        uint16_t v = adata[spectral_slots[i]];
+        if (v > spectral_max) spectral_max = v;
+    }
+
+    Serial.printf("#RAW,astatus=0x%02X,frame_sat=%u,again_status=%u,status2=0x%02X,asat_ana=%u,asat_dig=%u,als_valid=%u,status4=0x%02X,atime=%u,astep=%u,T=%.2fms,gain=%s,fullscale=%lu\n",
+                  astatus, (astatus >> 7) & 1, astatus & 0x0F,
+                  status2, (status2 >> 3) & 1, (status2 >> 4) & 1, (status2 >> 6) & 1,
+                  status4, mon_atime, mon_astep,
+                  integrationFor(mon_atime, mon_astep), gainLabel(mon_gain),
+                  (unsigned long)fs);
+    Serial.printf("#RAW_CH,fz=%u,fy=%u,fxl=%u,nir=%u,vis_1=%u,ch5_1=%u,f2=%u,f3=%u,f4=%u,f6=%u,vis_2=%u,ch5_2=%u,f1=%u,f7=%u,f8=%u,f5=%u,vis_3=%u,ch5_3=%u\n",
+                  adata[0], adata[1], adata[2], adata[3], adata[4], adata[5],
+                  adata[6], adata[7], adata[8], adata[9], adata[10], adata[11],
+                  adata[12], adata[13], adata[14], adata[15], adata[16], adata[17]);
+    Serial.printf("#RAW_AUX,vis_max=%u,ch5_max=%u,ch5_pct=%.1f,spectral_max=%u,spectral_pct=%.1f\n",
+                  vis_max, ch5_max,
+                  fs ? (float)ch5_max * 100.0f / (float)fs : 0.0f,
+                  spectral_max,
+                  fs ? (float)spectral_max * 100.0f / (float)fs : 0.0f);
+}
+
 static void handleCommand(String line) {
     line.trim();
     if (line == "I") {
@@ -786,6 +830,28 @@ static void handleCommand(String line) {
         mon_frame_count = 3;
         setFlash("AE");
         Serial.println("#AGC_REQUEST");
+    } else if (line == "AF 0" || line == "AF 1") {
+        bool enable = (line == "AF 1");
+        tcs.setFlickerConfig(999, 0, enable);
+        Serial.printf("#FLICKER,enabled=%u,fd_time=999,fd_gain=x0.5\n", enable ? 1 : 0);
+        printInfo();
+    } else if (line == "CLR") {
+        tcs.clearSaturationStatus();
+        Serial.println("#STATUS_CLEARED");
+    } else if (line == "RAW" || line.startsWith("RAW ")) {
+        if (capture_active || busy || stream_remaining) {
+            Serial.println("#ERROR,code=SENSOR_BUSY");
+            return;
+        }
+        unsigned frames = line.length() > 3 ? line.substring(3).toInt() : 1;
+        if (frames < 1) frames = 1;
+        if (frames > 20) frames = 20;
+        for (unsigned i = 0; i < frames; i++) {
+            printRawFrame();
+            if (i + 1 < frames) {
+                delay(settleFor(integrationFor(mon_atime, mon_astep)) + 50);
+            }
+        }
     } else if (line == "S") {
         startCapture();
     } else if (line.startsWith("V")) {
@@ -1050,6 +1116,7 @@ void setup() {
     if (!sensor_ok) Serial.println("#ERROR,code=SENSOR_INIT");
 
     if (sensor_ok) applyMonitor();
+    if (sensor_ok) tcs.setFlickerConfig(999, 0, true);
     printInfo();
     buttons.begin(BTN_PINS);
     oled.begin(OLED_SCK, OLED_MOSI, OLED_CS, OLED_DC, OLED_RES);

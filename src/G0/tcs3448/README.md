@@ -23,6 +23,9 @@ C:\Users\Dxr\.platformio\penv\Scripts\platformio.exe run -e debug_scan -t upload
 I      信息
 R 30   采 30 帧
 S      单帧
+RAW 3  只读诊断：ASTATUS/STATUS2 + 全 18 槽，3 帧
+AF 0|1 关闭/开启 FDEN（ADC5；默认开启，FD_GAIN=x0.5）
+CLR    清 STATUS 饱和位（条件解除后才会保持 0）
 ?      帮助
 ```
 
@@ -63,7 +66,7 @@ storage_scan
 - `frame_sat` 来自 ASTATUS 0x94，和该帧 ALS 数据锁存对应；`asat/dsat` 仅作 STATUS2 诊断
 - `vis2/vis3` 为 18 通道 SMUX 的额外 VIS/CLEAR 读出；`astatus_raw`/`again_status` 用于帧状态诊断
 - 配置存 `/CONFIG.CSV`
-- 上位机命令：`I / STATE / ABORT / RESET / AE 0|1 / T <atime> <astep> / G <gain_idx> / A / S / V <id> / R <n> / EXPORT / CLEAR / ?`
+- 上位机命令：`I / STATE / ABORT / RESET / AE 0|1 / T <atime> <astep> / G <gain_idx> / AF 0|1 / CLR / A / S / V <id> / R <n> / RAW [n] / EXPORT / CLEAR / ?`
 - `AE 0` 关闭自动增益/自动换档，`R` 使用固定 monitor 设置；`AE 1` 恢复自动。
 - `ABORT` 清除卡住的 `capture_active/busy/stream`；`RESET` 软重启 ESP32；capture 超时自动恢复。
 - `#INFO` 含 `wtime/wen/busy/capture/stream` 诊断字段；`STATE` 返回硬件/固件状态与 `ALS_TRIG` 等标志。
