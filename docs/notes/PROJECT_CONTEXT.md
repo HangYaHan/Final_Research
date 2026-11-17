@@ -274,7 +274,7 @@
 
 ## 11. 当前阶段
 
-阶段：C0 v1.0 已冻结；G0 2026-11-02 数据已归档并完成 dry-run 审计与 preliminary；严格 C0 为 `conditional`。
+阶段：C0 v1.0 已冻结；G0 严格 C0 为 `conditional`；E1-TG 预采集进行中，S1 的 T/G1 已采；E4 68 对配对数据已归档但仅探索。
 
 已完成：
 
@@ -289,15 +289,19 @@
 - 建立 MarkItDown 逐页转换与 SQLite FTS5 文献库（`docs/refs/text/`、`index.sqlite`）；
 - G0 2026-11-02 数据已归档；HPCS 10 个完全重复文件已删除；配对表已建（1 trial + 1 excluded + 10 paired）；审计、指标单测与 preliminary 已生成。
 - 用 2026-09-18 旧 TCS3448 单色扫描 + 新 200W 钨灯功率表完成 legacy 响应重算；输出 `src/E1/processed/legacy_tcs3448_20260918/`，不是当前 A。
-- S00013–S00021 已导出到 `unarchived/20261102_TCS3448_S00013-S00021/`；gain 预检见 `src/E1/processed/20261102_gain_linearity_S00013-S00021/`。x1–x16 响应形状稳定；x32/x64 形状变化，源漂移/通道增益不一致无法区分，不能判传感器 gain 非线性。
+- S00013–S00021 已归档到 `src/E1/raw/20261102_TCS3448_S00013-S00021/`；gain 预检见 `src/E1/processed/20261102_gain_linearity_S00013-S00021/`。x1–x16 响应形状稳定；x32/x64 形状变化，源漂移/通道增益不一致无法区分，不能判传感器 gain 非线性。
+- 2026-11-04 68 对 TCS3448/HPCS 配对数据已归档到 `src/E4/raw/20261104_E4_pairs_68/`，分析在 `src/E4/processed/20261104_E4_pairs_68/`；缺 meta/samples/qc、光源标签和逐样本墙钟，仅文件顺序配对，只能标探索。
+- 2026-11-03 `live_spectrum`/`latest3` 已删除；旧功率表 xlsx 已删除，等待严格重测。
 - E1-TG 采集要求已导出：`docs/notes/experiments/E1_TG_ACQUISITION_REQUIREMENTS.md`、`E1_TG_QUICK_CHECKLIST.md`、`src/E1/settings/E1_TG_BLOCKS.csv`、`src/E1/scripts/e1_capture.py`。
+- 2026-11-02 S1 已采 T block + G1 light/dark：`src/E1/raw/20261102_E1_TG_S1/`；初步 T/gain 线性良好，暗场全零；G2/G3 未完成。
 
 未完成：
 
 - HPCS-320 序列号、校准日期、测量几何确认；
-- 单色仪/功率计参数确认；
+- 单色仪/功率计参数确认；功率数据需严格重测（旧 xlsx 已删除）；
 - G0 严格 C0 收尾：精确暗场、几何记录、逐样本时间或确认接受偏差；
-- E1–E5；
+- E4 68 对补 metadata/光源标签后才能做分组验证；
+- E1 G2/G3、HPCS 源监视、CFG1/ASTATUS 回读；E2–E5；
 - 代码迁移、写作工作流、最终导出。
 
 ## 12. 参考来源

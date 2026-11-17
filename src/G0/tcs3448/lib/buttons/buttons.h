@@ -14,8 +14,11 @@ public:
     bool pressed(uint8_t n);
 
 private:
-    uint8_t _pins[BTN_COUNT];
-    bool   _prev[BTN_COUNT];
+    uint8_t  _pins[BTN_COUNT];
+    bool     _prev[BTN_COUNT];
+    bool     _last[BTN_COUNT];
+    bool     _stable[BTN_COUNT];
+    uint32_t _change_t0[BTN_COUNT];
 };
 
 extern Buttons buttons;

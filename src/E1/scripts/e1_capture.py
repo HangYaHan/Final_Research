@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+﻿#!/usr/bin/env python
 """Capture E1 T/gain linearity blocks from TCS3448 storage_scan over serial."""
 
 from __future__ import annotations
@@ -167,12 +167,26 @@ def main() -> None:
 
     settings = read_settings(args.settings, args.block)
     log: list[str] = []
-    samples: list[dict[str, object]] = []
-    qc_rows: list[dict[str, object]] = []
     existing_ids: set[str] = set()
-    if (out / "samples.csv").exists():
-        with (out / "samples.csv").open(encoding="utf-8", newline="") as handle:
+    samples_path = out / "samples.csv"
+    qc_path = out / "qc.csv"
+    samples_exists = samples_path.exists()
+    qc_exists = qc_path.exists()
+    if samples_exists:
+        with samples_path.open(encoding="utf-8", newline="") as handle:
             existing_ids = {row["sample_id"] for row in csv.DictReader(handle)}
+
+    samples_handle = samples_path.open("a", encoding="utf-8", newline="")
+    qc_handle = qc_path.open("a", encoding="utf-8", newline="")
+    samples_writer = csv.DictWriter(samples_handle, fieldnames=SAMPLE_FIELDS)
+    qc_writer = csv.DictWriter(
+        qc_handle,
+        fieldnames=["sample_id", "block", "T_ms", "gain_idx", "frames", "peak", "sat_frames", "qc_status", "fullscale", "notes"],
+    )
+    if not samples_exists:
+        samples_writer.writeheader()
+    if not qc_exists:
+        qc_writer.writeheader()
 
     with serial.Serial(args.port, args.baud, timeout=0.5) as ser:
         time.sleep(1.0)
@@ -212,37 +226,37 @@ def main() -> None:
                 if sat_frames:
                     qc_status = "saturated"
                 gain_label = GAIN_LABELS[gain_idx] if 0 <= gain_idx < len(GAIN_LABELS) else "?"
-                samples.append(
+                sample_row = {
+                    "sample_id": sample_id,
+                    "run_id": run_id,
+                    "kind": args.kind,
+                    "block": setting["block"],
+                    "setting_id": base_id,
+                    "repeat": repeat,
+                    "timestamp": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+                    "T_ms": info.get("T", f"{integration_ms(atime, astep):.2f}").replace("ms", ""),
+                    "atime": atime,
+                    "astep": astep,
+                    "gain_idx": gain_idx,
+                    "gain_label": gain_label,
+                    "source_level": setting.get("source_level", ""),
+                    "nd_filter": setting.get("nd_filter", ""),
+                    "frames_file": frame_path.relative_to(out).as_posix(),
+                    "frame_count": len(rows),
+                    "peak": peak,
+                    "sat_frames": sat_frames,
+                    "qc_status": qc_status,
+                    "gain_cfg1": "unknown",
+                    "gain_astatus": "unknown",
+                    "notes": setting.get("notes", ""),
+                }
+                samples_writer.writerow(sample_row)
+                samples_handle.flush()
+                qc_writer.writerow(
                     {
                         "sample_id": sample_id,
-                        "run_id": run_id,
-                        "kind": args.kind,
                         "block": setting["block"],
-                        "setting_id": base_id,
-                        "repeat": repeat,
-                        "timestamp": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
-                        "T_ms": info.get("T", f"{integration_ms(atime, astep):.2f}").replace("ms", ""),
-                        "atime": atime,
-                        "astep": astep,
-                        "gain_idx": gain_idx,
-                        "gain_label": gain_label,
-                        "source_level": setting.get("source_level", ""),
-                        "nd_filter": setting.get("nd_filter", ""),
-                        "frames_file": frame_path.relative_to(out).as_posix(),
-                        "frame_count": len(rows),
-                        "peak": peak,
-                        "sat_frames": sat_frames,
-                        "qc_status": qc_status,
-                        "gain_cfg1": "unknown",
-                        "gain_astatus": "unknown",
-                        "notes": setting.get("notes", ""),
-                    }
-                )
-                qc_rows.append(
-                    {
-                        "sample_id": sample_id,
-                        "block": setting["block"],
-                        "T_ms": samples[-1]["T_ms"],
+                        "T_ms": sample_row["T_ms"],
                         "gain_idx": gain_idx,
                         "frames": len(rows),
                         "peak": peak,
@@ -252,17 +266,17 @@ def main() -> None:
                         "notes": "serial capture",
                     }
                 )
-                print(f"{sample_id}: T={samples[-1]['T_ms']} gain={gain_label} peak={peak} sat={sat_frames} {qc_status}")
+                qc_handle.flush()
+                existing_ids.add(sample_id)
+                print(f"{sample_id}: T={sample_row['T_ms']} gain={gain_label} peak={peak} sat={sat_frames} {qc_status}", flush=True)
 
-    append_csv(out / "samples.csv", SAMPLE_FIELDS, samples)
-    append_csv(
-        out / "qc.csv",
-        ["sample_id", "block", "T_ms", "gain_idx", "frames", "peak", "sat_frames", "qc_status", "fullscale", "notes"],
-        qc_rows,
-    )
+    samples_handle.close()
+    qc_handle.close()
     (out / "logs" / "serial.log").write_text("\n".join(log) + "\n", encoding="utf-8")
     print(f"wrote {out}")
 
 
 if __name__ == "__main__":
     main()
+
+

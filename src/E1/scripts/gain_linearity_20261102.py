@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-RAW = ROOT / "unarchived" / "20261102_TCS3448_S00013-S00021" / "DATA"
+RAW = ROOT / "src" / "E1" / "raw" / "20261102_TCS3448_S00013-S00021" / "DATA"
 OUT = ROOT / "src" / "E1" / "processed" / "20261102_gain_linearity_S00013-S00021"
 CHANNELS = ["f1", "f2", "fz", "f3", "f4", "fy", "f5", "fxl", "f6", "f7", "f8", "nir", "vis"]
 LABELS = ["F1", "F2", "FZ", "F3", "F4", "FY", "F5", "FXL", "F6", "F7", "F8", "NIR", "VIS"]

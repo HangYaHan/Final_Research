@@ -27,6 +27,9 @@
 | `docs/archive/import_2026-10-27/` | 原 `unarchived` 四份文件，只读归档 |
 | `src/C0/` | HPCS320、TCS3448 手册与参考资产 |
 | `src/G0/` | G0 2026-11-02 数据：11 个唯一 HPCS、12 条 TCS、配对/去重表；raw 不进 git |
+| `src/E1/raw/` | S00013–S00021、2026-11-02 E1-TG S1；raw 不进 git |
+| `src/E4/raw/` | 2026-11-04 68 对 TCS/HPCS，按 batch1/2/3 分目录；raw 不进 git |
+| `src/E4/processed/` | 31 对 PCA、combined 54/68、legacy 381 点；登记 `src/E4/manifest.csv` |
 | `src/teaching/` | `toy_spectrometer.py` |
 | `MainText/`、`src/tcs3448/`、`src/legacy_dye/`、`talks/` | 待填充或待迁移 |
 
@@ -64,6 +67,10 @@
 | 新建 | `docs/refs/technical_crosswalk.csv` | 完成 |
 | `unarchived/hpcs-320.md`、`EXAMPLE.csv`；HPCS-320 手册 PDF | `src/C0/HPCS320/` | 完成，取消文件哈希 |
 | `unarchived/TCS3448_DS001121_1-01.pdf` | `src/C0/TCS3448/` | 完成，v1-01；refs 另存 v2-00 |
+| `unarchived/20261102_TCS3448_S00013-S00021/` | `src/E1/raw/20261102_TCS3448_S00013-S00021/` | 完成，2026-11-10 |
+| `unarchived/20261104_*` 六批 TCS/HPCS | `src/E4/raw/20261104_E4_pairs_68/{batch1_31,batch2_23,batch3_14}/{tcs,hpcs}/` | 完成，2026-11-10；68 对合并为一个 run |
+| `unarchived/20261104_TCS3448_31samples/analysis_pca/`、`20261104_combined_54/`、`20261104_combined_68/` | `src/E4/processed/20261104_E4_pairs_68/` | 完成，2026-11-10 |
+| `unarchived/20261103_TCS3448_live_spectrum/`、`latest3/`、`20261102-00/`、功率表 xlsx | 删除 | 完成，2026-11-10；功率待重测 |
 
 ## 4. 待迁入文本
 
@@ -182,6 +189,8 @@ created_at,source,qc_status,derived_from,notes
 | 2026-10-28 | 1 | MarkItDown 逐页转换 + SQLite FTS5 文献库 | 完成 |
 | 2026-11-02 | 1 | TCS3448 storage_scan 12 条样本导出；S00001 试采 | 完成 |
 | 2026-11-02 | 1 | HPCS 11 个唯一文件归档；删除 10 个完全重复文件 | 完成 |
+| 2026-11-10 | 1 | `unarchived` 数据归档：E1 S00013–21，E4 68 对合并；修 E4/E1 路径 | 完成 |
+| 2026-11-10 | 1 | 删除 11-03 live/latest3、20261102-00、旧功率表 xlsx | 完成 |
 | 2026-11-02 | 1 | G0 配对表与重复记录生成；数据移到 `src/G0/raw/20261102_G0_pairing/` | 完成 |
 | 2026-10-27 | 2 | TCS3448 代码、Graduation src | 待执行 |
 | 2026-10-27 | 3 | 新数据采集与 manifest | 待 C0/G0 |

@@ -18,6 +18,7 @@ dist/
 # Experiment raw data
 src/**/raw/
 src/teaching/processed/
+src/G0/gui/data/
 
 # PlatformIO
 .pio/
@@ -75,3 +76,5 @@ tmp/
 !results/metrics.json
 !docs/refs/**/*.pdf
 !MainText/**/*.pdf
+*.csv
+*.png

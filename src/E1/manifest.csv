@@ -2,38 +2,103 @@ asset_id,path,bytes,run_id,experiment_id,created_at,source,qc_status,derived_fro
 E1-LEGACY-MONO,D:\Code\TCS3448\data\20260918-133220\MONO.CSV,17427,legacy_20260918_response,E1,2026-09-18T13:35:15+08:00,legacy_external,legacy,,old TCS3448 mono scan; gain x2048
 E1-LEGACY-ABS,D:\Code\TCS3448\data\20260918-133220\absolute_response.csv,75992,legacy_20260918_response,E1,2026-09-18T13:57:47+08:00,legacy_external,legacy,,old power-normalized response
 E1-LEGACY-POWER-OLD,D:\Code\TCS3448\data\fullpower_step10\power_windowed.csv,5348,legacy_20260918_response,E1,2026-09-18T13:57:29+08:00,legacy_external,legacy,,old relative power table
-E1-NEW-POWER-XLSX,D:\Code\Final_Research\unarchived\200W钨灯单色光功率测量_400-1100nm.xlsx,23661,legacy_20260918_response,E1,2026-10-30T14:13:00+08:00,external_input,ok,,new PM100USB power table
+E1-NEW-POWER-XLSX,missing,missing,legacy_20260918_response,E1,2026-10-30T14:13:00+08:00,external_input,source_missing,,deleted 2026-11-10; strict power remeasurement pending
 E1-CODE-LEGACY-RESP,src\E1\scripts\legacy_response_20260918.py,13115,legacy_20260918_response,E1,2026-11-02T16:19:19+08:00,code,ok,,legacy response script
-E1-LEGACY-POWER_NEW_400_1100,src\E1\processed\legacy_tcs3448_20260918\power_new_400-1100.csv,1435,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,power_new_400-1100.csv
-E1-LEGACY-POWER_OLD_VS_NEW,src\E1\processed\legacy_tcs3448_20260918\power_old_vs_new.png,93460,legacy_20260918_response,E1,2026-11-02T16:19:39+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,power_old_vs_new.png
-E1-LEGACY-RESPONSE_NEW_POWER_400_900_STEP10,src\E1\processed\legacy_tcs3448_20260918\response_new_power_400-900_step10.csv,12402,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,response_new_power_400-900_step10.csv
-E1-LEGACY-RESPONSE_NEW_POWER_400_900_STEP2,src\E1\processed\legacy_tcs3448_20260918\response_new_power_400-900_step2.csv,61345,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,response_new_power_400-900_step2.csv
-E1-LEGACY-RESPONSE_NEW_POWER_400_900_STEP2_NORM,src\E1\processed\legacy_tcs3448_20260918\response_new_power_400-900_step2_norm.csv,67656,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,response_new_power_400-900_step2_norm.csv
-E1-LEGACY-RESPONSE_NORM_NEW,src\E1\processed\legacy_tcs3448_20260918\response_norm_new.png,301878,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,response_norm_new.png
-E1-LEGACY-RESPONSE_OLD_VS_NEW,src\E1\processed\legacy_tcs3448_20260918\response_old_vs_new.png,260918,legacy_20260918_response,E1,2026-11-02T16:19:39+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,response_old_vs_new.png
-E1-LEGACY-RESPONSE_OLD_VS_NEW_400_900_LONG,src\E1\processed\legacy_tcs3448_20260918\response_old_vs_new_400-900_long.csv,165046,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,response_old_vs_new_400-900_long.csv
-E1-LEGACY-RESPONSE_SUMMARY,src\E1\processed\legacy_tcs3448_20260918\response_summary.csv,905,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,response_summary.csv
-E1-LEGACY-README,src\E1\processed\legacy_tcs3448_20260918\README.md,2482,legacy_20260918_response,E1,2026-11-02T16:19:39+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; unarchived xlsx,summary
-E1-RAW-S00013,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\DATA\S00013.CSV,172,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
-E1-RAW-S00014,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\DATA\S00014.CSV,184,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
-E1-RAW-S00015,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\DATA\S00015.CSV,173,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
-E1-RAW-S00016,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\DATA\S00016.CSV,177,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
-E1-RAW-S00017,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\DATA\S00017.CSV,181,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
-E1-RAW-S00018,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\DATA\S00018.CSV,185,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
-E1-RAW-S00019,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\DATA\S00019.CSV,189,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
-E1-RAW-S00020,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\DATA\S00020.CSV,195,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
-E1-RAW-S00021,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\DATA\S00021.CSV,201,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
-E1-RAW-LOG-13-21,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\logs\export_S00013-S00021.log,2521,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:40:45+08:00,staged_raw,ok,,filtered export log
-E1-RAW-README-13-21,D:\Code\Final_Research\unarchived\20261102_TCS3448_S00013-S00021\README.md,1148,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:43:38+08:00,documentation,ok,,staging note
-E1-GAIN-GAIN_LINEARITY,src\E1\processed\20261102_gain_linearity_S00013-S00021\gain_linearity.png,116746,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,unarchived/20261102_TCS3448_S00013-S00021/DATA,gain_linearity.png
-E1-GAIN-GAIN_LINEARITY_SUMMARY,src\E1\processed\20261102_gain_linearity_S00013-S00021\gain_linearity_summary.csv,3829,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,unarchived/20261102_TCS3448_S00013-S00021/DATA,gain_linearity_summary.csv
-E1-GAIN-GAIN_MEANS_LONG,src\E1\processed\20261102_gain_linearity_S00013-S00021\gain_means_long.csv,3442,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,unarchived/20261102_TCS3448_S00013-S00021/DATA,gain_means_long.csv
-E1-GAIN-GAIN_SHAPE_CHECK,src\E1\processed\20261102_gain_linearity_S00013-S00021\gain_shape_check.csv,280,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,unarchived/20261102_TCS3448_S00013-S00021/DATA,gain_shape_check.csv
-E1-GAIN-README,src\E1\processed\20261102_gain_linearity_S00013-S00021\README.md,3456,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,unarchived/20261102_TCS3448_S00013-S00021/DATA,README.md
-E1-GAIN-SAMPLES,src\E1\processed\20261102_gain_linearity_S00013-S00021\samples.csv,366,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,unarchived/20261102_TCS3448_S00013-S00021/DATA,samples.csv
+E1-LEGACY-POWER_NEW_400_1100,src\E1\processed\legacy_tcs3448_20260918\power_new_400-1100.csv,1435,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,power_new_400-1100.csv
+E1-LEGACY-POWER_OLD_VS_NEW,src\E1\processed\legacy_tcs3448_20260918\power_old_vs_new.png,93460,legacy_20260918_response,E1,2026-11-02T16:19:39+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,power_old_vs_new.png
+E1-LEGACY-RESPONSE_NEW_POWER_400_900_STEP10,src\E1\processed\legacy_tcs3448_20260918\response_new_power_400-900_step10.csv,12402,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,response_new_power_400-900_step10.csv
+E1-LEGACY-RESPONSE_NEW_POWER_400_900_STEP2,src\E1\processed\legacy_tcs3448_20260918\response_new_power_400-900_step2.csv,61345,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,response_new_power_400-900_step2.csv
+E1-LEGACY-RESPONSE_NEW_POWER_400_900_STEP2_NORM,src\E1\processed\legacy_tcs3448_20260918\response_new_power_400-900_step2_norm.csv,67656,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,response_new_power_400-900_step2_norm.csv
+E1-LEGACY-RESPONSE_NORM_NEW,src\E1\processed\legacy_tcs3448_20260918\response_norm_new.png,301878,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,response_norm_new.png
+E1-LEGACY-RESPONSE_OLD_VS_NEW,src\E1\processed\legacy_tcs3448_20260918\response_old_vs_new.png,260918,legacy_20260918_response,E1,2026-11-02T16:19:39+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,response_old_vs_new.png
+E1-LEGACY-RESPONSE_OLD_VS_NEW_400_900_LONG,src\E1\processed\legacy_tcs3448_20260918\response_old_vs_new_400-900_long.csv,165046,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,response_old_vs_new_400-900_long.csv
+E1-LEGACY-RESPONSE_SUMMARY,src\E1\processed\legacy_tcs3448_20260918\response_summary.csv,905,legacy_20260918_response,E1,2026-11-02T16:19:38+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,response_summary.csv
+E1-LEGACY-README,src\E1\processed\legacy_tcs3448_20260918\README.md,2482,legacy_20260918_response,E1,2026-11-02T16:19:39+08:00,derived,legacy,D:\Code\TCS3448\data\20260918-133220\MONO.CSV; power xlsx deleted 2026-11-10,summary
+E1-RAW-S00013,src\E1\raw\20261102_TCS3448_S00013-S00021\DATA\S00013.CSV,172,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
+E1-RAW-S00014,src\E1\raw\20261102_TCS3448_S00013-S00021\DATA\S00014.CSV,184,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
+E1-RAW-S00015,src\E1\raw\20261102_TCS3448_S00013-S00021\DATA\S00015.CSV,173,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
+E1-RAW-S00016,src\E1\raw\20261102_TCS3448_S00013-S00021\DATA\S00016.CSV,177,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
+E1-RAW-S00017,src\E1\raw\20261102_TCS3448_S00013-S00021\DATA\S00017.CSV,181,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
+E1-RAW-S00018,src\E1\raw\20261102_TCS3448_S00013-S00021\DATA\S00018.CSV,185,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
+E1-RAW-S00019,src\E1\raw\20261102_TCS3448_S00013-S00021\DATA\S00019.CSV,189,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
+E1-RAW-S00020,src\E1\raw\20261102_TCS3448_S00013-S00021\DATA\S00020.CSV,195,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
+E1-RAW-S00021,src\E1\raw\20261102_TCS3448_S00013-S00021\DATA\S00021.CSV,201,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:37:59+08:00,staged_raw,ok,,TCS3448 storage_scan export
+E1-RAW-LOG-13-21,src\E1\raw\20261102_TCS3448_S00013-S00021\logs\export_S00013-S00021.log,2521,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:40:45+08:00,staged_raw,ok,,filtered export log
+E1-RAW-README-13-21,src\E1\raw\20261102_TCS3448_S00013-S00021\README.md,1148,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:43:38+08:00,documentation,ok,,staging note
+E1-GAIN-GAIN_LINEARITY,src\E1\processed\20261102_gain_linearity_S00013-S00021\gain_linearity.png,116746,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,src/E1/raw/20261102_TCS3448_S00013-S00021/DATA,gain_linearity.png
+E1-GAIN-GAIN_LINEARITY_SUMMARY,src\E1\processed\20261102_gain_linearity_S00013-S00021\gain_linearity_summary.csv,3829,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,src/E1/raw/20261102_TCS3448_S00013-S00021/DATA,gain_linearity_summary.csv
+E1-GAIN-GAIN_MEANS_LONG,src\E1\processed\20261102_gain_linearity_S00013-S00021\gain_means_long.csv,3442,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,src/E1/raw/20261102_TCS3448_S00013-S00021/DATA,gain_means_long.csv
+E1-GAIN-GAIN_SHAPE_CHECK,src\E1\processed\20261102_gain_linearity_S00013-S00021\gain_shape_check.csv,280,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,src/E1/raw/20261102_TCS3448_S00013-S00021/DATA,gain_shape_check.csv
+E1-GAIN-README,src\E1\processed\20261102_gain_linearity_S00013-S00021\README.md,3456,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,src/E1/raw/20261102_TCS3448_S00013-S00021/DATA,README.md
+E1-GAIN-SAMPLES,src\E1\processed\20261102_gain_linearity_S00013-S00021\samples.csv,366,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:53+08:00,derived,preliminary,src/E1/raw/20261102_TCS3448_S00013-S00021/DATA,samples.csv
 E1-CODE-GAIN-LIN,src\E1\scripts\gain_linearity_20261102.py,11275,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:48+08:00,code,ok,,gain linearity analysis
-E1-GAIN-SUMMARY-ZH,src\E1\processed\20261102_gain_linearity_S00013-S00021\SUMMARY_zh.md,1471,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:11+08:00,derived,preliminary,unarchived/20261102_TCS3448_S00013-S00021/DATA,Chinese summary
+E1-GAIN-SUMMARY-ZH,src\E1\processed\20261102_gain_linearity_S00013-S00021\SUMMARY_zh.md,1471,20261102_TCS3448_S00013-S00021,E1,2026-11-02T16:44:11+08:00,derived,preliminary,src/E1/raw/20261102_TCS3448_S00013-S00021/DATA,Chinese summary
 E1-DOC-TG-REQ,docs/notes/experiments/E1_TG_ACQUISITION_REQUIREMENTS.md,6482,E1_TG_requirements,E1,2026-11-02T16:55:05+08:00,documentation,ok,,E1-TG requirements
 E1-DOC-TG-CHECK,docs/notes/experiments/E1_TG_QUICK_CHECKLIST.md,1373,E1_TG_requirements,E1,2026-11-02T16:55:11+08:00,documentation,ok,,E1-TG checklist
 E1-SET-TG-BLOCKS,src/E1/settings/E1_TG_BLOCKS.csv,842,E1_TG_requirements,E1,2026-11-02T16:55:17+08:00,code,ok,,settings template
-E1-CODE-CAPTURE,src/E1/scripts/e1_capture.py,10812,E1_TG_requirements,E1,2026-11-02T16:56:55+08:00,code,ok,,serial capture
+E1-CODE-CAPTURE,src/E1/scripts/e1_capture.py,11233,E1_TG_requirements,E1,2026-11-02T18:58:22+08:00,code,ok,,serial capture
+E1-TG-S1-META,src/E1/raw/20261102_E1_TG_S1/meta.yaml,375,20261102_E1_TG_S1,E1,2026-11-02T19:13:09+08:00,raw_serial,ok,,run metadata
+E1-TG-S1-SAMPLES,src/E1/raw/20261102_E1_TG_S1/samples.csv,8458,20261102_E1_TG_S1,E1,2026-11-02T19:16:23+08:00,raw_serial,ok,,sample table
+E1-TG-S1-QC,src/E1/raw/20261102_E1_TG_S1/qc.csv,2939,20261102_E1_TG_S1,E1,2026-11-02T19:16:23+08:00,raw_serial,ok,,QC table
+E1-TG-S1-LOG,src/E1/raw/20261102_E1_TG_S1/logs/serial.log,16541,20261102_E1_TG_S1,E1,2026-11-02T19:16:23+08:00,raw_serial,ok,,serial log
+E1-TG-S1-README,src/E1/raw/20261102_E1_TG_S1/README.md,1023,20261102_E1_TG_S1,E1,2026-11-02T19:18:16+08:00,documentation,preliminary,,capture note
+E1-TG-S1-FRAME-G1S1_X16_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x16_light_r1.csv,2984,20261102_E1_TG_S1,E1,2026-11-02T19:04:27+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X16_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x16_light_r2.csv,2984,20261102_E1_TG_S1,E1,2026-11-02T19:05:07+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X1_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x1_light_r1.csv,2384,20261102_E1_TG_S1,E1,2026-11-02T18:59:09+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X1_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x1_light_r2.csv,2384,20261102_E1_TG_S1,E1,2026-11-02T18:59:49+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X2_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x2_light_r1.csv,2564,20261102_E1_TG_S1,E1,2026-11-02T19:00:29+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X2_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x2_light_r2.csv,2587,20261102_E1_TG_S1,E1,2026-11-02T19:01:08+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X32_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x32_light_r1.csv,3044,20261102_E1_TG_S1,E1,2026-11-02T19:05:46+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X32_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x32_light_r2.csv,3044,20261102_E1_TG_S1,E1,2026-11-02T19:06:26+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X4_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x4_light_r1.csv,2624,20261102_E1_TG_S1,E1,2026-11-02T19:01:48+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X4_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x4_light_r2.csv,2624,20261102_E1_TG_S1,E1,2026-11-02T19:02:28+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X64_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x64_light_r1.csv,3164,20261102_E1_TG_S1,E1,2026-11-02T19:07:06+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X64_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x64_light_r2.csv,3164,20261102_E1_TG_S1,E1,2026-11-02T19:07:45+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X8_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x8_light_r1.csv,2774,20261102_E1_TG_S1,E1,2026-11-02T19:03:07+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-G1S1_X8_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/G1S1_x8_light_r2.csv,2774,20261102_E1_TG_S1,E1,2026-11-02T19:03:47+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_100P08_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_100p08_light_r1.csv,2924,20261102_E1_TG_S1,E1,2026-11-02T18:50:02+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_100P08_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_100p08_light_r2.csv,2924,20261102_E1_TG_S1,E1,2026-11-02T18:50:13+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_11P12_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_11p12_light_r1.csv,2504,20261102_E1_TG_S1,E1,2026-11-02T18:48:56+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_11P12_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_11p12_light_r2.csv,2504,20261102_E1_TG_S1,E1,2026-11-02T18:49:07+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_200P16_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_200p16_light_r1.csv,2984,20261102_E1_TG_S1,E1,2026-11-02T18:50:33+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_200P16_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_200p16_light_r2.csv,2984,20261102_E1_TG_S1,E1,2026-11-02T18:50:53+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_22P24_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_22p24_light_r1.csv,2534,20261102_E1_TG_S1,E1,2026-11-02T18:49:18+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_22P24_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_22p24_light_r2.csv,2534,20261102_E1_TG_S1,E1,2026-11-02T18:49:29+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_2P78_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_2p78_light_r1.csv,2114,20261102_E1_TG_S1,E1,2026-11-02T18:48:12+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_2P78_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_2p78_light_r2.csv,2114,20261102_E1_TG_S1,E1,2026-11-02T18:48:23+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_400P32_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_400p32_light_r1.csv,3134,20261102_E1_TG_S1,E1,2026-11-02T18:51:32+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_400P32_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_400p32_light_r2.csv,3134,20261102_E1_TG_S1,E1,2026-11-02T18:52:12+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_44P48_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_44p48_light_r1.csv,2714,20261102_E1_TG_S1,E1,2026-11-02T18:49:40+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_44P48_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_44p48_light_r2.csv,2714,20261102_E1_TG_S1,E1,2026-11-02T18:49:51+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_5P56_LIGHT_R1,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_5p56_light_r1.csv,2264,20261102_E1_TG_S1,E1,2026-11-02T18:48:34+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-FRAME-T_X64_5P56_LIGHT_R2,src/E1/raw/20261102_E1_TG_S1/frames/T_x64_5p56_light_r2.csv,2264,20261102_E1_TG_S1,E1,2026-11-02T18:48:45+08:00,raw_serial,ok,,30-frame capture
+E1-TG-S1-GAIN_LINEARITY,src/E1/processed/20261102_E1_TG_S1/gain_linearity.csv,1923,20261102_E1_TG_S1,E1,2026-11-02T19:16:47+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,gain_linearity.csv
+E1-TG-S1-SAMPLES_MEAN,src/E1/processed/20261102_E1_TG_S1/samples_mean.csv,5564,20261102_E1_TG_S1,E1,2026-11-02T19:16:47+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,samples_mean.csv
+E1-TG-S1-SUMMARY_ZH,src/E1/processed/20261102_E1_TG_S1/SUMMARY_zh.md,1986,20261102_E1_TG_S1,E1,2026-11-02T19:34:19+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,SUMMARY_zh.md
+E1-TG-S1-T_LINEARITY,src/E1/processed/20261102_E1_TG_S1/t_linearity.csv,1463,20261102_E1_TG_S1,E1,2026-11-02T19:16:47+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,t_linearity.csv
+E1-CODE-TG-CAPTURE,src/E1/scripts/e1_capture.py,11233,20261102_E1_TG_S1,E1,2026-11-02T18:58:22+08:00,code,ok,,E1 serial capture
+E1-CODE-TG-ANALYSIS,src/E1/scripts/e1_tg_analysis.py,10492,20261102_E1_TG_S1,E1,2026-11-02T19:16:43+08:00,code,ok,,E1 T/gain analysis
+E1-SET-S1-G1,src/E1/settings/E1_TG_S1_G1_T400.csv,456,20261102_E1_TG_S1,E1,2026-11-02T18:52:29+08:00,code,ok,,S1 G1 T400 settings
+E1-TG-S1-DARK-G1S1_X16_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/G1S1_x16_dark_r1.csv,1364,20261102_E1_TG_S1,E1,2026-11-02T19:15:28+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-G1S1_X1_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/G1S1_x1_dark_r1.csv,1344,20261102_E1_TG_S1,E1,2026-11-02T19:13:37+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-G1S1_X2_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/G1S1_x2_dark_r1.csv,1344,20261102_E1_TG_S1,E1,2026-11-02T19:14:05+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-G1S1_X32_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/G1S1_x32_dark_r1.csv,1364,20261102_E1_TG_S1,E1,2026-11-02T19:15:56+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-G1S1_X4_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/G1S1_x4_dark_r1.csv,1344,20261102_E1_TG_S1,E1,2026-11-02T19:14:33+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-G1S1_X64_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/G1S1_x64_dark_r1.csv,1364,20261102_E1_TG_S1,E1,2026-11-02T19:16:23+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-G1S1_X8_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/G1S1_x8_dark_r1.csv,1344,20261102_E1_TG_S1,E1,2026-11-02T19:15:00+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-T_X64_100P08_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/T_x64_100p08_dark_r1.csv,1344,20261102_E1_TG_S1,E1,2026-11-02T19:12:22+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-T_X64_11P12_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/T_x64_11p12_dark_r1.csv,1304,20261102_E1_TG_S1,E1,2026-11-02T19:11:59+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-T_X64_200P16_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/T_x64_200p16_dark_r1.csv,1344,20261102_E1_TG_S1,E1,2026-11-02T19:12:36+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-T_X64_22P24_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/T_x64_22p24_dark_r1.csv,1304,20261102_E1_TG_S1,E1,2026-11-02T19:12:07+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-T_X64_2P78_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/T_x64_2p78_dark_r1.csv,1284,20261102_E1_TG_S1,E1,2026-11-02T19:11:44+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-T_X64_400P32_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/T_x64_400p32_dark_r1.csv,1364,20261102_E1_TG_S1,E1,2026-11-02T19:13:04+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-T_X64_44P48_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/T_x64_44p48_dark_r1.csv,1324,20261102_E1_TG_S1,E1,2026-11-02T19:12:15+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-DARK-T_X64_5P56_DARK_R1,src/E1/raw/20261102_E1_TG_S1/dark/T_x64_5p56_dark_r1.csv,1284,20261102_E1_TG_S1,E1,2026-11-02T19:11:52+08:00,raw_serial,ok,,20-frame dark
+E1-TG-S1-FIG-FIG01_T_LINEARITY,src/E1/processed/20261102_E1_TG_S1/figures/fig01_T_linearity.png,305608,20261102_E1_TG_S1,E1,2026-11-02T19:33:50+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,fig01_T_linearity.png
+E1-TG-S1-FIG-FIG02_T_RESIDUAL_HEATMAP,src/E1/processed/20261102_E1_TG_S1/figures/fig02_T_residual_heatmap.png,101506,20261102_E1_TG_S1,E1,2026-11-02T19:33:50+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,fig02_T_residual_heatmap.png
+E1-TG-S1-FIG-FIG03_G_LINEARITY,src/E1/processed/20261102_E1_TG_S1/figures/fig03_G_linearity.png,328023,20261102_E1_TG_S1,E1,2026-11-02T19:33:51+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,fig03_G_linearity.png
+E1-TG-S1-FIG-FIG04_G_RESIDUAL_HEATMAP,src/E1/processed/20261102_E1_TG_S1/figures/fig04_G_residual_heatmap.png,104360,20261102_E1_TG_S1,E1,2026-11-02T19:33:51+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,fig04_G_residual_heatmap.png
+E1-TG-S1-FIG-FIG05_SUMMARY,src/E1/processed/20261102_E1_TG_S1/figures/fig05_summary.png,59374,20261102_E1_TG_S1,E1,2026-11-02T19:33:51+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,fig05_summary.png
+E1-TG-S1-FIG-FIG06_X64_OVERLAP,src/E1/processed/20261102_E1_TG_S1/figures/fig06_x64_overlap.png,66537,20261102_E1_TG_S1,E1,2026-11-02T19:33:51+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,fig06_x64_overlap.png
+E1-TG-S1-FIG-README,src/E1/processed/20261102_E1_TG_S1/figures/README.md,2101,20261102_E1_TG_S1,E1,2026-11-02T19:34:10+08:00,derived,preliminary,src/E1/raw/20261102_E1_TG_S1,figure captions
+E1-CODE-TG-PLOTS,src/E1/scripts/e1_tg_plots.py,10831,20261102_E1_TG_S1,E1,2026-11-02T19:33:44+08:00,code,ok,,E1 T/gain plots

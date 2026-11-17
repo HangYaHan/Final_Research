@@ -436,10 +436,28 @@ void RTrobot_TCS3448::setSmuxMode() {
 
 #define GET_16BIT_FROM_BUFFER(buffer, i) ((uint16_t)((buffer)[(i)*2+1] << 8) | (buffer)[(i)*2])
 
+uint8_t RTrobot_TCS3448::readStatus2(void) {
+    uint8_t value = 0;
+    _read(TCS3448_REG_STATUS_2, &value, 1);
+    return value;
+}
+
+uint8_t RTrobot_TCS3448::readStatus4(void) {
+    uint8_t value = 0;
+    _read(TCS3448_REG_STATUS_4, &value, 1);
+    return value;
+}
+
 bool RTrobot_TCS3448::readAllChannels(rtrobot_tcs3448_data_t* data) {
     uint8_t status2_val = 0;
 	_read(TCS3448_REG_STATUS_2, &status2_val, 1);
 	if (!((status2_val >> 6) & 1)) return false;
+
+	uint8_t astatus_val = 0;
+	_read(TCS3448_REG_ASTATUS, &astatus_val, 1);
+	data->asat_status = (astatus_val >> 7) & 1;
+	data->again_status = astatus_val & 0x0F;
+	data->astatus_raw = astatus_val;
 
 	uint8_t raw_data_buffer[36];
 	_read(TCS3448_REG_ADATA0_L, raw_data_buffer, 36);

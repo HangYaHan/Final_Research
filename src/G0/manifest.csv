@@ -47,3 +47,6 @@ G0-CODE-g0_audit,src/G0/scripts/g0_audit.py,23881,20261102_G0_pairing,G0,2026-11
 G0-CODE-metrics,src/G0/scripts/metrics.py,5054,20261102_G0_pairing,G0,2026-11-02T16:05:36+08:00,code,ok,,G0 audit/preliminary code
 G0-CODE-preliminary_20261102,src/G0/scripts/preliminary_20261102.py,10506,20261102_G0_pairing,G0,2026-11-02T16:07:38+08:00,code,ok,,G0 audit/preliminary code
 G0-CODE-test_metrics,src/G0/tests/test_metrics.py,2375,20261102_G0_pairing,G0,2026-11-02T16:07:19+08:00,code,ok,,G0 audit/preliminary code
+G0-CODE-plot_dark_summary,src/G0/scripts/plot_dark_summary.py,5824,20261029_G0_dark,G0,2026-11-04T19:43:43+08:00,code,ok,,G0 dark summary figure code
+G0-FIG-DARK-RESPONSE-PNG,src/G0/processed/figures/g0_dark_response.png,190268,20261029_G0_dark,G0,2026-11-04T19:43:43+08:00,derived,ok,src/G0/processed/dark_summary.csv;src/G0/processed/dark_summary_overall.csv,G0 covered dark response figure
+G0-FIG-DARK-RESPONSE-PDF,src/G0/processed/figures/g0_dark_response.pdf,29681,20261029_G0_dark,G0,2026-11-04T19:43:43+08:00,derived,ok,src/G0/processed/dark_summary.csv;src/G0/processed/dark_summary_overall.csv,G0 covered dark response figure

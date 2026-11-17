@@ -1,26 +1,42 @@
 ﻿# unarchived
 
-本目录原文件已于 2026-10-27 规范化并归档到 `docs/archive/import_2026-10-27/`。
+2026-11-10 完成归档；之后新增临时分析输出，见文末。归档记录：
 
-2026-10-28：19 篇文献 PDF（01–18、20）已移入 `docs/refs/papers/`；本目录不再保留 PDF 副本。
+- `20261102_TCS3448_S00013-S00021/` → `src/E1/raw/20261102_TCS3448_S00013-S00021/`
+- `20261104_TCS3448_31samples/`、`20261104-HPCS_31samples/`、`20261104_TCS3448_batch2_24samples/`、`20261104-HPCS_batch2_23samples/`、`20261104_TCS3448_batch3_14samples/`、`20261104-HPCS_batch3_14samples/` → `src/E4/raw/20261104_E4_pairs_68/{batch1_31,batch2_23,batch3_14}/{tcs,hpcs}/`
+- `20261104_TCS3448_31samples/analysis_pca/` → `src/E4/processed/20261104_E4_pairs_68/batch1_31_pca/`
+- `20261104_combined_54/`、`20261104_combined_68/` → `src/E4/processed/20261104_E4_pairs_68/`
 
-2026-10-28：HPCS-320 手册、规格摘要和 `EXAMPLE.csv` 已移入 `src/C0/HPCS320/`。按用户要求，不再计算文件哈希。
+按决定删除：
 
-2026-10-28：TCS3448 datasheet v1-01 已移入 `src/C0/TCS3448/`；正式引用优先用 `docs/refs/papers/` 中的 v2-00。
+- `20261103_TCS3448_live_spectrum/`（含 analysis）
+- `20261103_TCS3448_latest3/`（含 analysis）
+- `20261102-00/` 6 个 HPCS 文件
+- `200W钨灯单色光功率测量_400-1100nm.xlsx`
 
-2026-11-02：TCS3448 `storage_scan` 12 条样本（S00001–S00012）与 HPCS-320 去重后的 11 个文件已归档到 `src/G0/raw/20261102_G0_pairing/`；10 个 HPCS 完全重复文件已删除。配对表在 `src/G0/processed/20261102_pairing.csv`。`unarchived/20261102-00/` 只保留 15:00 前的 6 个 HPCS 文件。
+功率数据等重新严格测量；旧 xlsx 已删除，相关 legacy 派生结果只标 `legacy`。
 
-2026-11-02：`200W钨灯单色光功率测量_400-1100nm.xlsx` 暂留本目录，待确认归到 E1 设备资料还是 C0 参考。
+## 2026-11-10 K 值分析
 
-2026-11-02：TCS3448 `storage_scan` 新采集 S00013–S00021 暂存到 `unarchived/20261102_TCS3448_S00013-S00021/`；设备原数据未被清除。本目录未保留 22–29；设备上仍在。
+- `20261110_E4_K_selection/`：68 条 HPCS 光谱的 PCA K 扫描；累计解释方差与样本内/LOO 表示误差；exploratory。
+- 已归档到 `essay/PCA_K_selection/`，源目录已删除。
+- 脚本：`src/E4/scripts/analyze_k_selection.py`。
+
+## 2026-11-10 PCA 均值谱与 K=8 基
+
+- `20261110_E4_PCA_basis_k8/`：68 条 HPCS 的均值谱、前 8 个 PCA 基、EV 占比；exploratory。
+- 脚本：`src/E4/scripts/pca_basis_export.py`。
+
+## 2026-11-11 A_shape step 1–2
+
+- `20261111_A_step1/`：400–800 nm 光功率曲线、A/R 热图与曲线、功率校准前后对比；exploratory。
+- 脚本：`src/E2/scripts/step1_power_and_A.py`、`src/E2/scripts/step2_curves_and_power_compare.py`。
+- 400–470 与 790–800 nm 标 suspect，未解决前不作最终 A。
 
 正式位置：
 
-- G0 数据：`src/G0/raw/20261102_G0_pairing/`
-- 技术文献索引：`docs/refs/technical_index_2026-10-27.md`
-- 文献 PDF：`docs/refs/papers/`
-- 实验计划：`docs/notes/experiments/EXPERIMENT_PLAN.md`
-- 数学讲义：`docs/notes/theory/measurement_to_pca_svd.md`
-- 教学脚本：`src/teaching/toy_spectrometer.py`
+- E1 数据：`src/E1/raw/`
+- E4 数据：`src/E4/raw/`
+- E4 派生结果：`src/E4/processed/`
 
 新收件先放这里，但不要在归档副本上继续编辑。

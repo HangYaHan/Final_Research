@@ -175,6 +175,9 @@ typedef struct {
 	uint16_t fz, fy, fxl, nir;
 	uint16_t vis_1, vis_2, vis_3;
 	uint16_t flicker_data;
+	uint8_t asat_status;
+	uint8_t again_status;
+	uint8_t astatus_raw;
 	float cct;
 	float lux;
 	float x, y, z;
@@ -215,6 +218,8 @@ public:
     void triggerManualAutozero();
 
     int8_t getStatus(rtrobot_tcs3448_status_t* status_data);
+    uint8_t readStatus2(void);
+    uint8_t readStatus4(void);
     bool readAllChannels(rtrobot_tcs3448_data_t* data);
     void calculateCCTLux(rtrobot_tcs3448_data_t* data);
 

@@ -6,7 +6,7 @@ Status: legacy/preliminary. Not the current response matrix A.
 
 - Old scan: `D:\Code\TCS3448\data\20260918-133220\MONO.CSV`
 - Old comparison: `D:\Code\TCS3448\data\20260918-133220\absolute_response.csv`
-- New power: `D:\Code\Final_Research\unarchived\200W钨灯单色光功率测量_400-1100nm.xlsx`
+- New power: `D:\Code\Final_Research\unarchived\200W钨灯单色光功率测量_400-1100nm.xlsx`（2026-11-10 删除；等待严格重测，派生结果仅为 legacy）
 
 ## Processing
 

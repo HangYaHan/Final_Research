@@ -2,12 +2,14 @@
 """Recompute the legacy 2026-09-18 TCS3448 response with new power-meter data.
 
 This is a legacy comparison, not the current response matrix A.
-It reads the old scan from D:/Code/TCS3448 (read-only) and the new
-power-meter xlsx in unarchived/. It writes only derived files.
+It reads the old scan from D:/Code/TCS3448 (read-only) and a new
+power-meter xlsx supplied explicitly with --power-xlsx. It writes only derived files.
+The original unarchived xlsx was deleted on 2026-11-10; remeasurement is pending.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import math
 from pathlib import Path
@@ -83,6 +85,9 @@ def rms_log_ratio(a: np.ndarray, b: np.ndarray, floor: float = 0.01) -> float:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--power-xlsx", type=Path, required=True, help="new power-meter xlsx; old unarchived copy deleted")
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
 
     wavelengths, gains, raw = read_old_mono(OLD_RUN / "MONO.CSV")
@@ -99,7 +104,9 @@ def main() -> None:
         if abs(expected - actual) > 1e-9:
             raise SystemExit(f"old scan alignment failed at 380 nm {channel}: {actual} vs {expected}")
 
-    xlsx = next((ROOT / "unarchived").glob("*.xlsx"))
+    xlsx = args.power_xlsx.resolve()
+    if not xlsx.is_file():
+        raise SystemExit(f"power xlsx missing: {xlsx}")
     pw_wavelengths, pw_mw, pw_density = read_power_xlsx(xlsx)
     if len(pw_wavelengths) != 71 or abs(pw_wavelengths[0] - 400.0) > 1e-9 or abs(pw_wavelengths[-1] - 1100.0) > 1e-9:
         raise SystemExit(f"unexpected power grid: {pw_wavelengths[0]}..{pw_wavelengths[-1]} n={len(pw_wavelengths)}")

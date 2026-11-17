@@ -54,6 +54,13 @@
 - 这不是正式 E1.1 结论；G0 审计已完成，严格 C0 为 `conditional`。
 - 不计算 hash。
 
+### 暗场响应图
+
+- `figures/g0_dark_response.png`、`figures/g0_dark_response.pdf`；脚本 `../scripts/plot_dark_summary.py`。
+- 左：9 组 run 的 mean±sd 与单样本最大值；右：13 通道 × 9 组逐格均值。
+- 最大 run 均值 1.915 counts，最大单通道均值 2.433 counts，最大单样本 4 counts；相对 65535 满量程 <0.007%。
+- x128 三组全零；x1/x2048 仅 0–4 counts。图注标 preliminary，不是正式 E1.1。
+
 ## 受光验证
 
 `light_summary.csv` 汇总手电筒受光运行。关键稳定组：

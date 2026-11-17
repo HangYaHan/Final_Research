@@ -1,6 +1,6 @@
-# G_TODO — 全局总领 TODO
+﻿# G_TODO — 全局总领 TODO
 
-最后更新：2026-11-02
+最后更新：2026-11-10
 定位：全局工作流、里程碑与跨项目杂项。
 - 论文写作执行：`docs/notes/TODO.md`
 - 实验计划：`docs/notes/experiments/EXPERIMENT_PLAN.md`
@@ -27,15 +27,24 @@
   - [x] Preliminary：`preliminary*.csv`、`preliminary_summary.md`；仅探索，不作结论。
   - [~] 严格 C0 验收：`conditional`；暗场为 10/29 近似、几何无照片、无逐样本墙钟；不得写成 G0 完全通过。
   - 下一步：E1 前补精确暗场/几何记录或确认接受偏差；G0 严格通过前不启动 E1。
-- [ ] E1 线性、曝光、增益、噪声
+- [~] E1 线性、曝光、增益、噪声
   - [x] Legacy 预分析：旧 09-18 TCS3448 扫描 + 新功率表重算响应；输出 `src/E1/processed/legacy_tcs3448_20260918/`，不是当前 A。
-  - [x] S00013–S00021 已导出到 `unarchived/20261102_TCS3448_S00013-S00021/`；gain 预检输出 `src/E1/processed/20261102_gain_linearity_S00013-S00021/`。
+  - [x] S00013–S00021 已归档到 `src/E1/raw/20261102_TCS3448_S00013-S00021/`；gain 预检输出 `src/E1/processed/20261102_gain_linearity_S00013-S00021/`。
   - [~] Gain 预检：x1–x16 响应形状稳定；x32/x64 形状变化，源漂移/通道增益不一致无法区分，不能判传感器 gain 非线性；按键切档跳变待查。
   - 正式 E1 未开始；T 线性、稳定源 gain 重复和 CFG1/ASTATUS 回读需新采集。
   - [x] E1-TG 采集要求已导出：`docs/notes/experiments/E1_TG_ACQUISITION_REQUIREMENTS.md`、`E1_TG_QUICK_CHECKLIST.md`、`src/E1/settings/E1_TG_BLOCKS.csv`、`src/E1/scripts/e1_capture.py`。
+  - [~] 2026-11-02 S1 已采 T block + G1 light/dark：`src/E1/raw/20261102_E1_TG_S1/`；初步 T/gain 线性良好，暗场全零。
+  - [ ] G2/G3 需 S2/S3；HPCS 源监视；CFG1/ASTATUS 回读。
 - [ ] E2 A 重新标定与正向验证
 - [ ] E3 先验维度、AB_k、白化、通道选择
-- [ ] E4 统一协议下的算法比较
+- [~] E4 统一协议下的算法比较
+  - [x] Legacy A 插值 381 点四算法冒烟：`src/E4/processed/legacy_interp_381/`；仅探索，不是 current A 或论文结果。
+  - [x] 2026-11-04 68 对 TCS/HPCS 已归档到 `src/E4/raw/20261104_E4_pairs_68/`；分析产物在 `src/E4/processed/20261104_E4_pairs_68/`；见 `src/E4/README.md`、`manifest.csv`。
+  - [x] 68 对 LOO 四方法：`src/E4/processed/20261104_E4_pairs_68/68pairs_loo/`；MLP 最好；essay 已拆分还原/叠加/指标。
+  - [x] 2026-11-10 起弃用 PCA+NN；历史 31/54 结果标 superseded。
+  - [x] 68 条 HPCS K 扫描：`unarchived/20261110_E4_K_selection/`；K99.9=8；LOO 表示误差无内部最低点。
+  - [!] 68 对缺 `meta.yaml/samples.csv/qc.csv`、光源标签和逐样本墙钟；仅文件顺序配对，不能作物理光源分组验证或正式结论。
+  - [!] 2026-11-03 live/latest3 数据已删除；功率表 xlsx 已删除，等待严格重测。
 - [ ] E5 分级泛化与整机验证
 - [ ] 论文成稿
 

@@ -27,7 +27,7 @@
 
 - `.venv/`
 - `src/**/raw/`
-- `unarchived/` 中的暂存文件
+- `src/E1/raw/`（不进 git）；`unarchived/` 已清空
 - `D:\Code\TCS3448` 旧数据
 - 当前设备 SPIFFS 中的历史样本
 
