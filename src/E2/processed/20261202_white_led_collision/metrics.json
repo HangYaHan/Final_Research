@@ -1,0 +1,24 @@
+{
+  "status": "simulated_response_to_constructed_spectra",
+  "anchor": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185425.csv",
+  "response": "src/E2/processed/20261117_E2_mono_three_runs_replot/data/R3_R_response.csv",
+  "channels": [
+    "f1",
+    "f2",
+    "fz",
+    "f3",
+    "f4",
+    "fy",
+    "f5",
+    "fxl",
+    "f6",
+    "f7",
+    "f8",
+    "vis"
+  ],
+  "relative_response_difference": 2.9035979141521697e-14,
+  "max_channel_difference_relative_to_channel_a": 6.866358933365544e-13,
+  "peak_normalized_spectral_rms_difference": 0.27781650554963355,
+  "peak_normalized_spectral_max_difference": 0.6402880735915499,
+  "peak_normalized_envelope_rms_difference_sigma20nm": 0.052905063331608985
+}

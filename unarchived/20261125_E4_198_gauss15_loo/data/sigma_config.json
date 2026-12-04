@@ -1,0 +1,11 @@
+{
+  "sigma_nm": 15.0,
+  "mode": "reflect",
+  "n_pairs": 198,
+  "n_points": 381,
+  "max_abs_smooth_recompute": 0.0,
+  "target_peak_max_min": [
+    1.0,
+    1.0
+  ]
+}

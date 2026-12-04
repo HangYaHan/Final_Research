@@ -1,0 +1,99 @@
+{
+  "status": "first round, operator confirmed A/B/C by ascending HPCS export time; instrument clocks not synchronized; second round pending",
+  "alpha": 0.03,
+  "comparisons": [
+    {
+      "lamp": "A",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185211.csv",
+      "tcs": "src/G0/raw/20261127_184348_G0_LED_formal_A_round1/A_round1_frames.csv",
+      "hpcs_clock": "18:52:11",
+      "lux": 1576.31,
+      "cct": 2528.0,
+      "r3_forward_rel_l2": 0.008328732559441564,
+      "latent_raw_rel_l2": 0.06783159205887745,
+      "oled_raw_rel_l2": 0.09022582235259823,
+      "oled_envelope_rel_l2": 0.02501780032141375,
+      "ideal_latent_raw_rel_l2": 0.04249963085128587,
+      "raw_features": {
+        "global_peak_nm": 624,
+        "blue_peak_nm_in_430_475": 451,
+        "wide_peak_nm_in_500_700": 624,
+        "blue_to_wide_peak_ratio": 0.36610204929062046
+      },
+      "latent_features": {
+        "global_peak_nm": 626,
+        "blue_peak_nm_in_430_475": 459,
+        "wide_peak_nm_in_500_700": 626,
+        "blue_to_wide_peak_ratio": 0.33772810833472977
+      },
+      "oled_features": {
+        "global_peak_nm": 625,
+        "blue_peak_nm_in_430_475": 466,
+        "wide_peak_nm_in_500_700": 625,
+        "blue_to_wide_peak_ratio": 0.24116047812963387
+      }
+    },
+    {
+      "lamp": "B",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185425.csv",
+      "tcs": "src/G0/raw/20261127_184510_G0_LED_formal_B_round1/B_round1_frames.csv",
+      "hpcs_clock": "18:54:25",
+      "lux": 2177.84,
+      "cct": 3603.0,
+      "r3_forward_rel_l2": 0.009809757080502085,
+      "latent_raw_rel_l2": 0.1154043244950552,
+      "oled_raw_rel_l2": 0.1291675493212275,
+      "oled_envelope_rel_l2": 0.028919510846866513,
+      "ideal_latent_raw_rel_l2": 0.08760041323141712,
+      "raw_features": {
+        "global_peak_nm": 614,
+        "blue_peak_nm_in_430_475": 450,
+        "wide_peak_nm_in_500_700": 614,
+        "blue_to_wide_peak_ratio": 0.8529836264348339
+      },
+      "latent_features": {
+        "global_peak_nm": 608,
+        "blue_peak_nm_in_430_475": 457,
+        "wide_peak_nm_in_500_700": 608,
+        "blue_to_wide_peak_ratio": 0.7546486321717861
+      },
+      "oled_features": {
+        "global_peak_nm": 612,
+        "blue_peak_nm_in_430_475": 462,
+        "wide_peak_nm_in_500_700": 612,
+        "blue_to_wide_peak_ratio": 0.5000419507555387
+      }
+    },
+    {
+      "lamp": "C",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185543.csv",
+      "tcs": "src/G0/raw/20261127_184716_G0_LED_formal_C_round1/C_round1_frames.csv",
+      "hpcs_clock": "18:55:43",
+      "lux": 1708.31,
+      "cct": 5185.0,
+      "r3_forward_rel_l2": 0.01732508073403939,
+      "latent_raw_rel_l2": 0.2685397641341044,
+      "oled_raw_rel_l2": 0.7452409310506315,
+      "oled_envelope_rel_l2": 0.05546931471284985,
+      "ideal_latent_raw_rel_l2": 0.3380148202802185,
+      "raw_features": {
+        "global_peak_nm": 450,
+        "blue_peak_nm_in_430_475": 450,
+        "wide_peak_nm_in_500_700": 558,
+        "blue_to_wide_peak_ratio": 1.8064363330837916
+      },
+      "latent_features": {
+        "global_peak_nm": 456,
+        "blue_peak_nm_in_430_475": 456,
+        "wide_peak_nm_in_500_700": 528,
+        "blue_to_wide_peak_ratio": 1.2667401929696058
+      },
+      "oled_features": {
+        "global_peak_nm": 540,
+        "blue_peak_nm_in_430_475": 458,
+        "wide_peak_nm_in_500_700": 540,
+        "blue_to_wide_peak_ratio": 0.9460379258474012
+      }
+    }
+  ]
+}

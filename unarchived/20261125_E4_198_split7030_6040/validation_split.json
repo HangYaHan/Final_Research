@@ -1,0 +1,21 @@
+{
+  "n_pairs": 198,
+  "ratios": {
+    "7030": {
+      "train": 138,
+      "test": 60
+    },
+    "6040": {
+      "train": 118,
+      "test": 80
+    }
+  },
+  "repeats": 20,
+  "split_counts_ok": true,
+  "split_assignments": 7920,
+  "per_sample_rows": 56000,
+  "nonfinite_metrics": 0,
+  "scan3_vs_final5_median_abs_max": 0.0017418841086480619,
+  "scan3_vs_final5_median_abs_mean": 0.0003403040077629956,
+  "note": "Random split is in-domain; same-source NEW119 leaks across train/test."
+}

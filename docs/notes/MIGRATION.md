@@ -1,5 +1,11 @@
 # 迁移台账
 
+2026-12-02 记录重建阶段调整。12 月 1 日连续反演与分波段平滑的脚本和派生结果在当前工作区原位复核，提交 `99ec738` 收录模板基线脚本。新补采进入 E4，型号组与采集批次按 [P2-01 验证方案](experiments/20261202_WHITE_LED_VALIDATION.md) 留出。
+
+2026-11-27 今日台架与外场的 23 份 HPCS 原始导出从 `unarchived/` 挪入 `src/G0/raw/20261127_HPCS_bench_reference/reference/`。文件内容沿用原件，逐份校验大小和 manifest 条目，更新 E2 脚本、结果及相关台账中使用的路径。配对关系和证据资格见 `docs/notes/experiments/20261127_LED_ambient_bench.md`。
+
+2026-11-27 在根目录创建 `rebuild/`，登记旧资产及用途，记录相对谱包络重构方案。首轮探索诊断脚本写入 `src/E2/scripts/`，派生结果写入 `src/E2/processed/relative_envelope_exploration/`。诊断临时引用现有配对和响应文件，未迁移或改写原始资产。
+
 最后更新：2026-11-02
 状态：C0 v1.0 已冻结；19 篇文献 PDF 与全文索引已建；G0 2026-11-02 数据已归档；代码迁移待执行；旧数据不进入仓库。
 
@@ -213,3 +219,34 @@ created_at,source,qc_status,derived_from,notes
 4. LED 30/32、通道 13/14、染料 9/31、样本 8000/4000 的口径。
 5. 文献 PDF 位置；R02–R13 中哪些已实际取得。
 6. 是否保留任何旧结果作为历史对照；默认不保留。
+
+## 7. 2026-11-18 单色光 5 nm 旧管线清理
+
+- 删除 `unarchived/20261110_TCS3448_export/`（U02）：5 nm 旧管线原始 TCS 导出；相对 U05–U07 不可用。
+- 删除 `unarchived/20261111_A_step1/`（U03）：第一版 5 nm A，旧、suspect，已被 U08 取代。
+- 删除 `unarchived/20261113_A_replot/`（U04）：第二版 5 nm A；与 U08 平均形状相关约 0.926，长波尾部异常。
+- 删除 `unarchived/data/`（U13）：2026-11-13 的 81 个单帧；U04 的输入，随 U04 一起删除。
+- 旧脚本移到 `src/E2/scripts/legacy/`：`step1_power_and_A.py`、`step2_curves_and_power_compare.py`、`replot_latest_scan.py`；仅保留追溯，不再运行。
+- 当前单色光主线保留：U05、U06、U07、U08；U09–U12 为基于 U08 的验证结果。
+- `essay/` 未引用 U02/U03/U04/U13；本次删除不改变 essay 内容。
+- 删除依据：用户判断 5 nm 旧管线结果相对 U05–U07 明显有误；具体对照记录见 `docs/notes/VERIFY.md` 的 2026-11-18 条目。
+
+## 8. 2026-11-18 单色光工作目录迁入 src
+
+| 原 `unarchived/` | 新位置 |
+|---|---|
+| `20261110_E4_PCA_basis_k8/` | `src/E4/processed/20261110_E4_PCA_basis_k8/` |
+| `20261117_E2_mono_400-800/` | `src/E2/raw/20261117_E2_mono_400-800/` |
+| `20261117_E2_mono_400-800_R2_goto/` | `src/E2/raw/20261117_E2_mono_400-800_R2_goto/` |
+| `20261117_E2_mono_400-800_R3_step/` | `src/E2/raw/20261117_E2_mono_400-800_R3_step/` |
+| `20261117_E2_mono_three_runs_replot/` | `src/E2/processed/20261117_E2_mono_three_runs_replot/` |
+| `20261118_E2_A_check_78pairs/` | `src/E2/processed/20261118_E2_A_check_78pairs/` |
+| `20261118_E2_mono_A_selfcheck/` | `src/E2/processed/20261118_E2_mono_A_selfcheck/` |
+| `20261118_E4_idempotency_78pairs/` | `src/E4/processed/20261118_E4_idempotency_78pairs/` |
+| `20261118_E4_mono_idempotency/` | `src/E4/processed/20261118_E4_mono_idempotency/` |
+
+- U01/U05/U09 同时复制到 `essay/`：`PCA_basis_k8/`、`E2_mono_R1/`、`A_check_78pairs/`。
+- U05 只复制 `meta.yaml`、`samples.csv`、`qc.csv`；`frames/` 和 `logs/` 仅在新 raw 目录。
+- 脚本路径同步更新：`mono_common.py`、`replot_three_mono_runs.py`、`check_A_78pairs.py`、`check_A_mono_self.py`、`pair78_common.py`、`test_idempotency_78pairs.py`、`test_idempotency_mono.py`、`pca_basis_export.py`。
+- 重跑结果数量与数值不变；`unarchived/` 仅剩 `1.md`、功率 xlsx、`README.md`。
+- 不 commit。

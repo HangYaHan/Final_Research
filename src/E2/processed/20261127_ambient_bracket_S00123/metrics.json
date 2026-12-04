@@ -1,0 +1,35 @@
+{
+  "status": "exploratory; HPCS role assumed from two latest exports; clocks unverified; dsat flagged",
+  "hpcs": [
+    {
+      "path": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-144715.csv",
+      "device_date": "2026-11-27",
+      "device_time": "14:47:15",
+      "lux": "49.04",
+      "cct": "6365"
+    },
+    {
+      "path": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-145719.csv",
+      "device_date": "2026-11-27",
+      "device_time": "14:57:19",
+      "lux": "44.17",
+      "cct": "6314"
+    }
+  ],
+  "tcs": "src/G0/raw/20261127_143916_G0_ambient_bracket1/S00123.CSV",
+  "host_tcs_stored": "14:43:16",
+  "tcs_qc": {
+    "dsat": "1",
+    "asat": "0",
+    "sat": "0",
+    "frame_sat": "0",
+    "vis": "55819",
+    "vis2": "54388",
+    "vis3": "41306"
+  },
+  "hpcs_shape_relative_l2": 0.01186896867376617,
+  "r3_forward_relative_l2": [
+    0.0608317736548023,
+    0.05686914250924879
+  ]
+}

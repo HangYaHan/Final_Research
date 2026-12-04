@@ -1,0 +1,80 @@
+{
+  "status": "single indoor scene; exploratory sensitivity, no model selected",
+  "sigma_nm": 20.0,
+  "basis_spacing_nm": 20,
+  "penalties": [
+    0.0,
+    0.003,
+    0.01,
+    0.03,
+    0.1
+  ],
+  "baseline_and_direct": [
+    {
+      "reference": "OHS-154146",
+      "scenario": "direct_envelope_fit",
+      "penalty": null,
+      "target_497": 0.637270868440282,
+      "estimated_497": 0.6376264482999375,
+      "error_497": 0.0003555798596555082,
+      "relative_l2": 0.00492551046715037,
+      "short_band_rms": 0.005968922175769305,
+      "fitted_channel_relative_l2": null
+    },
+    {
+      "reference": "OHS-154146",
+      "scenario": "raw_spectrum_channels",
+      "penalty": 0.03,
+      "target_497": 0.637270868440282,
+      "estimated_497": 0.4972190664668967,
+      "error_497": -0.14005180197338535,
+      "relative_l2": 0.10907337484766629,
+      "short_band_rms": 0.09109398921859091,
+      "fitted_channel_relative_l2": 0.0451331422678467
+    },
+    {
+      "reference": "OHS-154146",
+      "scenario": "envelope_channels",
+      "penalty": 0.03,
+      "target_497": 0.637270868440282,
+      "estimated_497": 0.693677464189104,
+      "error_497": 0.05640659574882201,
+      "relative_l2": 0.059236233572801646,
+      "short_band_rms": 0.06848689204657678,
+      "fitted_channel_relative_l2": 0.009108082210903503
+    },
+    {
+      "reference": "OHS-154257",
+      "scenario": "direct_envelope_fit",
+      "penalty": null,
+      "target_497": 0.6386201718804863,
+      "estimated_497": 0.6389514167795475,
+      "error_497": 0.0003312448990612227,
+      "relative_l2": 0.004953939003855039,
+      "short_band_rms": 0.005983056125434514,
+      "fitted_channel_relative_l2": null
+    },
+    {
+      "reference": "OHS-154257",
+      "scenario": "raw_spectrum_channels",
+      "penalty": 0.03,
+      "target_497": 0.6386201718804863,
+      "estimated_497": 0.5013941771960971,
+      "error_497": -0.13722599468438912,
+      "relative_l2": 0.10827726707732967,
+      "short_band_rms": 0.09015344813753538,
+      "fitted_channel_relative_l2": 0.04470379717640715
+    },
+    {
+      "reference": "OHS-154257",
+      "scenario": "envelope_channels",
+      "penalty": 0.03,
+      "target_497": 0.6386201718804863,
+      "estimated_497": 0.6976212373892003,
+      "error_497": 0.05900106550871409,
+      "relative_l2": 0.05956565682650416,
+      "short_band_rms": 0.06872119966991345,
+      "fitted_channel_relative_l2": 0.00910101943930743
+    }
+  ]
+}

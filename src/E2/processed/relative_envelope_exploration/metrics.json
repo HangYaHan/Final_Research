@@ -1,0 +1,105 @@
+{
+  "status": "exploratory",
+  "response_source": "src/E2/processed/20261117_E2_mono_three_runs_replot/data/R3_R_response.csv",
+  "pair_source": "unarchived/20261125_E4_198_bspline/data/pairs_198.csv",
+  "grid_nm": [
+    400,
+    780,
+    1
+  ],
+  "channels": [
+    "f1",
+    "f2",
+    "fz",
+    "f3",
+    "f4",
+    "fy",
+    "f5",
+    "fxl",
+    "f6",
+    "f7",
+    "f8",
+    "vis"
+  ],
+  "envelope_sigma_nm": 20.0,
+  "basis_center_step_nm": 20,
+  "relative_second_difference_penalty": 0.03,
+  "response_times_broad_basis_singular_values_relative": [
+    1.0,
+    0.6231461289700142,
+    0.5135912236586951,
+    0.387156183485222,
+    0.33922704688497474,
+    0.2483298256841865,
+    0.17748976707873154,
+    0.07173491468771669,
+    0.04947453717252387,
+    0.012081623027890466,
+    0.006874861865505024,
+    0.002829514712240169
+  ],
+  "collision": {
+    "relative_response_difference": 5.191049431799544e-13,
+    "peak_normalized_max_spectrum_difference": 0.46278813578260836,
+    "peak_normalized_spectrum_rms_difference": 0.2039104968679468
+  },
+  "by_dataset": {
+    "E4_20261104": {
+      "n": 68,
+      "hpcs_forward_rel_l2": {
+        "median": 0.25426529077542126,
+        "p90": 0.7155311587077908
+      },
+      "inversion_forward_rel_l2": {
+        "median": 0.10961412224293443,
+        "p90": 0.45096922925144334
+      },
+      "envelope_rel_l2": {
+        "median": 0.4644157048032961,
+        "p90": 0.7864418352377612
+      },
+      "simulated_envelope_rel_l2": {
+        "median": 0.05679272764179137,
+        "p90": 0.12558125715293253
+      }
+    },
+    "NEW_20261125": {
+      "n": 119,
+      "hpcs_forward_rel_l2": {
+        "median": 0.18258409057953012,
+        "p90": 0.41063110262368047
+      },
+      "inversion_forward_rel_l2": {
+        "median": 0.1288643454160688,
+        "p90": 0.2892349535699304
+      },
+      "envelope_rel_l2": {
+        "median": 0.5622880769106361,
+        "p90": 0.6820884844654072
+      },
+      "simulated_envelope_rel_l2": {
+        "median": 0.03586058546501944,
+        "p90": 0.040300947882646695
+      }
+    },
+    "SUN_20261120": {
+      "n": 11,
+      "hpcs_forward_rel_l2": {
+        "median": 0.17661441880860207,
+        "p90": 0.27789729152881315
+      },
+      "inversion_forward_rel_l2": {
+        "median": 0.0823370448441134,
+        "p90": 0.16414895902236507
+      },
+      "envelope_rel_l2": {
+        "median": 0.4965001381556704,
+        "p90": 0.554542425751037
+      },
+      "simulated_envelope_rel_l2": {
+        "median": 0.031554415113799444,
+        "p90": 0.04093202820749032
+      }
+    }
+  }
+}

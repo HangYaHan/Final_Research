@@ -1,0 +1,20 @@
+{
+  "status": "diagnostic_only",
+  "channels": [
+    "f1",
+    "f2",
+    "fz",
+    "f3",
+    "f4",
+    "fy",
+    "f5",
+    "fxl",
+    "f6",
+    "f7",
+    "vis"
+  ],
+  "huber_fraction": 0.02,
+  "response": "src/E2/processed/20261201_candidate_replay/visible_R_from_candidate.csv",
+  "baseline": "src/E2/processed/20261201_multiscale_inversion/summary.csv",
+  "cases": 11
+}

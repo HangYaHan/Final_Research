@@ -1,0 +1,36 @@
+{
+  "method": "PCA+MLP",
+  "ratio": "60/40",
+  "repeat": 14,
+  "split_seed": 20321139,
+  "k": 8,
+  "mlp_hidden": [
+    32,
+    16
+  ],
+  "mlp_alpha": 0.01,
+  "seeds": [
+    20261125,
+    20261126,
+    20261127,
+    20261128,
+    20261129
+  ],
+  "channels": [
+    "f1",
+    "f2",
+    "fz",
+    "f3",
+    "f4",
+    "fy",
+    "f5",
+    "fxl",
+    "f6",
+    "f7",
+    "f8",
+    "nir",
+    "vis"
+  ],
+  "gain_formula": "raw / (gain * integration_ms)",
+  "target": "HPCS peak-normalized 400-780 nm 1 nm"
+}

@@ -1,5 +1,50 @@
 # 验证记录
 
+## 2026-11-27 HPCS 路径归档核验
+
+- 今日 23 份 HPCS 原始导出迁至 `src/G0/raw/20261127_HPCS_bench_reference/reference/`，文件大小与迁前一致，G0 manifest 中逐份存在。
+- 归档后以 `.venv/Scripts/python.exe -B` 分别执行 `src/E2/scripts/audit_envelope_representation.py`、`audit_latent_then_envelope.py`、`evaluate_learned_spectrum_prior.py`，三项成功。今日源文件旧路径已从活动分析和 manifest 迁移。
+
+## 2026-11-27 原谱学习先验小样本试验
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/evaluate_learned_spectrum_prior.py` 通过，生成四种方法对 11 条光谱的 44 行指标、381 点逐波长输出和两张图。训练分别排除整盏 LED 或整批外场，未使用同轮连拍作为独立训练样本。
+- 三盏 LED 留出中，岭回归先验加 R3 约束的原谱误差中位数为 5.67%，无最终平滑的物理反演为 11.54%。只用三盏 LED 训练后对八条外场测试，前者中位数为 56.51%，PCA+Ridge 八条无有效非负输出。图中无效输出不计为零误差。小样本探索不用于部署。
+
+## 2026-11-27 宽带与候选蓝峰反演
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/audit_optional_blue_peak.py` 成功，比较三盏 LED 的正式首轮与八组外场数据。全部输出有效。候选规则允许 LED B、C 的 450 nm 蓝峰，却高估相对峰高。S00130 也出现明显宽带误差加重，未部署。
+- 输出见 `src/E2/processed/20261127_optional_blue_peak/`。省略通道用于敏感性诊断。候选峰中心仍由全体通道选定，省略通道的误差不能解释为独立交叉验证。
+
+## 2026-11-27 LED 正式区分采集脚本
+
+- `.venv/Scripts/python.exe -B src/G0/scripts/capture_led_identification.py A 1 --port COM6` 通过。试读验证 x4 / 183.48 ms 后，读取 10 帧，峰值 264，四项饱和标志及配置不一致计数均为零。原始帧、串口日志和诊断已落盘登记，HPCS 文件待收。
+
+## 2026-11-27 ESP32 OLED 物理反演
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/export_r3_oled_model.py` 生成 11 通道 R3 常量。使用主机 g++ 编译同一求解器，以 8 条外场帧对照 Python。
+- COM7 的 131 个样本已导出并逐份读回验证，备份在 `src/G0/raw/20261127_172256_G0_r3_preflash_backup/`。运行 `platformio.exe run -e storage_scan -t upload --upload-port COM7` 成功，设备重启后仍有 131 条。
+- 实机通过串口 `P <id>` 读取 S00124–S00131 的 381 点结果，逐点对照 Python 的去 F8、去 NIR 两阶段反演，峰值归一化绝对差的最大值为 0.00004297。实体按键与 OLED 外观未现场观察。
+
+## 2026-11-27 户外独立采集固件
+
+- `platformio.exe run -e storage_scan` 在 `src/G0/tcs3448/` 成功。默认手动 x4 / 44.48 ms，增加 Page A 按键曝光选择、监视 QC 和最近样本 ID。手动存储拒收 ALS 数字或模拟饱和。
+- 通过 COM7 导出并核验 123 个样本至 `src/G0/raw/20261127_164107_G0_field_preflash_backup/`。首次烧录遇到启动曝光配置错误，加入延迟和有限次重试后重新烧录，`platformio.exe run -e storage_scan -t upload --upload-port COM7` 成功。发 `RESET` 后直接读到两条 x4 / 44.48 ms 监视帧，锁存增益匹配。设备仍报告 123 条样本，S00123 回读与备份一致。按键与 OLED 显示待现场核验。
+
+## 2026-11-27 先拟合入射谱再取包络
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/audit_latent_then_envelope.py` 成功，写出当前室内场景的模拟与实测对照，以及 198 条历史 HPCS 光谱的成对仿真指标（396 行）。
+- 沿用正则系数 0.03 时，当前室内场景基线重现约 16.5%–16.6% 的实测包络误差。两阶段路线约 8.25%–8.45%。历史使用 HPCS 生成理想通道，未使用旧 TCS 观测。未据此次场景选定最终参数，跨场景实机验证待采。
+
+## 2026-11-27 室内环境光包络表示诊断
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/audit_envelope_representation.py` 成功。对两条 HPCS 参考完成直接非负拟合及两类仿真通道各五档正则对照，输出 22 个对照条目及 381 个波长点。
+- 同一平滑基直接拟合包络误差约 0.49%–0.50%，497 nm 误差约 +0.0003 至 +0.0004。原正则强度 0.03 下，用原始谱仿真通道时 497 nm 误差约 −0.14，用平滑包络仿真通道时改为约 +0.06。前者符合设备观测原始光谱的实验逻辑。两条参考来自同一室内场景，正则扫描用于解释现象，待独立验证后选参。
+
+## 2026-11-27 室内环境光通道残差回放
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/audit_ambient_channel_replay.py` 成功。对两条 HPCS 参考分别验证全部通道残差回放能复现实测反演，输出逐通道、逐帧及图件。
+- 五帧单独反演在 497 nm 的峰归一化值为 0.4405–0.4440。两条参考中，合成无噪声通道已出现约 0.137–0.140 的低估，实测通道再降低约 0.055–0.059。F3 单通道残差回放降低约 0.048–0.049。此回放检验反演对当前残差的敏感性，通道失配成因待核。
+
 最后更新：2026-10-27
 
 ## 2026-10-27 阶段 1 文档与数据骨�?
@@ -880,7 +925,7 @@ C:\Users\Dxr\.platformio\penv\Scripts\platformio.exe run -e storage_scan -t uplo
 
 ## 2026-11-10 PCA 均值谱与 K=8 基导出
 - 脚本：`src/E4/scripts/pca_basis_export.py`；输入 68 条 HPCS（400–780 nm，1 nm，峰值归一化）.
-- 输出：`unarchived/20261110_E4_PCA_basis_k8/`.
+- 输出：`src/E4/processed/20261110_E4_PCA_basis_k8/`.
 - 数据：`data/mean_spectrum.csv` 381 行；`data/pca_components_k8.csv` 381 行 × 9 列；`data/pca_ev_k8.csv` 8 行.
 - 图：`figures/fig_mean_spectrum.png`、`figures/fig_pca_bases_k8.png`、`figures/fig_pca_ev_bar.png`.
 - 校验：μ 峰值 448 nm、max 0.7323；累计 EV(K=8)=0.99906914，与 `essay/PCA_K_selection/data/k_sweep.csv` 的 `ev_ratio` 最大绝对差 0.0；PC 符号约定已固定（最大 |loading| 处为正）.
@@ -888,6 +933,9 @@ C:\Users\Dxr\.platformio\penv\Scripts\platformio.exe run -e storage_scan -t uplo
 - No commit.
 
 ## 2026-11-11 A_shape step 1：P(λ) 与透过矩阵
+
+> 2026-11-18：本段对应 U03，目录已删除；仅保留历史记录。
+
 - 脚本：`src/E2/scripts/step1_power_and_A.py`；运行 `python src\E2\scripts\step1_power_and_A.py`.
 - 输入：`unarchived/400-1100nm光功率数据汇总.xlsx`（取 400–800 nm）、`unarchived/20261110_TCS3448_export/DATA/S00001–S00081.CSV`.
 - 映射：S00001=400 nm，S00081=800 nm，步长 5 nm；严格线性、dark=0、标称 T×g；`R=counts/(T·g·P)`，`A=R·5 nm`.
@@ -899,6 +947,9 @@ C:\Users\Dxr\.platformio\penv\Scripts\platformio.exe run -e storage_scan -t uplo
 - No commit.
 
 ## 2026-11-11 A_shape step 2：曲线版与功率校准对比
+
+> 2026-11-18：本段对应 U03，目录已删除；仅保留历史记录。
+
 - 脚本：`src/E2/scripts/step2_curves_and_power_compare.py`；运行 `python src\E2\scripts\step2_curves_and_power_compare.py`.
 - 输入：step 1 的 `power`、`A_shape`、`R_response`；未校准由 `R_uncorr = R_corr × P` 反算.
 - 输出仍为 `unarchived/20261111_A_step1/`.
@@ -1032,6 +1083,9 @@ C:\Users\Dxr\.platformio\penv\Scripts\platformio.exe run -e storage_scan -t uplo
 - No commit.
 
 ## 2026-11-13 最新单色光扫描重新绘制
+
+> 2026-11-18：本段对应 U04/U13，目录已删除；仅保留历史记录。
+
 - 脚本：`src/E2/scripts/replot_latest_scan.py`；运行 `.venv\Scripts\python src\E2\scripts\replot_latest_scan.py`.
 - 输入：`unarchived/data/tcs_single_*.csv` 81 个；按文件顺序映射 400–800 nm/5 nm；全部 183.48 ms、x128.
 - `read_index` 缺口 46→48、80→82 记录在 `scan_index.csv`，未当波长索引.
@@ -1086,3 +1140,278 @@ C:\Users\Dxr\.platformio\penv\Scripts\platformio.exe run -e storage_scan -t uplo
   - CSV header 末尾含 `vis2,vis3,astatus_raw,again_status`.
 - 说明：`frame_sat` 是整帧 OR，VIS2/VIS3 饱和可解释“13 柱不高但 frame_sat=1”；现有数据可据此定位.
 - `samples=81, next_id=82` 未变；未 commit.
+
+## 2026-11-17 三组单色光扫描响应曲线
+
+> 2026-11-18：U08 已移除 20261113 对照；下方“vs 20261113”仅作历史记录。
+
+- 脚本：`src/E2/scripts/replot_three_mono_runs.py`；运行 `.venv\Scripts\python src\E2\scripts\replot_three_mono_runs.py`.
+- 输入：`src/E2/raw/20261117_E2_mono_400-800{,_R2_goto,_R3_step}`；41 点、400–800/10 nm、5 帧/点、183.48 ms/x64.
+- R1：meta 无 move_mode，按用户说明与日志记为 goto；R2 meta goto；R3 meta step.
+- 计算：每点 5 帧均值；`R=counts/(T·g·P)`；`A=R·10 nm`；P 来自 `400-1100nm光功率数据汇总.xlsx`；R_shape 逐通道归一化.
+- 输出：`src/E2/processed/20261117_E2_mono_three_runs_replot/`；每组 samples/R/A；`run_summary/timing/run_comparison`；4 张图.
+- 结果：
+  - R1 vs R2（goto）：平均 shape corr 0.99999，RMS 0.0007–0.0008.
+  - R3 vs R1/R2：平均 corr 0.9987，RMS ~0.010–0.017.
+  - R3 counts 整体高约 14%，450/650 nm 有台阶；400–440≈1.01、450–640≈1.20–1.23、650–760≈1.10、800≈1.14.
+  - 时长：R1/R2 191/192 s；R3 155 s.
+  - 峰位大多一致；R3 fz 440→450 nm.
+  - QC：全部 `sat_frames=0/frame_sat_frames=0`；帧 CV ~0.1%；dark skipped.
+  - vs 20261113：三组平均 shape corr ≈0.926，最低 nir ~0.46–0.47；旧曲线长波尾部更强.
+- 说明：450/650 台阶更像滤光片/光路状态差异；meta 未记录 slit/bandwidth/filter，不能只归因于 goto/step.
+- No commit.
+
+## 2026-11-18 78 对 A 前向检查与幂等性
+
+- 脚本：
+  - `src/E4/scripts/pair78_common.py`
+  - `src/E2/scripts/check_A_78pairs.py`
+  - `src/E4/scripts/test_idempotency_78pairs.py`
+- 命令：
+  - `.venv\Scripts\python src\E2\scripts\check_A_78pairs.py`
+  - `.venv\Scripts\python src\E4\scripts\test_idempotency_78pairs.py`
+- 数据：78 对 = G0 10 对 + E4 68 对；排除 G0 S00001/S00002 与 E4 CURRENT 帧。
+- 统一网格：400–780 nm，10 nm；TCS `raw/(gain*T_ms)`，未做暗减；HPCS 逐样本峰值归一化。
+- A：20261117 R1/R2/R3 的 10 nm 矩阵；每样本只拟合 1 个全局尺度；主指标排除 NIR。
+- 输出：
+  - `src/E2/processed/20261118_E2_A_check_78pairs/`
+  - `src/E4/processed/20261118_E4_idempotency_78pairs/`
+- A 检查（R1，n=78）：`rel_l2_no_nir` 中位 0.2331，余弦中位 0.9724，SAM 中位 13.48°；R2/R3 基本相同。
+- A 检查分层（R1）：G0 0.1825；E4 batch1 0.2532；batch2 0.2084；batch3 0.5291。batch3 明显差，需查配对/光源/几何。
+- 空对照（打乱 HPCS 配对，100 次）：R1 中位 rel-L2 均值 0.3418，范围 0.2872–0.3922。
+- 幂等性（R1，n=78）：
+  - `pinv`：cycle_x 中位 1.10e-15。
+  - `pca_ls`：cycle_x 中位 1.36e-14。
+  - `pca_nnls`：cycle_x 中位 3.75e-16；本批未触发明显 active-set 差异。
+  - `ridge_1e-3`：cycle_x 中位 0.1158；`ridge_1e-2` 0.4070。
+  - `pca_ridge_dd_raw`：cycle_x 中位 8.25；A 尺度不匹配使其输入远离训练尺度。
+  - `pca_ridge_dd_shape`：cycle_x 中位 0.1187；scale-aware 对照。
+- 结论：线性伪逆/PCA-LS 的循环闭合是代数恒等；循环误差小不等于谱准（pinv rel-L2 中位 0.8839）。幂等性只能作流水线自检，不能作精度证据。
+- 校验：两个输出目录均生成；A 检查 234 行 = 78×3；幂等性 1872 行 = 78×3×8；CSV 无 NaN；图非空。
+- No commit.
+
+## 2026-11-18 单色光 A 自检与幂等性
+
+- 脚本：
+  - `src/E2/scripts/mono_common.py`
+  - `src/E2/scripts/check_A_mono_self.py`
+  - `src/E4/scripts/test_idempotency_mono.py`
+- 命令：
+  - `.venv\Scripts\python src\E2\scripts\check_A_mono_self.py`
+  - `.venv\Scripts\python src\E4\scripts\test_idempotency_mono.py`
+- 数据：直接使用生成 A 的 R1/R2/R3 10 nm 单色扫描；41 点，400–800 nm，5 帧均值；TCS `mean counts/(T*g)`；未做暗减。
+- A 自检：
+  - 同 run 自检（A 列 vs 同 run 实测）：R1 中位 6.64e-11，max 3.12e-10；R2 中位 7.73e-11；R3 中位 8.15e-11。
+  - 自检接近机器精度，只说明代码/对齐一致，不是 A 准确。
+  - 跨扫描：R1→R2 中位 1.85e-4，max 5.01e-4；R1→R3 中位 1.81e-3，max 8.28e-3；R2→R3 中位 1.68e-3。跨扫描才是重复性信息。
+  - 尺度范围 0.01289–0.05950；与 `P/Δλ` 一致。
+- 单色光幂等性（R1/R2/R3 × 39 点 × 8 算子 = 936 行）：
+  - `pinv`：cycle_x 中位 2.83e-15，max 7.60e-15。
+  - `pca_ls`：cycle_x 中位 1.70e-14；但重建谱不是 delta，峰位中位移 −150 nm，fidelity 中位 1.57。
+  - `pca_nnls`：cycle_x 中位 4.57e-16；本批未触发明显 active-set 差异。
+  - `ridge_1e-4/1e-3/1e-2`：cycle_x 中位 5.20e-3 / 4.26e-2 / 8.02e-2。
+  - `pca_ridge_dd_raw`：cycle_x 中位 11.06；单色输入对数据驱动模型是 OOD。
+  - `pca_ridge_dd_shape`：cycle_x 中位 0.555；尺度归一化后仍不闭合。
+- 结论：同批单色光的自检和循环闭合主要是代数恒等；不能作为 A 准确或算法精度证据。数据驱动结果只反映 OOD，不反映宽带性能。
+- 输出：
+  - `src/E2/processed/20261118_E2_mono_A_selfcheck/`
+  - `src/E4/processed/20261118_E4_mono_idempotency/`
+- 校验：A 自检 123 行 = 3×41；逐通道 1599 行 = 3×41×13；跨扫描 369 行 = 9×41；幂等性 936 行 = 3×39×8；CSV 无 NaN；图非空。
+- No commit.
+
+## 2026-11-18 5 nm 旧管线停用
+
+- 删除：
+  - `unarchived/20261110_TCS3448_export/`（U02）
+  - `unarchived/20261111_A_step1/`（U03）
+  - `unarchived/20261113_A_replot/`（U04）
+  - `unarchived/data/`（U13）
+- 原因：U02/U03/U04/U13 属 5 nm 旧管线；U04 与 U08（10 nm 三扫汇总）平均形状相关约 0.926，长波尾部异常；按用户判断，不再作为 current A。
+- 旧脚本移到 `src/E2/scripts/legacy/`，仅保留追溯：
+  - `step1_power_and_A.py`
+  - `step2_curves_and_power_compare.py`
+  - `replot_latest_scan.py`
+- 当前 A 主线：`src/E2/raw/20261117_E2_mono_*` + `src/E2/processed/20261117_E2_mono_three_runs_replot/`。
+- U08 已移除 20261113 对照：`previous_comparison.csv` 与 `fig_three_vs_previous.png` 不再生成。
+- U09–U12 保留；它们依赖 U08 的 10 nm A，不依赖 U04。
+- 本次删除不改变 essay 内容。
+- No commit.
+
+## 2026-11-18 单色光工作目录迁移
+
+- U01：`src/E4/processed/20261110_E4_PCA_basis_k8/`
+- U05：`src/E2/raw/20261117_E2_mono_400-800/`
+- U06：`src/E2/raw/20261117_E2_mono_400-800_R2_goto/`
+- U07：`src/E2/raw/20261117_E2_mono_400-800_R3_step/`
+- U08：`src/E2/processed/20261117_E2_mono_three_runs_replot/`
+- U09：`src/E2/processed/20261118_E2_A_check_78pairs/`
+- U10：`src/E2/processed/20261118_E2_mono_A_selfcheck/`
+- U11：`src/E4/processed/20261118_E4_idempotency_78pairs/`
+- U12：`src/E4/processed/20261118_E4_mono_idempotency/`
+- U01/U05/U09 复制到 `essay/PCA_basis_k8/`、`essay/E2_mono_R1/`、`essay/A_check_78pairs/`；U05 只复制 meta/samples/qc。
+- 脚本路径已更新；重跑 U08、U09、U10、U11、U12、U01 后数值不变。
+- `unarchived/` 仅剩 `1.md`、`400-1100nm光功率数据汇总.xlsx`、`README.md`。
+- No commit.
+
+## 2026-11-18 TCS3448 设备存储清空
+
+- 端口：`COM7`（CH340），115200 8N1。
+- 脚本：`src/G0/scripts/clear_storage.py`；运行 `.venv\Scripts\python src\G0\scripts\clear_storage.py --port COM7 --yes`.
+- 清空前 `#INFO`：`samples=81, next_id=82, busy=0, capture=0, stream=0`。
+- 清空前配置：`mon_gain=x2048, mon_T=2.78ms, ae=1`；`cap_stage=S12/15, cap_gain=x1024, cap_T=5000.26ms`。
+- 清空前 `#STATE`：`app=MON, hw=ACTIVE_WAIT, frame_sat=0, als_trig=0`。
+- 用户选择：直接清空，不导出；81 条设备样本不可恢复。
+- `CLEAR` 返回 `#CLEARED`；清空后 `#INFO`：`samples=0, next_id=1`；配置字段未变。
+- `/CONFIG.CSV` 未删除；只清 `/Sxxxxx.CSV`。
+- No commit.
+
+## 2026-11-18 storage_scan 自动曝光重调
+
+- 固件：`src/G0/tcs3448/src/storage_scan.cpp`
+- capture stage：由 15 级改为 26 级；中低段曝光步长约 2×，不再 4× 跳变。
+- capture 目标：`CAP_TARGET_FRACTION=0.58`；可接受区间 `CAP_ACCEPT_MIN=0.35` 到 `CAP_ACCEPT_MAX=0.80`；当前 stage 预测峰值在区间内不换挡。
+- monitor：增加积分阶梯 `2.78 / 11.12 / 44.48 / 183.48 ms`；gain 优先，gain 到边界后再改 monitor T。
+- monitor 可接受区间：`0.15–0.85` fullscale；检查周期由 4 帧改为 2 帧。
+- 编译：`platformio.exe run -e storage_scan`，SUCCESS；RAM 6.7%，Flash 12.2%。
+- 上传：`platformio.exe run -e storage_scan -t upload --upload-port COM7`，SUCCESS。
+- 上电后低环境光自动过程：`x0.5/2.78ms` → `x2048/183.48ms`；cap stage 从 S26 调到 S24。说明低光下 monitor T 阶梯生效。
+- 手动验证长积分：`AE 0`、`T 255 11240`、`G 11`，`R 1` 返回 peak 44729/65535（约 68%），说明 8 s/x1024 采集链路正常。
+- `S` 复测：stage S24，`T=8000ms/gain=x1024`，peak 29533/65535（约 45%），sat=0，存储后已 `CLEAR`。
+- 待核：一次在刚完成 monitor T 切换后执行 `S`，曾出现 peak 1972 的低峰值；随后复测正常。采新数据前若刚换挡/换光强，建议丢弃首个样本或先看 `STATE/peak`。
+- 当前恢复：`AE 1`、monitor `x0.5/2.78ms`，`samples=0, next_id=1`；自动曝光会按新逻辑重新升档。
+- 注意：capture stage 编号已改变，旧 S12/S15 记录不能与新编号直接比较；旧设备样本已清空。
+- No commit.
+
+## 2026-11-18 TCS3448 设备样本导出
+
+- 端口：`COM7`，115200 8N1；设备：`storage_scan`。
+- 命令：`.venv\Scripts\python src\G0\scripts\export_serial.py --port COM7 --out unarchived\20261118_TCS3448_storage_export`.
+- 导出前 `#INFO`：`samples=11, next_id=12, cap_stage=S25/26`。
+- 结果：`files=11`，`S00001.CSV`–`S00011.CSV`，每文件 1 行样本；`logs/serial.log` 已保存。
+- 设备未清空；导出为只读复制。
+- QC flags：11 行全部 `sat=0`、`asat=1`、`dsat=1`、`als_valid=1`、`frame_sat=1`；与已知 frame_sat flag 行为一致，需按未饱和保存并复核，不能写成已验证饱和测量。
+- 无 HPCS 配对、无逐样本墙钟；`ms` 为设备 uptime。
+- No commit.
+
+## 2026-11-20 E4 68+11 model suite
+
+- Scripts: `src/E4/scripts/pair89_common.py`, `src/E4/scripts/run_68plus11_suite.py`.
+- Commands: `python src\E4\scripts\run_68plus11_suite.py --stage pairs`; `--stage model`; `--stage pca`; `--stage k`; `--stage loo`; `--stage idem`; `--stage mono`; `--stage acheck`; `--stage compare`.
+- Output: `unarchived/20261120_E4_68plus11_model/` (79 train pairs, 89 eval pairs).
+- Model: PCA k=8, Ridge alpha=0.1, cumulative EV=0.997903.
+- Checks: 97 output files; no NaN in LOO, idempotency, A-check, mono tables; 11 sunlight pairs file-order paired.
+- No commit.
+
+## 2026-11-20 E4 68+11 K reselection
+
+- Script: `src/E4/scripts/run_kreselect_suite.py`.
+- Commands: `python src\E4\scripts\run_kreselect_suite.py --stage k`; `--stage evals`; `--stage recon`; `--stage figures`; `--stage manifest`.
+- Output: `unarchived/20261120_E4_68plus11_Kreselect/`.
+- K grid: 4,6,8,10,12,15,20; joint Ridge/MLP LOO score selects K=8; K=12 only for 99.9% EV.
+- Recon external: G0 LED 9 samples; sunlight 11 with train68 model.
+- Figures: 31 PNG in `figures_all/` plus guide.
+- No commit.
+
+## 2026-11-20 A_shape response curve figures
+
+- Script: `src/E2/scripts/plot_A_response_curves.py`.
+- Command: `python src\E2\scripts\plot_A_response_curves.py`.
+- Output: `unarchived/20261120_response_matrix/`.
+- Figures: 5 PNG curves; no heatmaps; R1/R2/R3 single and overlay, plus normalized overlay.
+- No commit.
+
+## 2026-11-20 Response matrix math note
+
+- Script: `src/E2/scripts/response_matrix_math.py`.
+- Command: `python src\E2\scripts\response_matrix_math.py`.
+- Output: `unarchived/20261120_response_matrix_math/`.
+- A: 12 non-NIR channels x 39 wavelengths; rank 12; cond(R1)=57.96; effective rank 99%=9.
+- Sun full nullspace median 0.076; 750-770 nm nullspace median 0.698; detrended 740-780 median 0.998.
+- Figures: 6 PNG curves; no heatmaps.
+- No commit.
+
+## 2026-11-20 Smoothed envelope model
+
+- Script: `src/E4/scripts/run_smoothed_envelope.py`.
+- Command: `python src\E4\scripts\run_smoothed_envelope.py`.
+- Output: `unarchived/20261120_E4_smoothed_envelope/`.
+- Gaussian smoothing: sigma grid 0/5/10/15/20/25; A median FWHM cap 16.99 nm; selected sigma=15 nm.
+- PCA K grid 4/6/8/10/12 on smoothed target; selected K=6; Ridge alpha=0.1.
+- External sun: train68 -> sun11; LED: train79 -> G0 LED 9.
+- No direct ML models added.
+- No commit.
+
+## 2026-11-20 Smoothed envelope 79-train
+
+- Script: `src/E4/scripts/run_smoothed_envelope_79train.py`.
+- Command: `python src\E4\scripts\run_smoothed_envelope_79train.py`.
+- Output: `unarchived/20261120_E4_smoothed_envelope_79train/`.
+- Training: 79 pairs (E4 68 + Sun 11), LOO79 primary; no train68->sun external.
+- Gaussian sigma auto: 15 nm; A FWHM cap 16.99 nm.
+- PCA K auto: 4; Ridge alpha=0.1.
+- LOO79 envelope rel-L2 median: all 0.2635, E4 0.2335, Sun 0.3233.
+- G0 LED auxiliary external: 9 samples, envelope median 0.2198.
+- No direct ML. No commit.
+
+## 2026-11-20 Sun-only smoothing, 79-train mixed target
+
+- Script: `src/E4/scripts/run_sun_only_smoothed_79.py`.
+- Command: `python src\E4\scripts\run_sun_only_smoothed_79.py`.
+- Output: `unarchived/20261120_E4_sun_only_smoothed_79train/`.
+- Targets: E4 raw 10 nm; Sun Gaussian sigma=15 nm; 79 pairs; LOO79.
+- K selected: 8 by group-normalized joint score; Ridge alpha=0.1.
+- Results: E4 raw 0.3291; Sun envelope 0.3182; Sun raw 0.3128; G0 LED aux raw 0.2893.
+- No combined total rel-L2. No direct ML. No commit.
+## 2026-11-27 相对谱包络探索核查
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/audit_relative_envelope.py` 成功，写出 198 条逐样本结果、381 点构造谱对和汇总 JSON。程序验证同通道谱对非负且预测通道相对差小于 1e-6。
+- 输入采用 R3 步进扫描的派生响应与已有配对索引。结果为探索诊断，详情见 `rebuild/ambient_envelope.md`。
+
+## 2026-11-27 TCS3448 存储曝光修复
+
+- 在 `src/G0/tcs3448/` 运行 `C:/Users/Dxr/.platformio/penv/Scripts/platformio.exe run -e storage_scan -e debug_scan`，最终两个环境均编译通过。
+- `git diff --check -- src/G0/tcs3448` 通过。
+- 2026-11-27 实机先从 COM7 导出并逐文件核对 119 个样本，再运行 `platformio.exe run -e storage_scan -t upload --upload-port COM7`，烧录成功，启动后仍报告 119 个样本。关灯下以 x0.5 / 2.78 ms、x128 / 183.48 ms、x0.5 / 2.78 ms 分别读 12 帧。36 帧锁存增益全部匹配，饱和标志全部为零。详见 `src/G0/raw/20261127_141731_G0_postflash_lamp_off/`。开灯与自动存储待验证。
+- 同日开灯扫描与自动存储台架验证完成。自动拍摄在 x256 / 183.48 ms 检出 ALS 帧饱和并拒收，`fd_sat=0`。降回 x128 / 183.48 ms 重新测量并保存 S00120，回读确认设置增益与锁存增益一致、饱和标志清零、峰值 1483、设备样本数从 119 增至 120。全程约 12.8 秒，详见 `src/G0/raw/20261127_142250_G0_auto_capture/`。
+- 同日复查 S00121/S00122 及最新两份 HPCS。旧 OLED 的分母是本次试探的等待公式，不能预测整次自动拍摄。修改后 OLED 分别显示累计耗时、当前积分设置和试探编号，串口增加该次试探实际耗时。运行 `platformio.exe run -e storage_scan` 成功，计时改动尚未烧录。
+
+## 2026-11-27 TCS3448 台架工作台
+
+- 通过 `.venv/Scripts/python.exe -B -` 运行离线冒烟检查。导入 `src/G0/gui/tcs_bench.py`，使用 2026-11-25 的 119 份真实设备 CSV 测试行解析和完整导出。路径型非法文件名、样本 ID 不符、缺少数据行及设备报告数量不符均被拦截。
+- 创建 Tk 窗口，用模拟固件回包验证连接握手、依序配置手动曝光、读取监视帧、拍摄状态、设备样本查看及导出写盘。
+- 通过 `.venv/Scripts/python.exe -B -` 调用工作台串口线程，连接实际 COM7 设备并验证 `I` 与 `STATE` 的回包。实机拍摄、导出和新版固件的调档行为待验证。
+
+## 2026-12-01 TCS3448 带外响应候选矩阵
+
+- 运行 `python -B src/E2/scripts/extend_tcs3448_response.py` 成功。用 `python -B -` 检查 13×53 维度、533 个 R3 实测值与原 `R3_A_shape.csv` 在数值精度内一致、4 个估算值与 152 个空白的来源状态逐点一致、有效值均非负，以及 PNG 可读取。
+- `git diff --check` 通过。输出见 `src/E2/processed/20261201_tcs3448_band_extension/`。带外响应仍待实测，F1 与 NIR 的厂家先验未写入候选矩阵。
+
+- 按后续要求运行 `python -B src/E2/scripts/plot_measured_response_edges.py`，仅以本机 R3 为输入。结果见 `src/E2/processed/20261201_tcs3448_measured_edge_scenarios/`，PNG 通过 Pillow 读取验证。带外曲线是边界延拓情景，供敏感性分析。
+- 运行 `python -B src/E2/scripts/plot_r3_extended_response.py` 生成 13 路实测与外推曲线。用 `python -B -` 逐路验证实测响应值与 R3 完全一致，归一化峰值为 1，厂家先验只用于 F1 和 NIR，PNG 可读取。
+- 同一命令导出 `R3_A_extended_380-900_step10.csv`。用 `python -B -` 核对矩阵为 13×53、原始通道顺序、400–800 nm 实测区与原 R3 矩阵在数值精度内一致，且全矩阵逐点等于导出响应表中的 `R × 10 nm`。带外列为外推。
+\n2026-12-01：运行 .venv/Scripts/python -B src/E2/scripts/profile_blue_peak.py，输出 11 个样本的候选谱、残差与对照图。单帧场景不估计重复波动。
+2026-12-01：.venv/Scripts/python -B src/E2/scripts/profile_blue_height.py 生成按灯留出的峰高范围诊断图和指标，缺可行解时记录 feasible=False 并回退宽带背景。
+2026-12-01：运行 .venv/Scripts/python -B src/E2/scripts/compare_peak_height_rules.py；11 个样本、每例 5 种规则，固定背景及候选库，比较训练灯峰高范围。
+2026-12-01：.venv/Scripts/python -B src/E2/scripts/audit_peak_library_oracle.py；生成 11 组同库 HPCS 选谱和通道选谱对照、逐通道差与重复帧标准差。
+2026-12-01：.venv/Scripts/python -B src/E2/scripts/holdout_peak_channels.py；3 个样本各 11 次留出加全通道基线，留出的通道不参与背景、峰或尺度拟合。
+2026-12-01：.venv/Scripts/python -B src/E2/scripts/test_external_led_library.py；验证 10 条 HPCS 谱在 400–780 nm 上完整且有限，回放 3 盏 LED 和 8 个外场配对。
+2026-12-01：.venv/Scripts/python -B src/E2/scripts/test_led_pair_mixtures.py；11 个场景使用同一矩阵对比单模板与双模板候选；导出逐场景 PNG。
+2026-12-01：.venv/Scripts/python -B src/E2/scripts/invert_multiscale_smooth.py；11 组多尺度非负反演逐通道选择正则强度，导出 11 张图。
+2026-12-01：.venv/Scripts/python -B src/E2/scripts/invert_conditional_smoothing.py；11 场景检验分波段权重与逐通道门限。
+2026-12-01：.venv/Scripts/python -B src/E2/scripts/compare_regional_smoothing.py；11 例各四种权重，样本内固定全局正则系数，导出 11 张分面图。
+
+## 2026-12-02 单盏白光 LED 稳健连续反演诊断
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/diagnose_robust_white_led.py` 退出码 0，输出目录为 `src/E2/processed/20261202_white_led_huber_diagnostic/`。
+- 逐例核对统一平滑 rel-L2 与 12 月 1 日连续反演 CSV 一致（绝对容差 1e-9）。4,191 条逐波长记录、242 条逐通道记录、11 张 1440×810 PNG 均通过核对，Pillow 可读取全部图。 `git diff --check` 通过。
+
+## 2026-12-02 白灯同读数异谱构造
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/construct_white_led_collision.py` 成功。回读 CSV 检查两谱均非负，有 381 个波长点。12 路仿真响应的相对 L2 差为 2.9e-14。对照图通过读取检查。结果为 R3 线性模型仿真。
+
+## 2026-12-02 LED 与环境光实测近邻
+
+- `.venv/Scripts/python.exe -B src/E2/scripts/compare_measured_led_ambient.py` 成功。交叉比较 3 盏 LED 与 8 个外场及 1 个室内环境光场景，生成 27 条排序记录。两组输出各核对 381 个波长点、12 路单位 L2 归一化读数和 PNG。归一化基于实际计数，现场配对及光源标签的局限沿用 11 月 27 日记录。
+
+## 2026-12-02 逐通道残差加权
+运行 `.venv/Scripts/python.exe -B src/E2/scripts/compare_channel_weights.py` 成功。11 例基线原谱误差复现，11 通道分别乘 0.5、2，共 242 条结果，11 张逐例分面 PNG 通过读取检查。固定原正则，按 σ=20 nm 包络评估。逐例谱与汇总在 `src/E2/processed/20261202_channel_weights/`。

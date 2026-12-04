@@ -17,7 +17,7 @@ from sklearn.decomposition import PCA
 
 ROOT = Path(__file__).resolve().parents[3]
 PAIR_ROOT = ROOT / "src" / "E4" / "raw" / "20261104_E4_pairs_68"
-DEFAULT_OUT = ROOT / "unarchived" / "20261110_E4_PCA_basis_k8"
+DEFAULT_OUT = ROOT / "src" / "E4" / "processed" / "20261110_E4_PCA_basis_k8"
 BATCHES = ("batch1_31", "batch2_23", "batch3_14")
 K = 8
 

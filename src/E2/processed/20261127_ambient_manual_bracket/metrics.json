@@ -1,0 +1,87 @@
+{
+  "status": "manual bracket assumed from user acquisition sequence and most recent exports; cross-device clocks unverified",
+  "tcs": "src/G0/raw/20261127_153257_G0_ambient_manual_bracket/T131_G11.csv",
+  "hpcs_clock_gap_seconds": 71,
+  "tcs_frames": 5,
+  "tcs_gain": "x1024",
+  "tcs_ms": 366.96,
+  "all_saturation_flags_clear": true,
+  "tcs_channel_shape_rms": 0.0007625499756276793,
+  "hpcs_raw_peak_normalized_rel_l2": 0.014505679647689017,
+  "hpcs_envelope_rel_l2": 0.010302330336404736,
+  "settings": {
+    "grid_nm": [
+      400,
+      780,
+      1
+    ],
+    "non_nir_channels": [
+      "f1",
+      "f2",
+      "fz",
+      "f3",
+      "f4",
+      "fy",
+      "f5",
+      "fxl",
+      "f6",
+      "f7",
+      "f8",
+      "vis"
+    ],
+    "sigma_nm": 20.0,
+    "wide_peak_window_nm": [
+      500,
+      680
+    ],
+    "penalty": 0.03
+  },
+  "tcs_reconstruction": {
+    "wide_peak_nm": 548,
+    "band_600_780_share_percent": 24.700119063813432
+  },
+  "fixed_led_template": {
+    "wide_peak_nm": 580,
+    "band_600_780_share_percent": 28.568580962840418
+  },
+  "cases": [
+    {
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-154146.csv",
+      "date": "2026-11-27",
+      "time": "15:41:46",
+      "lux": 42.67,
+      "cct": 6463.0,
+      "target": {
+        "wide_peak_nm": 548,
+        "band_600_780_share_percent": 24.013565041736765
+      },
+      "ideal_reconstruction": {
+        "wide_peak_nm": 548,
+        "band_600_780_share_percent": 23.07874916509904
+      },
+      "forward_channel_rel_l2": 0.032392146401524186,
+      "ideal_envelope_rel_l2": 0.10907337484766629,
+      "measured_envelope_rel_l2": 0.16539235452932025,
+      "led_template_rel_l2": 0.16949435475632055
+    },
+    {
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-154257.csv",
+      "date": "2026-11-27",
+      "time": "15:42:57",
+      "lux": 42.89,
+      "cct": 6456.0,
+      "target": {
+        "wide_peak_nm": 548,
+        "band_600_780_share_percent": 24.602177058603402
+      },
+      "ideal_reconstruction": {
+        "wide_peak_nm": 548,
+        "band_600_780_share_percent": 23.68445947980314
+      },
+      "forward_channel_rel_l2": 0.028571007221628378,
+      "ideal_envelope_rel_l2": 0.10827726707732967,
+      "measured_envelope_rel_l2": 0.16568101401180263,
+      "led_template_rel_l2": 0.1666613263122621
+    }
+  ]
+}

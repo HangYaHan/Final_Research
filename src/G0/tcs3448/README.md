@@ -46,6 +46,14 @@ S      单帧
 
 ## storage_scan
 
+### OLED 相对谱包络
+
+测量页按 K1 保存成功后立即进入 `R3 11CH` 谱图。横轴为 400–780 nm，纵轴为峰值归一化的相对强度。`PK` 显示包络最大值对应的网格波长。谱图页按 K6 回测量页，回测量页后按 K6 进入样本列表。列表 K2/K3 选样本，K1 查看详情，再按 K1 进入物理反演；旧 PCA 系列页面可从谱图继续按 K1 查看。
+
+物理反演使用 R3 响应矩阵，去掉 NIR 和 F8，先做固定参数的正则化非负最小二乘，再以 σ = 20 nm 平滑。串口 `P <id>` 可读回设备计算的 381 点归一化包络，用于验证。物理反演页面检查文件中的饱和标志与锁存增益。
+
+补采前先台架核验新版曝光。手动模式用 `AE 0`、`T <atime> <astep>`、`G <gain_idx>` 设置同一套预览和存储曝光，然后用 `S` 保存。用 `AE 1` 恢复自动模式。自动拍摄按曝光量在支持的档位中逐步试探，要求硬件帧饱和为零且最大 ALS 计数不超过软件满量程的 90%。切档后会读回配置、丢弃过渡帧并核验锁存增益。串口 `#CAPTURE_DONE` 同时记录 ALS 饱和和独立的闪烁饱和字段 `fd_sat`。CSV 表头保持兼容，`sat` 现同时反映硬件帧饱和和软件峰值保护。采集时的 ALS 峰值检查包括 VIS2、VIS3。
+
 脱机存储版，env：
 
 ```text
@@ -55,7 +63,8 @@ storage_scan
 功能：
 
 - 13 通道原始 counts；自动增益默认开，可用 `AE 0` 关闭并固定 T/g
-- Page A：K1 存 1 条；K2/K3 改 gain；K4 切积分预设；K5 无；K6 去 Page B
+- Page A：户外默认手动 x4 / 44.48 ms。K1 存 1 条；K2 降增益；K3 升增益；K4 循环切换 2.78、11.12、44.48、183.48、366.96 ms；K5 切换自动与手动；K6 去 Page B。
+- `WAIT FRAME` 等待新配置下的读数，`SAT - LOWER G/T` 表示需降曝光，`FRAME OK` 表示最新监视帧通过状态检查。K1 触发独立实拍，手动保存也检查锁存增益及 ALS 饱和。成功后 `LAST` 为最近样本 ID。
 - Page B：K1 查看当前样本；K2/K3 翻列表；K6 返回 Page A
 - Page A 显示实时峰值 `PK` 和过曝 `OVR:YES/NO`
 - Page B 显示文件总数 `FILES:N`
@@ -65,6 +74,7 @@ storage_scan
 - 配置存 `/CONFIG.CSV`
 - 上位机命令：`I / STATE / ABORT / RESET / AE 0|1 / T <atime> <astep> / G <gain_idx> / A / S / V <id> / R <n> / EXPORT / CLEAR / ?`
 - `AE 0` 关闭自动增益/自动换档，`R` 使用固定 monitor 设置；`AE 1` 恢复自动。
+- 自动曝光：26 级 capture stage，目标 58% fullscale，可接受 35–80%；monitor 在 gain 到边界后自动选 `2.78/11.12/44.48/183.48 ms`，可接受 15–85%。
 - `ABORT` 清除卡住的 `capture_active/busy/stream`；`RESET` 软重启 ESP32；capture 超时自动恢复。
 - `#INFO` 含 `wtime/wen/busy/capture/stream` 诊断字段；`STATE` 返回硬件/固件状态与 `ALS_TRIG` 等标志。
 - WTIME 动态配置：`T ≤711.68ms` 用自动节拍；更长积分关闭 WEN，改为连续测量。
@@ -75,4 +85,4 @@ storage_scan
 - GUI 保存：`src/G0/gui/data/tcs_single_YYYYMMDD_HHMMSS.csv`；`data/` 已加入 `.gitignore`。
 
 构建状态：编译成功。  
-上传状态：2026-11-13 已上传 COM7 成功（端口由 COM6 变为 COM7）；`I/STATE/ABORT/RESET/AE/T/G/R` 自测通过。当前 `ae=1, mon_atime=65, mon_astep=999, samples=81, next_id=82`；上传未擦 SPIFFS。
+上传状态：2026-11-13 已上传 COM7 成功（端口由 COM6 变为 COM7）；`I/STATE/ABORT/RESET/AE/T/G/R` 自测通过。2026-11-18 先执行 `CLEAR`（清空前 `samples=81, next_id=82`，未导出，不可恢复）；随后设备采到并导出 `S00001–S00011` 共 11 个样本，导出副本在 `unarchived/20261118_TCS3448_storage_export/`。2026-11-25 再执行 `CLEAR`（清空前 `samples=11, next_id=12`，副本已存在），清后 `samples=0, next_id=1`。上传未擦 SPIFFS。

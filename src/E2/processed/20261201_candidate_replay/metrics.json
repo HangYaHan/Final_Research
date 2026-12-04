@@ -1,0 +1,209 @@
+{
+  "status": "pilot only; small same-day grouped evaluation; no final parameter selection",
+  "settings": {
+    "ridge_alpha": 1.0,
+    "max_pca_dim": 3,
+    "physical_prior_weight": 0.1,
+    "channels": [
+      "f1",
+      "f2",
+      "fz",
+      "f3",
+      "f4",
+      "fy",
+      "f5",
+      "fxl",
+      "f6",
+      "f7",
+      "vis"
+    ]
+  },
+  "folds": [
+    {
+      "test_group": "LED_A",
+      "train_groups": [
+        "LED_B",
+        "LED_C",
+        "outdoor_session"
+      ],
+      "train_samples": 10,
+      "test_samples": 1,
+      "pca_components": 3
+    },
+    {
+      "test_group": "LED_B",
+      "train_groups": [
+        "LED_A",
+        "LED_C",
+        "outdoor_session"
+      ],
+      "train_samples": 10,
+      "test_samples": 1,
+      "pca_components": 3
+    },
+    {
+      "test_group": "LED_C",
+      "train_groups": [
+        "LED_A",
+        "LED_B",
+        "outdoor_session"
+      ],
+      "train_samples": 10,
+      "test_samples": 1,
+      "pca_components": 3
+    },
+    {
+      "test_group": "outdoor_session",
+      "train_groups": [
+        "LED_A",
+        "LED_B",
+        "LED_C"
+      ],
+      "train_samples": 3,
+      "test_samples": 8,
+      "pca_components": 2
+    }
+  ],
+  "summary": [
+    {
+      "category": "LED",
+      "method": "oled",
+      "n": 3,
+      "invalid": 0,
+      "median_raw_rel_l2": 0.12916959708191925,
+      "median_blue_to_broad_ratio_abs_error": 0.35295602246029734,
+      "unmatched_prominent_peaks": 1
+    },
+    {
+      "category": "LED",
+      "method": "raw_physical",
+      "n": 3,
+      "invalid": 0,
+      "median_raw_rel_l2": 0.11542444133017392,
+      "median_blue_to_broad_ratio_abs_error": 0.09839914037440933,
+      "unmatched_prominent_peaks": 3
+    },
+    {
+      "category": "LED",
+      "method": "pca_ridge",
+      "n": 3,
+      "invalid": 0,
+      "median_raw_rel_l2": 0.302903080495591,
+      "median_blue_to_broad_ratio_abs_error": 0.28209476358976254,
+      "unmatched_prominent_peaks": 1
+    },
+    {
+      "category": "LED",
+      "method": "ridge_prior",
+      "n": 3,
+      "invalid": 0,
+      "median_raw_rel_l2": 0.05670084920108277,
+      "median_blue_to_broad_ratio_abs_error": 0.09011600930104047,
+      "unmatched_prominent_peaks": 0
+    },
+    {
+      "category": "field",
+      "method": "oled",
+      "n": 8,
+      "invalid": 0,
+      "median_raw_rel_l2": 0.128861693480588,
+      "median_blue_to_broad_ratio_abs_error": 0.06994093315551214,
+      "unmatched_prominent_peaks": 2
+    },
+    {
+      "category": "field",
+      "method": "raw_physical",
+      "n": 8,
+      "invalid": 0,
+      "median_raw_rel_l2": 0.11911425090818663,
+      "median_blue_to_broad_ratio_abs_error": 0.030870698952512265,
+      "unmatched_prominent_peaks": 2
+    },
+    {
+      "category": "field",
+      "method": "pca_ridge",
+      "n": 8,
+      "invalid": 8,
+      "median_raw_rel_l2": null,
+      "median_blue_to_broad_ratio_abs_error": null,
+      "unmatched_prominent_peaks": 0
+    },
+    {
+      "category": "field",
+      "method": "ridge_prior",
+      "n": 8,
+      "invalid": 0,
+      "median_raw_rel_l2": 0.565139489637829,
+      "median_blue_to_broad_ratio_abs_error": 1.3401662914789432,
+      "unmatched_prominent_peaks": 10
+    }
+  ],
+  "inputs": [
+    {
+      "label": "LED A",
+      "group": "LED_A",
+      "tcs": "src/G0/raw/20261127_184348_G0_LED_formal_A_round1/A_round1_frames.csv",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185211.csv"
+    },
+    {
+      "label": "LED B",
+      "group": "LED_B",
+      "tcs": "src/G0/raw/20261127_184510_G0_LED_formal_B_round1/B_round1_frames.csv",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185425.csv"
+    },
+    {
+      "label": "LED C",
+      "group": "LED_C",
+      "tcs": "src/G0/raw/20261127_184716_G0_LED_formal_C_round1/C_round1_frames.csv",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185543.csv"
+    },
+    {
+      "label": "S00124",
+      "group": "outdoor_session",
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00124.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165623.csv"
+    },
+    {
+      "label": "S00125",
+      "group": "outdoor_session",
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00125.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165643.csv"
+    },
+    {
+      "label": "S00126",
+      "group": "outdoor_session",
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00126.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165706.csv"
+    },
+    {
+      "label": "S00127",
+      "group": "outdoor_session",
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00127.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165744.csv"
+    },
+    {
+      "label": "S00128",
+      "group": "outdoor_session",
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00128.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165807.csv"
+    },
+    {
+      "label": "S00129",
+      "group": "outdoor_session",
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00129.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165905.csv"
+    },
+    {
+      "label": "S00130",
+      "group": "outdoor_session",
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00130.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165917.csv"
+    },
+    {
+      "label": "S00131",
+      "group": "outdoor_session",
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00131.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165956.csv"
+    }
+  ]
+}

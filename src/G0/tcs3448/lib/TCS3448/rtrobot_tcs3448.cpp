@@ -162,6 +162,30 @@ void RTrobot_TCS3448::setALSIntegration() {
 	_write(TCS3448_REG_ASTEP, astep_bytes, 2);
 }
 
+bool RTrobot_TCS3448::restartALS(uint8_t atime, uint16_t astep, uint8_t gain,
+                                 uint8_t mode, uint8_t wait) {
+    uint8_t stopped = mode & ~TCS3448_OPERAT_MODE_ALS_EN;
+    uint8_t step[2] = {uint8_t(astep), uint8_t(astep >> 8)};
+    uint8_t actual_time, actual_step[2], actual_gain, actual_mode, actual_wait;
+    if (_write(TCS3448_REG_ENABLE, &stopped, 1) != 0 ||
+        _read(TCS3448_REG_ENABLE, &actual_mode, 1) != 0 || actual_mode != stopped ||
+        _write(TCS3448_REG_ATIME, &atime, 1) != 0 ||
+        _write(TCS3448_REG_ASTEP, step, 2) != 0 ||
+        _write(TCS3448_REG_CFG_1, &gain, 1) != 0 ||
+        _write(TCS3448_REG_WTIME, &wait, 1) != 0 ||
+        _read(TCS3448_REG_ATIME, &actual_time, 1) != 0 || actual_time != atime ||
+        _read(TCS3448_REG_ASTEP, actual_step, 2) != 0 ||
+        actual_step[0] != step[0] || actual_step[1] != step[1] ||
+        _read(TCS3448_REG_CFG_1, &actual_gain, 1) != 0 || (actual_gain & 0x0F) != gain ||
+        _read(TCS3448_REG_WTIME, &actual_wait, 1) != 0 || actual_wait != wait ||
+        _write(TCS3448_REG_ENABLE, &mode, 1) != 0 ||
+        _read(TCS3448_REG_ENABLE, &actual_mode, 1) != 0 || actual_mode != mode) {
+        return false;
+    }
+    // The storage application owns this exposure and uses the frame-latched gain.
+    return true;
+}
+
 void RTrobot_TCS3448::setIntegration(uint8_t atime, uint16_t astep) {
 	_dev.adc_time = atime;
 	_dev.adc_step = astep;
@@ -450,17 +474,18 @@ uint8_t RTrobot_TCS3448::readStatus4(void) {
 
 bool RTrobot_TCS3448::readAllChannels(rtrobot_tcs3448_data_t* data) {
     uint8_t status2_val = 0;
-	_read(TCS3448_REG_STATUS_2, &status2_val, 1);
+	if (_read(TCS3448_REG_STATUS_2, &status2_val, 1) != 0) return false;
 	if (!((status2_val >> 6) & 1)) return false;
 
-	uint8_t astatus_val = 0;
-	_read(TCS3448_REG_ASTATUS, &astatus_val, 1);
+	uint8_t frame[37];
+	if (_read(TCS3448_REG_ASTATUS, frame, sizeof(frame)) != 0) return false;
+	uint8_t astatus_val = frame[0];
+	data->status2_raw = status2_val;
 	data->asat_status = (astatus_val >> 7) & 1;
 	data->again_status = astatus_val & 0x0F;
 	data->astatus_raw = astatus_val;
 
-	uint8_t raw_data_buffer[36];
-	_read(TCS3448_REG_ADATA0_L, raw_data_buffer, 36);
+	const uint8_t* raw_data_buffer = frame + 1;
 
 	switch (_dev.smux_mode) {
 		case AUTO_SMUX_MODE_6_CHAN:

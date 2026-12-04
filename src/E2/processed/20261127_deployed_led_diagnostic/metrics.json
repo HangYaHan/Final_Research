@@ -1,0 +1,75 @@
+{
+  "status": "exploratory; current fixed LED pairing is sequential; legacy qualification incomplete",
+  "alpha": 0.03,
+  "channels": [
+    "f1",
+    "f2",
+    "fz",
+    "f3",
+    "f4",
+    "fy",
+    "f5",
+    "fxl",
+    "f6",
+    "f7",
+    "vis"
+  ],
+  "current": [
+    {
+      "pair_id": "S00120",
+      "tcs": "src/G0/raw/20261127_142250_G0_auto_capture/S00120.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-143413.csv",
+      "dataset": "fixed_led_20261127",
+      "peak_used_channels": 1483,
+      "frame_sat": "0",
+      "sat": "0",
+      "gain_matches": true,
+      "measured_error": 0.04346526667820185,
+      "ideal_error": 0.025278174098884748
+    },
+    {
+      "pair_id": "S00121",
+      "tcs": "src/G0/raw/20261127_143151_G0_latest_readback/S00121.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-143643.csv",
+      "dataset": "fixed_led_20261127",
+      "peak_used_channels": 1382,
+      "frame_sat": "0",
+      "sat": "0",
+      "gain_matches": true,
+      "measured_error": 0.0455471244087656,
+      "ideal_error": 0.026404780146181927
+    },
+    {
+      "pair_id": "S00122",
+      "tcs": "src/G0/raw/20261127_143151_G0_latest_readback/S00122.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-143804.csv",
+      "dataset": "fixed_led_20261127",
+      "peak_used_channels": 1390,
+      "frame_sat": "0",
+      "sat": "0",
+      "gain_matches": true,
+      "measured_error": 0.04466756397468312,
+      "ideal_error": 0.025819680813245382
+    }
+  ],
+  "legacy": {
+    "count": 68,
+    "measured_quantiles_min_median_p90_max": [
+      0.041963979859831115,
+      0.420175240047421,
+      0.7406118921980156,
+      0.8889952370861368
+    ],
+    "ideal_quantiles_min_median_p90_max": [
+      0.008118161278975689,
+      0.02185875411913776,
+      0.030998248457226478,
+      0.03311457624101286
+    ],
+    "examples": [
+      "E4_20261104:batch3_14:00009",
+      "E4_20261104:batch1_31:00014",
+      "E4_20261104:batch1_31:00008"
+    ]
+  }
+}

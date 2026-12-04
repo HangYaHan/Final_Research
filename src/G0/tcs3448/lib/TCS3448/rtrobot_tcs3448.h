@@ -175,6 +175,7 @@ typedef struct {
 	uint16_t fz, fy, fxl, nir;
 	uint16_t vis_1, vis_2, vis_3;
 	uint16_t flicker_data;
+	uint8_t status2_raw;
 	uint8_t asat_status;
 	uint8_t again_status;
 	uint8_t astatus_raw;
@@ -195,6 +196,7 @@ public:
     void softwareReset(void);
 
     void setALSIntegration();
+    bool restartALS(uint8_t atime, uint16_t astep, uint8_t gain, uint8_t mode, uint8_t wait);
     void setIntegration(uint8_t atime, uint16_t astep);
     void setALSGain();
     void setGain(uint8_t gain);

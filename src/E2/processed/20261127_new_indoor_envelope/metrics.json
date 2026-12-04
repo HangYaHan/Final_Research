@@ -1,0 +1,106 @@
+{
+  "pairing": "inferred from operator sequence and latest exports; clocks not synchronized",
+  "scene_composition": "indoor, LED-dominated (operator confirmed); other contributions unspecified",
+  "tcs": "src/G0/raw/20261127_162710_G0_new_indoor_bracket/T131_G05.csv",
+  "tcs_frames": 5,
+  "tcs_channel_shape_rms": 0.0007023941674880277,
+  "hpcs_peak_normalized_rel_l2": 0.010887196267291554,
+  "hpcs_envelope_rel_l2": 0.005438645358963634,
+  "alpha": 0.03,
+  "cases": [
+    {
+      "file": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-163557.csv",
+      "date": "2026-11-27",
+      "time": "16:35:57",
+      "lux": 1471.63,
+      "cct": 3602.0,
+      "features": {
+        "wide_peak_nm": 613,
+        "band_600_780_share_percent": 43.60071782030326
+      },
+      "r3_forward_rel_l2": 0.00819359473422514,
+      "original_fixed_led_template_rel_l2": 0.3088502770043258,
+      "methods": {
+        "direct": {
+          "measured": {
+            "envelope_rel_l2": 0.0496770357990102,
+            "error_497": -0.04211333066289019,
+            "fit_channel_rel_l2": 0.02130983384932763
+          },
+          "ideal": {
+            "envelope_rel_l2": 0.04054930153106886,
+            "error_497": -0.030061220353199858,
+            "fit_channel_rel_l2": 0.016757423845715165
+          },
+          "features": {
+            "wide_peak_nm": 621,
+            "band_600_780_share_percent": 44.30107751512231
+          }
+        },
+        "latent_then_envelope": {
+          "measured": {
+            "envelope_rel_l2": 0.023598816995141894,
+            "error_497": -0.047582913325500464,
+            "fit_channel_rel_l2": 0.004265202143287655
+          },
+          "ideal": {
+            "envelope_rel_l2": 0.018430534889544162,
+            "error_497": -0.02656792368478489,
+            "fit_channel_rel_l2": 0.002187779029730712
+          },
+          "features": {
+            "wide_peak_nm": 612,
+            "band_600_780_share_percent": 44.18197051321884
+          }
+        }
+      }
+    },
+    {
+      "file": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-163752.csv",
+      "date": "2026-11-27",
+      "time": "16:37:52",
+      "lux": 1449.48,
+      "cct": 3606.0,
+      "features": {
+        "wide_peak_nm": 613,
+        "band_600_780_share_percent": 43.54144630448861
+      },
+      "r3_forward_rel_l2": 0.009634201351664227,
+      "original_fixed_led_template_rel_l2": 0.30589982027748824,
+      "methods": {
+        "direct": {
+          "measured": {
+            "envelope_rel_l2": 0.05247227100947589,
+            "error_497": -0.04530180140902024,
+            "fit_channel_rel_l2": 0.02130983384932763
+          },
+          "ideal": {
+            "envelope_rel_l2": 0.03999111156425379,
+            "error_497": -0.027444266223276892,
+            "fit_channel_rel_l2": 0.01646714170809042
+          },
+          "features": {
+            "wide_peak_nm": 621,
+            "band_600_780_share_percent": 44.30107751512231
+          }
+        },
+        "latent_then_envelope": {
+          "measured": {
+            "envelope_rel_l2": 0.02587570736913775,
+            "error_497": -0.05077138407163051,
+            "fit_channel_rel_l2": 0.004265202143287655
+          },
+          "ideal": {
+            "envelope_rel_l2": 0.01830708181142779,
+            "error_497": -0.02490805803996743,
+            "fit_channel_rel_l2": 0.002137881459190018
+          },
+          "features": {
+            "wide_peak_nm": 612,
+            "band_600_780_share_percent": 44.18197051321884
+          }
+        }
+      }
+    }
+  ]
+}

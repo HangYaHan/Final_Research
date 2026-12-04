@@ -1,0 +1,133 @@
+{
+  "model": "PCA_ridge_68plus11",
+  "n_train_pairs": 79,
+  "n_eval_pairs": 89,
+  "n_e4": 68,
+  "n_sun": 11,
+  "n_g0_eval_only": 10,
+  "pca_k": 8,
+  "ridge_alpha": 0.1,
+  "seed": 20261120,
+  "grid_nm": [
+    400,
+    780,
+    1
+  ],
+  "channels": [
+    "f1",
+    "f2",
+    "fz",
+    "f3",
+    "f4",
+    "fy",
+    "f5",
+    "fxl",
+    "f6",
+    "f7",
+    "f8",
+    "nir",
+    "vis"
+  ],
+  "sunlight_pairing": "file order: S00001-S00011 vs OHS-154453-OHS-154851",
+  "sunlight_qc": {
+    "sat": [
+      0
+    ],
+    "frame_sat": [
+      1
+    ],
+    "note": "frame_sat=1 retained and flagged"
+  },
+  "sunlight_date_conflict": "serial log 2026-11-20T15:41:25+08:00; source README/VERIFY 2026-11-18",
+  "sunlight_files": [
+    {
+      "tcs_id": 1,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154453.csv",
+      "hpcs_time": "15:44:53",
+      "E_lx": 133.87,
+      "CCT": 10260
+    },
+    {
+      "tcs_id": 2,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154507.csv",
+      "hpcs_time": "15:45:07",
+      "E_lx": 248.27,
+      "CCT": 12233
+    },
+    {
+      "tcs_id": 3,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154540.csv",
+      "hpcs_time": "15:45:40",
+      "E_lx": 675.31,
+      "CCT": 5002
+    },
+    {
+      "tcs_id": 4,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154602.csv",
+      "hpcs_time": "15:46:02",
+      "E_lx": 3747.25,
+      "CCT": 4735
+    },
+    {
+      "tcs_id": 5,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154620.csv",
+      "hpcs_time": "15:46:20",
+      "E_lx": 834.62,
+      "CCT": 4758
+    },
+    {
+      "tcs_id": 6,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154646.csv",
+      "hpcs_time": "15:46:46",
+      "E_lx": 3577.69,
+      "CCT": 4678
+    },
+    {
+      "tcs_id": 7,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154722.csv",
+      "hpcs_time": "15:47:22",
+      "E_lx": 408.83,
+      "CCT": 4986
+    },
+    {
+      "tcs_id": 8,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154738.csv",
+      "hpcs_time": "15:47:38",
+      "E_lx": 544.51,
+      "CCT": 4857
+    },
+    {
+      "tcs_id": 9,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154757.csv",
+      "hpcs_time": "15:47:57",
+      "E_lx": 928.31,
+      "CCT": 4831
+    },
+    {
+      "tcs_id": 10,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154835.csv",
+      "hpcs_time": "15:48:35",
+      "E_lx": 5609.07,
+      "CCT": 4558
+    },
+    {
+      "tcs_id": 11,
+      "hpcs_rel": "unarchived/20261120-00/OHS-154851.csv",
+      "hpcs_time": "15:48:51",
+      "E_lx": 2752.09,
+      "CCT": 4828
+    }
+  ],
+  "primary_files": [
+    "model/model_params_79.h",
+    "model/model_79.npz",
+    "model/pca_components_k8.csv",
+    "model/pca_ev_k8.csv"
+  ],
+  "caveats": [
+    "sunlight 11 same physical source session",
+    "LOO on sunlight optimistic",
+    "A absolute scale uncalibrated",
+    "exploratory only"
+  ]
+}

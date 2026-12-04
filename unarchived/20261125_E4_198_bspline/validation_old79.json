@@ -1,0 +1,18 @@
+{
+  "scope": "old79 LOO, 1 MLP seed (20261125), same loader/preprocess as run_bspline_198.py",
+  "PCA+Ridge": {
+    "n": 79,
+    "rel_l2_median": 0.3385248941885015,
+    "rel_l2_mean": 0.4177688039870805
+  },
+  "PCA+MLP": {
+    "n": 79,
+    "rel_l2_median": 0.2789646933762219,
+    "rel_l2_mean": 0.3406729317251448
+  },
+  "prior_reference": {
+    "PCA+Ridge_old68plus11_median": 0.3385,
+    "PCA+MLP_old68plus11_median": 0.2799
+  },
+  "result": "baseline reproduced"
+}

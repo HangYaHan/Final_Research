@@ -1,5 +1,17 @@
 # src/G0
 
+[2026-11-27 台架数据索引](../../docs/notes/experiments/20261127_LED_ambient_bench.md) 记录了各次采集的条件、原始文件、固件状态及待核事项。
+
+补采前台架调试可使用新版 **TCS3448 台架工作台**。在仓库根目录运行：
+
+```powershell
+.venv/Scripts/python.exe -B src/G0/gui/tcs_bench.py
+```
+
+选择设备串口并连接 `storage_scan`（115200 8N1）。连接后可查看设备状态，应用手动曝光或开启自动曝光，读取 1–500 帧监视数据，拍摄并存入设备，以及按 ID 查看已存样本。通道图显示 13 个采集通道及可用的 VIS2/VIS3，诊断区显示请求与锁存增益、ALS 饱和及固件提供的独立闪烁饱和字段。手动配置能否用于存储由烧录的固件实现决定，补采请使用已修复版本。
+
+“保存会话帧 CSV”导出本次应用收到的监视帧及读回样本，包含主机接收时间和串口名。“导出设备样本”先核对设备的样本总数，完整接收并校验后，在所选位置新建带时间的目录，保留逐样本 `DATA/Sxxxxx.CSV` 和 `logs/serial.log`。正式采集请选择 `src/G0/raw/` 下对应位置并按 C0 登记。“保存串口日志”另存当前会话的命令和响应，可用于追查换档或超时。
+
 G0 dry-run 数据、TCS3448 调试与脱机存储入口。
 
 ```text
@@ -68,4 +80,4 @@ C:\Users\Dxr\.platformio\penv\Scripts\platformio.exe run -e storage_scan -t uplo
 .venv\Scripts\python src\G0\scripts\export_serial.py --port COM4 --out src\G0\raw\20261102_G0_export
 ```
 
-数据写 ESP32-S3 片内 SPIFFS，不接电脑时用充电宝供电。当前已上传 COM4；`I/S/V/EXPORT/CLEAR` 自测通过。最后一次查询：`samples=12, T=200.16ms, gain=x32`。
+数据写 ESP32-S3 片内 SPIFFS，不接电脑时用充电宝供电。2026-11-02 记录：已上传 COM4；`I/S/V/EXPORT/CLEAR` 自测通过；最后一次查询 `samples=12, T=200.16ms, gain=x32`。2026-11-18 当前设备在 COM7：先清空，后采到并导出 `S00001–S00011`；当前 `samples=11, next_id=12`，导出在 `unarchived/20261118_TCS3448_storage_export/`。

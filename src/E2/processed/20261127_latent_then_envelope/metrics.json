@@ -1,0 +1,129 @@
+{
+  "status": "exploratory; retrospective simulations, no new hardware acquisition or model selection",
+  "envelope_sigma_nm": 20.0,
+  "primary_alpha": 0.03,
+  "diagnostic_alphas": [
+    0.003,
+    0.01,
+    0.03,
+    0.1
+  ],
+  "indoor_primary": [
+    {
+      "reference": "OHS-154146",
+      "source": "simulated",
+      "method": "direct",
+      "alpha": 0.03,
+      "envelope_rel_l2": 0.10907337484766629,
+      "error_497": -0.14005180197338535,
+      "fit_channel_rel_l2": 0.0451331422678467
+    },
+    {
+      "reference": "OHS-154146",
+      "source": "simulated",
+      "method": "latent_then_envelope",
+      "alpha": 0.03,
+      "envelope_rel_l2": 0.028405596529908372,
+      "error_497": -0.04865890057483979,
+      "fit_channel_rel_l2": 0.0038204929234080445
+    },
+    {
+      "reference": "OHS-154146",
+      "source": "measured",
+      "method": "direct",
+      "alpha": 0.03,
+      "envelope_rel_l2": 0.16539235452932025,
+      "error_497": -0.1946873472783507,
+      "fit_channel_rel_l2": 0.050536063446822835
+    },
+    {
+      "reference": "OHS-154146",
+      "source": "measured",
+      "method": "latent_then_envelope",
+      "alpha": 0.03,
+      "envelope_rel_l2": 0.0844868812160874,
+      "error_497": -0.1106453462934276,
+      "fit_channel_rel_l2": 0.007570334702493481
+    },
+    {
+      "reference": "OHS-154257",
+      "source": "simulated",
+      "method": "direct",
+      "alpha": 0.03,
+      "envelope_rel_l2": 0.10827726707732967,
+      "error_497": -0.13722599468438912,
+      "fit_channel_rel_l2": 0.04470379717640715
+    },
+    {
+      "reference": "OHS-154257",
+      "source": "simulated",
+      "method": "latent_then_envelope",
+      "alpha": 0.03,
+      "envelope_rel_l2": 0.030792393983712068,
+      "error_497": -0.04918240936033613,
+      "fit_channel_rel_l2": 0.003786634666308548
+    },
+    {
+      "reference": "OHS-154257",
+      "source": "measured",
+      "method": "direct",
+      "alpha": 0.03,
+      "envelope_rel_l2": 0.16568101401180263,
+      "error_497": -0.19603665071855492,
+      "fit_channel_rel_l2": 0.050536063446822835
+    },
+    {
+      "reference": "OHS-154257",
+      "source": "measured",
+      "method": "latent_then_envelope",
+      "alpha": 0.03,
+      "envelope_rel_l2": 0.08250141587380609,
+      "error_497": -0.11199464973363182,
+      "fit_channel_rel_l2": 0.007570334702493481
+    }
+  ],
+  "historical_simulation_at_primary": [
+    {
+      "dataset": "E4_20261104",
+      "method": "direct",
+      "n": 68,
+      "median": 0.05679272764179137,
+      "p90": 0.12558125715293253
+    },
+    {
+      "dataset": "E4_20261104",
+      "method": "latent_then_envelope",
+      "n": 68,
+      "median": 0.02050182303043858,
+      "p90": 0.02719563812821061
+    },
+    {
+      "dataset": "NEW_20261125",
+      "method": "direct",
+      "n": 119,
+      "median": 0.03586058546501944,
+      "p90": 0.040300947882646695
+    },
+    {
+      "dataset": "NEW_20261125",
+      "method": "latent_then_envelope",
+      "n": 119,
+      "median": 0.0105982375224206,
+      "p90": 0.017108415072867422
+    },
+    {
+      "dataset": "SUN_20261120",
+      "method": "direct",
+      "n": 11,
+      "median": 0.031554415113799444,
+      "p90": 0.04093202820749032
+    },
+    {
+      "dataset": "SUN_20261120",
+      "method": "latent_then_envelope",
+      "n": 11,
+      "median": 0.009054562417347917,
+      "p90": 0.010626101379194368
+    }
+  ]
+}

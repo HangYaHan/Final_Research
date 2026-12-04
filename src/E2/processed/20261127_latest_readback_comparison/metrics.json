@@ -1,0 +1,24 @@
+{
+  "hpcs": [
+    "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-143643.csv",
+    "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-143804.csv"
+  ],
+  "tcs": [
+    "src/G0/raw/20261127_143151_G0_latest_readback/S00121.CSV",
+    "src/G0/raw/20261127_143151_G0_latest_readback/S00122.CSV"
+  ],
+  "tcs_device_gap_ms": 26842,
+  "hpcs_shape_relative_l2": 0.008410064404198597,
+  "tcs_relative_l2": 0.005371704206429528,
+  "r3_channel_relative_l2_rows_tcs_columns_hpcs": [
+    [
+      0.018483087642304497,
+      0.018433929479834053
+    ],
+    [
+      0.01881918611077558,
+      0.018653627774855533
+    ]
+  ],
+  "pairing": "unverified"
+}

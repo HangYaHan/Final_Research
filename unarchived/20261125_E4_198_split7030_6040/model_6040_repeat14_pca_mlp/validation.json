@@ -1,0 +1,17 @@
+{
+  "split_match": true,
+  "test_samples": 80,
+  "train_samples": 118,
+  "test_composition": {
+    "E4_20261104": 28,
+    "SUN_20261120": 4,
+    "NEW_20261125": 48
+  },
+  "nonfinite_predictions": 0,
+  "zero_prediction_samples": 0,
+  "recomputed_test_median": 0.05898302939615917,
+  "existing_reference_median": 0.05892913405952702,
+  "abs_median_difference": 5.389533663214402e-05,
+  "note": "repeat 14 is selected by test performance; illustrative only.",
+  "model_reload_max_abs_diff": 2.0717871862530046e-12
+}

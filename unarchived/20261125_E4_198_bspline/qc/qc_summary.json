@@ -1,0 +1,45 @@
+{
+  "n_new_pairs": 119,
+  "finite_metadata": true,
+  "tcs_id_first_last": [
+    1,
+    119
+  ],
+  "tcs_ms_min_max": [
+    203211.0,
+    4211985.0
+  ],
+  "tcs_ms_monotonic": true,
+  "ohs_time_monotonic": true,
+  "ohs_time_first_last": [
+    "14:51:59",
+    "15:59:31"
+  ],
+  "lux_min_median_max": [
+    17.02,
+    3438.22,
+    36407.35
+  ],
+  "cct_min_median_max": [
+    4794.0,
+    6404.0,
+    8858.0
+  ],
+  "lux_below_100": 4,
+  "lux_below_500": 7,
+  "lux_above_30000": 1,
+  "tcs_total_lux_spearman": 0.8994017946161518,
+  "tcs_total_lux_spearman_reversed": 0.11639367611451362,
+  "max_count": 49896.0,
+  "max_count_above_60000": 0,
+  "sat_counts": {
+    "0": 119,
+    "1": 0
+  },
+  "frame_sat_counts": {
+    "0": 0,
+    "1": 119
+  },
+  "pairing_method": "file_order",
+  "timestamp_pairing": false
+}

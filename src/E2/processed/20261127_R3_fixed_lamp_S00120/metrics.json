@@ -1,0 +1,57 @@
+{
+  "status": "exploratory sequential fixed lamp comparison; stationarity during gap unverified",
+  "tcs": "src/G0/raw/20261127_142250_G0_auto_capture/S00120.CSV",
+  "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-143413.csv",
+  "r3_calibration": "src/E2/processed/20261117_E2_mono_three_runs_replot/data/R3_R_response.csv",
+  "tcs_host_frame_time": "2026-11-27T14:23:09+08:00",
+  "hpcs_device_time": "2026-11-27T14:34:13",
+  "nominal_gap_seconds": 664,
+  "clock_sync_verified": false,
+  "wavelength_nm": [
+    400,
+    780,
+    1
+  ],
+  "channels": [
+    "f1",
+    "f2",
+    "fz",
+    "f3",
+    "f4",
+    "fy",
+    "f5",
+    "fxl",
+    "f6",
+    "f7",
+    "f8",
+    "vis"
+  ],
+  "relative_l2_channel_residual": 0.020293405855300307,
+  "channel_vector_angle_deg": 1.162806328369273,
+  "largest_count_residuals": [
+    {
+      "channel": "f2",
+      "observed": 152.0,
+      "predicted": 189.6747575190864,
+      "residual": -37.6747575190864
+    },
+    {
+      "channel": "f3",
+      "observed": 517.0,
+      "predicted": 551.6517543120746,
+      "residual": -34.65175431207456
+    },
+    {
+      "channel": "f7",
+      "observed": 505.0,
+      "predicted": 483.71905441831547,
+      "residual": 21.280945581684534
+    },
+    {
+      "channel": "f8",
+      "observed": 63.0,
+      "predicted": 47.38475174363159,
+      "residual": 15.61524825636841
+    }
+  ]
+}

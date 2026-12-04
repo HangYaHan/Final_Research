@@ -1,0 +1,54 @@
+{
+  "status": "frozen-model diagnosis only; no model selection; field scene labels pending",
+  "groups": {
+    "short_group": [
+      "f1",
+      "f2",
+      "fz",
+      "f3"
+    ],
+    "mid_group": [
+      "f4",
+      "fy",
+      "f5"
+    ],
+    "long_group": [
+      "fxl",
+      "f6",
+      "f7",
+      "f8"
+    ],
+    "vis_group": [
+      "vis"
+    ]
+  },
+  "samples": {
+    "124": {
+      "largest_spectral_error_nm": 723.0,
+      "signed_error": -0.33954843919219885,
+      "long_band_squared_error_share": 0.48934852644117743,
+      "ideal_rel_l2": 0.008882645993320564,
+      "measured_rel_l2": 0.280259609828503,
+      "lux": 754.35,
+      "cct": 5580.0
+    },
+    "125": {
+      "largest_spectral_error_nm": 780.0,
+      "signed_error": 0.3486384939743119,
+      "long_band_squared_error_share": 0.4520197637792977,
+      "ideal_rel_l2": 0.008256404214171474,
+      "measured_rel_l2": 0.27612920378497097,
+      "lux": 474.43,
+      "cct": 5919.0
+    },
+    "131": {
+      "largest_spectral_error_nm": 723.0,
+      "signed_error": -0.33747931880687715,
+      "long_band_squared_error_share": 0.4849262424332889,
+      "ideal_rel_l2": 0.008737635908161234,
+      "measured_rel_l2": 0.2797713896821569,
+      "lux": 789.73,
+      "cct": 5885.0
+    }
+  }
+}

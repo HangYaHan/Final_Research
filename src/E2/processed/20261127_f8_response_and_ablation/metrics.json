@@ -1,0 +1,233 @@
+{
+  "status": "field diagnostic, not model selection; labels provisional per operator recollection",
+  "calibration_lineage_note": "power-corrected response; 10 nm measured grid; no contemporaneous dark subtraction",
+  "scans": [
+    {
+      "run": "R1",
+      "peak_nm": 750.0,
+      "fwhm_nm": 74.09391204104861,
+      "half_max_edges_nm": [
+        719.2900640864751,
+        793.3839761275237
+      ],
+      "normalized_response": {
+        "750": 1.0,
+        "770": 0.8598722669268923,
+        "780": 0.7592282997353492,
+        "790": 0.5860381890222985,
+        "800": 0.33178642783964263
+      },
+      "known_780_800_area_fraction_of_400_800_for_flat_input": 0.15730706017997936,
+      "raw_frames": {
+        "750": {
+          "mean": 9783.6,
+          "cv_percent": 0.015501196786564352,
+          "frame_saturated": 0
+        },
+        "780": {
+          "mean": 6650.8,
+          "cv_percent": 0.012579840418206464,
+          "frame_saturated": 0
+        },
+        "790": {
+          "mean": 4945.6,
+          "cv_percent": 0.018085312014718455,
+          "frame_saturated": 0
+        },
+        "800": {
+          "mean": 2685.4,
+          "cv_percent": 0.02039631181593677,
+          "frame_saturated": 0
+        }
+      }
+    },
+    {
+      "run": "R2",
+      "peak_nm": 750.0,
+      "fwhm_nm": 74.15581855440166,
+      "half_max_edges_nm": [
+        719.2416611685848,
+        793.3974797229864
+      ],
+      "normalized_response": {
+        "750": 1.0,
+        "770": 0.8592044294832665,
+        "780": 0.7584839893756159,
+        "790": 0.5865576231845849,
+        "800": 0.3317875281669149
+      },
+      "known_780_800_area_fraction_of_400_800_for_flat_input": 0.15728704091926043,
+      "raw_frames": {
+        "750": {
+          "mean": 9820.0,
+          "cv_percent": 0.034533248386584864,
+          "frame_saturated": 0
+        },
+        "780": {
+          "mean": 6669.0,
+          "cv_percent": 0.02370878437673099,
+          "frame_saturated": 0
+        },
+        "790": {
+          "mean": 4968.4,
+          "cv_percent": 0.011024123611326908,
+          "frame_saturated": 0
+        },
+        "800": {
+          "mean": 2695.4,
+          "cv_percent": 0.0893492214795006,
+          "frame_saturated": 0
+        }
+      }
+    },
+    {
+      "run": "R3",
+      "peak_nm": 750.0,
+      "fwhm_nm": 74.34169340173071,
+      "half_max_edges_nm": [
+        719.4903629999395,
+        793.8320564016702
+      ],
+      "normalized_response": {
+        "750": 1.0,
+        "770": 0.8748454454315272,
+        "780": 0.7733488986149097,
+        "790": 0.5975822192544376,
+        "800": 0.3429350819839481
+      },
+      "known_780_800_area_fraction_of_400_800_for_flat_input": 0.15969584721593225,
+      "raw_frames": {
+        "750": {
+          "mean": 10610.4,
+          "cv_percent": 0.015770565229097408,
+          "frame_saturated": 0
+        },
+        "780": {
+          "mean": 7347.0,
+          "cv_percent": 0.021520876957726826,
+          "frame_saturated": 0
+        },
+        "790": {
+          "mean": 5469.2,
+          "cv_percent": 0.020029348259532148,
+          "frame_saturated": 0
+        },
+        "800": {
+          "mean": 3010.2,
+          "cv_percent": 0.027794167382036928,
+          "frame_saturated": 0
+        }
+      }
+    }
+  ],
+  "ablation": [
+    {
+      "mode": "measured",
+      "method": "direct",
+      "scene": "strict_outdoor",
+      "n": 3,
+      "all12_median": 0.08914479893300929,
+      "no_f8_median": 0.0718406552920275,
+      "improved": 3
+    },
+    {
+      "mode": "measured",
+      "method": "direct",
+      "scene": "corridor_with_glass",
+      "n": 5,
+      "all12_median": 0.04754638736168223,
+      "no_f8_median": 0.043747718305134166,
+      "improved": 3
+    },
+    {
+      "mode": "measured",
+      "method": "direct",
+      "scene": "all",
+      "n": 8,
+      "all12_median": 0.06114680600228619,
+      "no_f8_median": 0.05847634005640255,
+      "improved": 6
+    },
+    {
+      "mode": "measured",
+      "method": "latent_then_envelope",
+      "scene": "strict_outdoor",
+      "n": 3,
+      "all12_median": 0.2797713896821569,
+      "no_f8_median": 0.059717797225881865,
+      "improved": 3
+    },
+    {
+      "mode": "measured",
+      "method": "latent_then_envelope",
+      "scene": "corridor_with_glass",
+      "n": 5,
+      "all12_median": 0.06027332538337387,
+      "no_f8_median": 0.0370608007742513,
+      "improved": 5
+    },
+    {
+      "mode": "measured",
+      "method": "latent_then_envelope",
+      "scene": "all",
+      "n": 8,
+      "all12_median": 0.09130816533407718,
+      "no_f8_median": 0.05425024878071771,
+      "improved": 8
+    },
+    {
+      "mode": "ideal",
+      "method": "direct",
+      "scene": "strict_outdoor",
+      "n": 3,
+      "all12_median": 0.047190307570358074,
+      "no_f8_median": 0.047285377338065496,
+      "improved": 0
+    },
+    {
+      "mode": "ideal",
+      "method": "direct",
+      "scene": "corridor_with_glass",
+      "n": 5,
+      "all12_median": 0.053429631571700734,
+      "no_f8_median": 0.05351717329168858,
+      "improved": 1
+    },
+    {
+      "mode": "ideal",
+      "method": "direct",
+      "scene": "all",
+      "n": 8,
+      "all12_median": 0.049250897664620055,
+      "no_f8_median": 0.04936802854402719,
+      "improved": 1
+    },
+    {
+      "mode": "ideal",
+      "method": "latent_then_envelope",
+      "scene": "strict_outdoor",
+      "n": 3,
+      "all12_median": 0.008737635908161024,
+      "no_f8_median": 0.00769139395085158,
+      "improved": 3
+    },
+    {
+      "mode": "ideal",
+      "method": "latent_then_envelope",
+      "scene": "corridor_with_glass",
+      "n": 5,
+      "all12_median": 0.010830567453572464,
+      "no_f8_median": 0.009659497636070847,
+      "improved": 4
+    },
+    {
+      "mode": "ideal",
+      "method": "latent_then_envelope",
+      "scene": "all",
+      "n": 8,
+      "all12_median": 0.008810140950740626,
+      "no_f8_median": 0.008229643707500778,
+      "improved": 7
+    }
+  ]
+}

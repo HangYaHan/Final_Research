@@ -1,0 +1,28 @@
+{
+  "method": "deployed R3 11-channel envelope; no HPCS reference",
+  "frames": {
+    "A": {
+      "frames": 10,
+      "peak_nm": 626,
+      "mean_band_600_to_780_share": 0.5646695437815318,
+      "max_range_across_frames": 0.01231777685240254
+    },
+    "B": {
+      "frames": 10,
+      "peak_nm": 612,
+      "mean_band_600_to_780_share": 0.44594799559225473,
+      "max_range_across_frames": 0.006292341418033587
+    },
+    "C": {
+      "frames": 10,
+      "peak_nm": 540,
+      "mean_band_600_to_780_share": 0.352463759310832,
+      "max_range_across_frames": 0.03350059791403537
+    }
+  },
+  "inputs": [
+    "src/G0/raw/20261127_182114_G0_LED_identification_A_round1/A_round1_frames.csv",
+    "src/G0/raw/20261127_182254_G0_LED_identification_B_round1/B_round1_frames.csv",
+    "src/G0/raw/20261127_182438_G0_LED_identification_C_round1/C_round1_frames.csv"
+  ]
+}

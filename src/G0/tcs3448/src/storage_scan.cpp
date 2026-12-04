@@ -7,6 +7,7 @@
 #include "buttons.h"
 #include "oled.h"
 #include "model_params.h"
+#include "r3_envelope.h"
 
 static const uint8_t BTN_PINS[BTN_COUNT] = {35, 36, 37, 38, 39, 40};
 #define OLED_SCK  17
@@ -19,9 +20,11 @@ static const char* CONFIG_PATH = "/CONFIG.CSV";
 static const char* CSV_HEADER =
     "sample_id,ms,atime,astep,integration_ms,gain_idx,gain,f1,f2,fz,f3,f4,fy,f5,fxl,f6,f7,f8,nir,vis,sat,asat,dsat,als_valid,als_trig,frame_sat,vis2,vis3,astatus_raw,again_status";
 
-static uint8_t mon_atime = 0;
+static const uint8_t FIELD_ATIMES[] = {0, 3, 15, 65, 131};
+static constexpr uint8_t FIELD_DEFAULT_PRESET = 2;
+static uint8_t mon_atime = FIELD_ATIMES[FIELD_DEFAULT_PRESET];
 static uint16_t mon_astep = 999;
-static bool auto_exposure = true;
+static bool auto_exposure = false;
 static const uint16_t CAP_ASTEP_OPTIONS[] = {999, 7025};
 static const uint8_t CAP_ASTEP_COUNT =
     sizeof(CAP_ASTEP_OPTIONS) / sizeof(CAP_ASTEP_OPTIONS[0]);
@@ -36,30 +39,48 @@ struct CaptureStage {
 };
 
 static const CaptureStage CAPTURE_STAGES[] = {
-    {0, 0, 999},     // S1  x0.5,  2.78 ms
-    {2, 0, 999},     // S2  x2,    2.78 ms
-    {4, 0, 999},     // S3  x8,    2.78 ms
-    {6, 0, 999},     // S4  x32,   2.78 ms
-    {2, 65, 999},    // S5  x2,    183.48 ms
-    {4, 65, 999},    // S6  x8,    183.48 ms
-    {6, 65, 999},    // S7  x32,   183.48 ms
-    {8, 65, 999},    // S8  x128,  183.48 ms
-    {10, 65, 999},   // S9  x512,  183.48 ms
-    {11, 131, 999},  // S10 x1024, 366.96 ms
-    {11, 74, 7025},  // S11 x1024, 1464.75 ms
-    {11, 255, 7025},  // S12 x1024, 5000.26 ms
-    {11, 255, 11240}, // S13 x1024, 8000.00 ms
-    {12, 255, 7025},  // S14 x2048, 5000.26 ms
-    {12, 255, 11240}, // S15 x2048, 8000.00 ms
+    {0, 0, 999},      // S1  x0.5,   2.78 ms
+    {1, 0, 999},      // S2  x1,     2.78 ms
+    {2, 0, 999},      // S3  x2,     2.78 ms
+    {3, 0, 999},      // S4  x4,     2.78 ms
+    {4, 0, 999},      // S5  x8,     2.78 ms
+    {5, 0, 999},      // S6  x16,    2.78 ms
+    {6, 0, 999},      // S7  x32,    2.78 ms
+    {1, 65, 999},     // S8  x1,     183.48 ms
+    {2, 65, 999},     // S9  x2,     183.48 ms
+    {3, 65, 999},     // S10 x4,     183.48 ms
+    {4, 65, 999},     // S11 x8,     183.48 ms
+    {5, 65, 999},     // S12 x16,    183.48 ms
+    {6, 65, 999},     // S13 x32,    183.48 ms
+    {7, 65, 999},     // S14 x64,    183.48 ms
+    {8, 65, 999},     // S15 x128,   183.48 ms
+    {9, 65, 999},     // S16 x256,   183.48 ms
+    {10, 65, 999},    // S17 x512,   183.48 ms
+    {10, 131, 999},   // S18 x512,   366.96 ms
+    {11, 131, 999},   // S19 x1024,  366.96 ms
+    {10, 74, 7025},   // S20 x512,   1464.75 ms
+    {11, 74, 7025},   // S21 x1024,  1464.75 ms
+    {11, 149, 7025},  // S22 x1024,  2929.84 ms
+    {11, 255, 7025},  // S23 x1024,  5000.26 ms
+    {11, 255, 11240}, // S24 x1024,  8000.00 ms
+    {12, 255, 7025},  // S25 x2048,  5000.26 ms
+    {12, 255, 11240}, // S26 x2048,  8000.00 ms
 };
 static const uint8_t CAPTURE_STAGE_COUNT =
     sizeof(CAPTURE_STAGES) / sizeof(CAPTURE_STAGES[0]);
+static const float CAP_TARGET_FRACTION = 0.85f;
+static const float CAP_SAFE_FRACTION = 0.90f;
+static const float MON_ACCEPT_MIN = 0.15f;
+static const float MON_ACCEPT_MAX = 0.85f;
+static const uint8_t MON_ATIME_LADDER[] = {0, 3, 15, 65};
+static const uint8_t MON_ATIME_COUNT =
+    sizeof(MON_ATIME_LADDER) / sizeof(MON_ATIME_LADDER[0]);
 
 RTrobot_TCS3448 tcs;
 rtrobot_tcs3448_dev_t dev = {0};
 rtrobot_tcs3448_data_t data = {0};
 
-static uint8_t mon_gain = 0;
+static uint8_t mon_gain = 3;  // x4
 static uint8_t cap_stage = CAPTURE_STAGE_COUNT - 1;
 static uint8_t cap_gain = CAPTURE_STAGES[CAPTURE_STAGE_COUNT - 1].gain;
 static uint8_t cap_atime = CAPTURE_STAGES[CAPTURE_STAGE_COUNT - 1].atime;
@@ -69,7 +90,7 @@ static uint8_t stage_candidate_count = 0;
 
 static bool sensor_ok = false;
 static bool page_b = false;
-enum PageBView { PB_LIST, PB_DETAIL, PB_PCA, PB_RIDGE, PB_MLP };
+enum PageBView { PB_LIST, PB_DETAIL, PB_R3, PB_PCA, PB_RIDGE, PB_MLP };
 static PageBView pb_view = PB_LIST;
 static float inference_curve[100];
 static bool inference_ok = false;
@@ -81,13 +102,16 @@ static bool busy = false;
 
 static uint8_t capture_attempt = 0;
 static uint32_t capture_t0 = 0;
-static uint32_t capture_ready_ms = 0;
-static uint32_t capture_frame_seq = 0;
-static uint32_t capture_estimate_ms = 0;
+static uint32_t capture_attempt_t0 = 0;
+static float capture_failed_exposure = INFINITY;
+static int8_t capture_best_stage = -1;
+static bool capture_returning_to_best = false;
+static bool exposure_ready = false;
+static bool discard_transition_frame = false;
+static uint32_t capture_attempt_timeout_ms = 0;
 static uint32_t sensor_ready_ms = 0;
 
 static uint16_t stream_remaining = 0;
-static uint32_t frame_seq = 0;
 static uint16_t last_ch[13] = {0};
 static uint8_t last_sat = 0;
 static uint8_t last_asat = 0;
@@ -99,8 +123,10 @@ static uint16_t last_vis2 = 0;
 static uint16_t last_vis3 = 0;
 static uint8_t last_astatus_raw = 0;
 static uint8_t last_again_status = 0;
+static bool monitor_fresh = false;
 static uint8_t last_store_sat = 0;
 
+static bool monitor_frame_available = false;
 static uint16_t mon_peak = 0;
 static uint32_t mon_fullscale = 1;
 static uint8_t mon_frame_count = 0;
@@ -148,6 +174,27 @@ static uint16_t settleFor(float ms) {
     return d < 150 ? 150 : (uint16_t)d;
 }
 
+static uint8_t monitorAtimeIndex() {
+    uint8_t best = 0;
+    uint8_t best_distance = 255;
+    for (uint8_t i = 0; i < MON_ATIME_COUNT; i++) {
+        uint8_t distance = (mon_atime > MON_ATIME_LADDER[i])
+                               ? (mon_atime - MON_ATIME_LADDER[i])
+                               : (MON_ATIME_LADDER[i] - mon_atime);
+        if (distance < best_distance) {
+            best_distance = distance;
+            best = i;
+        }
+    }
+    return best;
+}
+
+static void setMonitorAtimeIndex(uint8_t index) {
+    if (index >= MON_ATIME_COUNT) index = MON_ATIME_COUNT - 1;
+    mon_atime = MON_ATIME_LADDER[index];
+    mon_astep = 999;
+}
+
 static void setFlash(const char* text) {
     snprintf(flash_msg, sizeof(flash_msg), "%s", text);
     flash_t0 = millis();
@@ -167,27 +214,29 @@ static void configureWaitFor(uint8_t a, uint16_t s) {
         dev.wen_mode = false;
         dev.operate_mode &= (uint8_t)~TCS3448_OPERAT_MODE_WEN;
     }
-    tcs.setOperateMode();
 }
 
-static void applyMonitor() {
-    if (!sensor_ok) return;
-    tcs.setGain(mon_gain);
-    tcs.setIntegration(mon_atime, mon_astep);
-    configureWaitFor(mon_atime, mon_astep);
-    sensor_ready_ms = millis() + settleFor(integrationFor(mon_atime, mon_astep));
+static bool applyExposure(uint8_t a, uint16_t s, uint8_t gain) {
+    exposure_ready = false;
+    monitor_fresh = false;
+    if (!sensor_ok) return false;
+    configureWaitFor(a, s);
+    if (!tcs.restartALS(a, s, gain, dev.operate_mode, dev.wait_time)) {
+        Serial.println("#ERROR,code=EXPOSURE_CONFIG");
+        return false;
+    }
+    sensor_ready_ms = millis() + settleFor(integrationFor(a, s));
+    discard_transition_frame = true;
+    exposure_ready = true;
+    return true;
 }
 
-static void applyCapture() {
-    if (!sensor_ok) return;
-    tcs.setGain(cap_gain);
-    tcs.setIntegration(cap_atime, cap_astep);
-    configureWaitFor(cap_atime, cap_astep);
-    sensor_ready_ms = millis() + settleFor(integrationFor(cap_atime, cap_astep));
+static bool applyMonitor() {
+    return applyExposure(mon_atime, mon_astep, mon_gain);
 }
 
 static uint16_t channelPeak() {
-    uint16_t peak = 0;
+    uint16_t peak = max(last_vis2, last_vis3);
     for (uint8_t i = 0; i < 13; i++) if (last_ch[i] > peak) peak = last_ch[i];
     return peak;
 }
@@ -206,7 +255,7 @@ static void printInfo() {
 }
 
 static void printHelp() {
-    Serial.println("#HELP,I|STATE|ABORT|RESET|AE 0|1|T <atime> <astep>|G <gain_idx>|A|S|V <id>|R <n>|EXPORT|CLEAR|?");
+    Serial.println("#HELP,I|STATE|ABORT|RESET|AE 0|1|T <atime> <astep>|G <gain_idx>|A|S|V <id>|P <id>|R <n>|EXPORT|CLEAR|?");
 }
 
 static void abortMeasurement() {
@@ -269,17 +318,20 @@ static void updateCaptureStage() {
     uint8_t candidate = CAPTURE_STAGE_COUNT - 1;
     if (mon_peak == 0 || mon_fullscale == 0) {
         candidate = CAPTURE_STAGE_COUNT - 1;
-    } else if (mon_peak >= (uint16_t)(mon_fullscale * 98 / 100)) {
+    } else if (last_sat) {
         candidate = 0;
     } else {
         float monitorExposure = gainMultiplier(mon_gain) *
                                 integrationFor(mon_atime, mon_astep);
+        candidate = 0;
         float best = 1e30f;
         for (uint8_t i = 0; i < CAPTURE_STAGE_COUNT; i++) {
             const CaptureStage& s = CAPTURE_STAGES[i];
             uint32_t fs = fullscaleFor(s.atime, s.astep);
-            float targetCounts = 0.45f * (float)fs;
+            float targetCounts = CAP_TARGET_FRACTION * (float)fs;
             float targetExposure = monitorExposure * targetCounts / (float)mon_peak;
+            float predicted = mon_peak * stageExposure(i) / monitorExposure;
+            if (predicted > CAP_SAFE_FRACTION * fs) continue;
             float err = fabsf(logf(targetExposure / stageExposure(i)));
             if (err < best) {
                 best = err;
@@ -315,27 +367,50 @@ static void updateCaptureStage() {
 static void autoGainMonitor() {
     if (!auto_exposure) return;
     if (mon_fullscale == 0) return;
+    uint8_t atime_index = monitorAtimeIndex();
     bool changed = false;
-    if (mon_peak > mon_fullscale * 80 / 100 && mon_gain > 0) {
-        mon_gain--;
-        changed = true;
-    } else if (mon_peak < mon_fullscale * 5 / 100 && mon_gain < GAIN_MAX) {
-        mon_gain++;
-        changed = true;
+    float fraction = (float)mon_peak / (float)mon_fullscale;
+    if (last_sat || fraction > MON_ACCEPT_MAX) {
+        if (mon_gain > 0) {
+            mon_gain--;
+            changed = true;
+        } else if (atime_index > 0) {
+            setMonitorAtimeIndex(atime_index - 1);
+            changed = true;
+        }
+    } else if (fraction < MON_ACCEPT_MIN) {
+        if (mon_gain < GAIN_MAX) {
+            mon_gain++;
+            changed = true;
+        } else if (atime_index + 1 < MON_ATIME_COUNT) {
+            setMonitorAtimeIndex(atime_index + 1);
+            changed = true;
+        }
     }
     if (changed) {
         applyMonitor();
         strcpy(status_msg, "AGC");
         status_t0 = millis();
-        Serial.printf("#AGC,peak=%u,fullscale=%lu,gain=%s\n",
-                      mon_peak, (unsigned long)mon_fullscale, gainLabel(mon_gain));
+        Serial.printf("#AGC,peak=%u,fullscale=%lu,gain=%s,T=%.2fms\n",
+                      mon_peak, (unsigned long)mon_fullscale, gainLabel(mon_gain),
+                      integrationFor(mon_atime, mon_astep));
     }
 }
 
 static bool pollSensor() {
-    if (!sensor_ok) return false;
+    if (!exposure_ready) return false;
     if ((int32_t)(millis() - sensor_ready_ms) < 0) return false;
     if (!tcs.readAllChannels(&data)) return false;
+    if (discard_transition_frame) {
+        discard_transition_frame = false;
+        return false;
+    }
+    uint8_t expected_gain = capture_active ? cap_gain : mon_gain;
+    if (data.again_status != expected_gain) {
+        Serial.printf("#WARN,code=FRAME_GAIN_MISMATCH,expected=%u,actual=%u\n",
+                      expected_gain, data.again_status);
+        return false;
+    }
 
     last_ch[0] = data.f1;  last_ch[1] = data.f2;  last_ch[2] = data.fz;
     last_ch[3] = data.f3;  last_ch[4] = data.f4;  last_ch[5] = data.fy;
@@ -343,22 +418,21 @@ static bool pollSensor() {
     last_ch[9] = data.f7;  last_ch[10] = data.f8; last_ch[11] = data.nir;
     last_ch[12] = data.vis_1;
 
+    last_vis2 = data.vis_2;
+    last_vis3 = data.vis_3;
     uint16_t peak = channelPeak();
     uint32_t scale = fullscaleFor(capture_active ? cap_atime : mon_atime,
                                   capture_active ? cap_astep : mon_astep);
-    last_sat = (peak >= (uint16_t)(scale * 98 / 100)) ? 1 : 0;
-    uint8_t status2 = tcs.readStatus2();
+    last_sat = data.asat_status || peak >= scale * 0.98f;
+    uint8_t status2 = data.status2_raw;
     uint8_t status4 = tcs.readStatus4();
     last_asat = (status2 >> 3) & 1;
     last_dsat = (status2 >> 4) & 1;
     last_valid = 1;
     last_als_trig = (status4 >> 2) & 1;
     last_frame_sat = data.asat_status;
-    last_vis2 = data.vis_2;
-    last_vis3 = data.vis_3;
     last_astatus_raw = data.astatus_raw;
     last_again_status = data.again_status;
-    frame_seq++;
     return true;
 }
 
@@ -382,7 +456,18 @@ static bool isSampleName(const String& raw) {
 }
 
 static void addSampleId(uint32_t id) {
-    if (sample_count < MAX_LIST) sample_ids[sample_count] = id;
+    if (sample_count < MAX_LIST) {
+        sample_ids[sample_count] = id;
+    } else {
+        uint16_t oldest = 0;
+        for (uint16_t i = 1; i < MAX_LIST; ++i) {
+            if (sample_ids[i] < sample_ids[oldest]) oldest = i;
+        }
+        if (id > sample_ids[oldest]) {
+            for (uint16_t i = oldest; i + 1 < MAX_LIST; ++i) sample_ids[i] = sample_ids[i + 1];
+            sample_ids[MAX_LIST - 1] = id;
+        }
+    }
     sample_count++;
 }
 
@@ -430,6 +515,7 @@ struct StoredSample {
     float integration_ms;
     uint8_t gain_idx;
     uint8_t sat;
+    bool r3_valid;
     uint16_t ch[13];
 };
 
@@ -442,9 +528,9 @@ static bool readSample(uint32_t id, StoredSample* s) {
     String line = f.readStringUntil('\n');
     f.close();
     line.trim();
-    String parts[21];
+    String parts[30];
     uint8_t count = 0;
-    while (count < 21) {
+    while (count < 30) {
         int comma = line.indexOf(',');
         if (comma < 0) {
             parts[count++] = line;
@@ -459,7 +545,30 @@ static bool readSample(uint32_t id, StoredSample* s) {
     s->gain_idx = (uint8_t)parts[5].toInt();
     for (uint8_t i = 0; i < 13; i++) s->ch[i] = (uint16_t)parts[7 + i].toInt();
     s->sat = (uint8_t)parts[20].toInt();
-    return s->integration_ms > 0.0f;
+    s->r3_valid = count == 30 && parts[20] == "0" && parts[21] == "0" && parts[22] == "0" &&
+                  parts[23] == "1" && parts[25] == "0" && parts[29] == parts[5] &&
+                  s->gain_idx <= GAIN_MAX;
+    return s->id == id && s->integration_ms > 0.0f;
+}
+
+static bool physicalSpectrum(const StoredSample& sample, float* spectrum, uint16_t* peak_nm) {
+    return sample.r3_valid && r3_envelope::fit(sample.ch, spectrum, peak_nm);
+}
+
+static void printPhysicalSpectrum(uint32_t id) {
+    StoredSample sample;
+    float spectrum[r3_model::wavelengths];
+    uint16_t peak_nm = 0;
+    if (!readSample(id, &sample) || !physicalSpectrum(sample, spectrum, &peak_nm)) {
+        Serial.println("#ERROR,code=R3_INFERENCE");
+        return;
+    }
+    Serial.printf("#R3_BEGIN,id=%lu,peak_nm=%u\n", (unsigned long)id, peak_nm);
+    Serial.println("wavelength_nm,relative_intensity");
+    for (int i = 0; i < r3_model::wavelengths; ++i) {
+        Serial.printf("%d,%.7f\n", 400 + i, spectrum[i]);
+    }
+    Serial.println("#R3_END");
 }
 
 static float relu(float value) {
@@ -477,6 +586,13 @@ static void reconstruct(const float* coeff, float* spectrum) {
 }
 
 static bool computeInference(uint8_t model, StoredSample& sample) {
+    if (model == 3) {
+        float spectrum[r3_model::wavelengths];
+        if (!physicalSpectrum(sample, spectrum, &inference_peak_nm)) return false;
+        for (int i = 0; i < 100; ++i) inference_curve[i] = spectrum[i * (r3_model::wavelengths - 1) / 99];
+        inference_ok = true;
+        return true;
+    }
     float scale = gainMultiplier(sample.gain_idx) * sample.integration_ms;
     if (scale <= 0.0f) return false;
     float x[13];
@@ -569,88 +685,131 @@ static bool saveSample(const uint16_t* ch, uint8_t sat) {
     return true;
 }
 
-static bool reduceCapture(uint16_t peak, uint32_t scale) {
-    if (cap_stage == 0) {
-        Serial.println("#ERROR,code=SATURATED_AT_S1");
-        return false;
-    }
-    uint8_t old_stage = cap_stage;
-    setStage(cap_stage - 1);
-    applyCapture();
-    Serial.printf("#CAPTURE_RETRY,from=S%u,to=S%u,peak=%u,fullscale=%lu,T=%.2fms,gain=%s\n",
-                  old_stage + 1, cap_stage + 1, peak, (unsigned long)scale,
-                  integrationFor(cap_atime, cap_astep), gainLabel(cap_gain));
-    return true;
+static void finishCapture() {
+    capture_active = false;
+    busy = false;
+    strcpy(status_msg, "MON");
+    status_t0 = millis();
+    applyMonitor();
 }
 
 static void failCapture(const char* code) {
-    capture_active = false;
-    busy = false;
-    strcpy(status_msg, "SAT");
-    status_t0 = millis();
-    applyMonitor();
-    setFlash("OVEREXPOSED");
     Serial.printf("#ERROR,code=%s\n", code);
+    finishCapture();
+    setFlash("CAPTURE ERROR");
+}
+
+static bool armCapture() {
+    float ms = integrationFor(cap_atime, cap_astep);
+    capture_attempt_t0 = millis();
+    // Three SMUX groups and a discarded transition frame can take multiple integrations.
+    capture_attempt_timeout_ms = (settleFor(ms) + 500UL) * 10 + 3000;
+    if (applyExposure(cap_atime, cap_astep, cap_gain)) return true;
+    failCapture("CAPTURE_CONFIG");
+    return false;
+}
+
+static int8_t adjacentCaptureStage(bool upward) {
+    const float current = stageExposure(cap_stage);
+    float nearest = upward ? capture_failed_exposure : 0.0f;
+    int8_t candidate = -1;
+    for (uint8_t i = 0; i < CAPTURE_STAGE_COUNT; i++) {
+        float exposure = stageExposure(i);
+        bool closer = upward ? exposure > current && exposure < nearest
+                             : exposure < current && exposure > nearest;
+        if (closer) {
+            nearest = exposure;
+            candidate = i;
+        }
+    }
+    return candidate;
+}
+
+static void retryCapture(uint8_t stage) {
+    uint8_t previous = cap_stage;
+    setStage(stage);
+    capture_attempt++;
+    if (!armCapture()) return;
+    Serial.printf("#CAPTURE_RETRY,from=S%u,to=S%u,T=%.2fms,gain=%s\n",
+                  previous + 1, cap_stage + 1,
+                  integrationFor(cap_atime, cap_astep), gainLabel(cap_gain));
 }
 
 static void handleCaptureFrame() {
     uint16_t peak = channelPeak();
     uint32_t scale = fullscaleFor(cap_atime, cap_astep);
     last_store_sat = last_sat;
+    bool safe = !last_sat && (auto_exposure ? peak <= CAP_SAFE_FRACTION * scale
+                                           : !last_asat && !last_dsat);
+    const uint32_t now = millis();
+    Serial.printf("#CAPTURE_DONE,attempt=%u,elapsed_ms=%lu,attempt_elapsed_ms=%lu,integration_ms=%.2f,sat=%u,peak=%u,fullscale=%lu,frame_sat=%u,gain_idx=%u,again_status=%u,asat=%u,dsat=%u,fd_sat=%u,accepted=%u\n",
+                  capture_attempt + 1, (unsigned long)(now - capture_t0),
+                  (unsigned long)(now - capture_attempt_t0), integrationFor(cap_atime, cap_astep),
+                  last_store_sat, peak, (unsigned long)scale, last_frame_sat,
+                  cap_gain, last_again_status, last_asat, last_dsat,
+                  data.status2_raw & 0x03, safe);
 
-    uint32_t elapsed = millis() - capture_t0;
-    int32_t delta = (int32_t)elapsed - (int32_t)capture_estimate_ms;
-    Serial.printf("#CAPTURE_DONE,attempt=%u,elapsed_ms=%lu,estimate_ms=%lu,delta_ms=%ld,sat=%u,peak=%u,fullscale=%lu\n",
-                  capture_attempt + 1, (unsigned long)elapsed,
-                  (unsigned long)capture_estimate_ms, (long)delta,
-                  last_store_sat, peak, (unsigned long)scale);
-
-    if (!last_store_sat) {
-        bool ok = saveSample(last_ch, 0);
-        capture_active = false;
-        busy = false;
-        strcpy(status_msg, "MON");
-        status_t0 = millis();
-        applyMonitor();
-        if (!ok) Serial.println("#ERROR,code=SAVE_FAILED");
+    if (!safe) {
+        if (!auto_exposure || capture_returning_to_best) {
+            failCapture((last_sat || last_asat || last_dsat) ? "SATURATED" : "SCENE_CHANGED");
+            return;
+        }
+        capture_failed_exposure = stageExposure(cap_stage);
+        if (capture_best_stage >= 0) {
+            capture_returning_to_best = true;
+            retryCapture(capture_best_stage);
+        } else {
+            int8_t lower = adjacentCaptureStage(false);
+            if (lower < 0) failCapture("NO_SAFE_EXPOSURE");
+            else retryCapture(lower);
+        }
         return;
     }
 
-    Serial.println("#WARN,code=SATURATED");
-    strcpy(status_msg, "SAT");
-    status_t0 = millis();
-    if (capture_attempt >= 2) {
-        failCapture("SATURATED");
-        return;
+    if (auto_exposure && !capture_returning_to_best) {
+        capture_best_stage = cap_stage;
+        int8_t higher = adjacentCaptureStage(true);
+        if (higher >= 0) {
+            retryCapture(higher);
+            return;
+        }
     }
-
-    if (!reduceCapture(peak, scale)) {
-        failCapture("SATURATED_AT_S1");
-        return;
+    bool saved = saveSample(last_ch, 0);
+    finishCapture();
+    if (saved) {
+        page_b = true;
+        pb_view = PB_R3;
+        cursor_idx = (sample_count < MAX_LIST ? sample_count : MAX_LIST) - 1;
+    } else {
+        Serial.println("#ERROR,code=SAVE_FAILED");
     }
-    capture_attempt++;
-    capture_ready_ms = millis() + settleFor(integrationFor(cap_atime, cap_astep));
-    capture_frame_seq = frame_seq;
-    capture_estimate_ms = settleFor(integrationFor(cap_atime, cap_astep)) + 500;
 }
 
 static void startCapture() {
-    if (!sensor_ok || capture_active || stream_remaining) return;
-    if (busy) return;
+    if (!sensor_ok || busy || capture_active || stream_remaining) return;
+    if (!auto_exposure) {
+        cap_atime = mon_atime;
+        cap_astep = mon_astep;
+        cap_gain = mon_gain;
+    } else if (!monitor_frame_available) {
+        setStage(0);
+    }
+
     capture_active = true;
     capture_attempt = 0;
     capture_t0 = millis();
-    capture_ready_ms = millis() + settleFor(integrationFor(cap_atime, cap_astep));
-    capture_frame_seq = frame_seq;
-    capture_estimate_ms = settleFor(integrationFor(cap_atime, cap_astep)) + 500;
+    capture_best_stage = -1;
+    capture_failed_exposure = INFINITY;
+    capture_returning_to_best = false;
     busy = true;
-    applyCapture();
     last_store_sat = 0;
     strcpy(status_msg, "SETTLE");
     status_t0 = millis();
-    Serial.printf("#CAPTURE_START,stage=S%u,T=%.2fms,gain=%s,estimate_ms=%lu\n",
-                  cap_stage + 1, integrationFor(cap_atime, cap_astep), gainLabel(cap_gain),
-                  (unsigned long)capture_estimate_ms);
+    if (!armCapture()) return;
+    Serial.printf("#CAPTURE_START,mode=%s,stage=S%u,T=%.2fms,gain=%s,attempt_timeout_ms=%lu\n",
+                  auto_exposure ? "auto" : "manual", cap_stage + 1,
+                  integrationFor(cap_atime, cap_astep), gainLabel(cap_gain),
+                  (unsigned long)capture_attempt_timeout_ms);
 }
 
 static void startStream(uint16_t n) {
@@ -665,16 +824,10 @@ static void startStream(uint16_t n) {
 }
 
 static void onMonitorFrame() {
-    if (capture_active) {
-        if (millis() < capture_ready_ms) return;
-        if (frame_seq <= capture_frame_seq) return;
-        capture_frame_seq = frame_seq;
-        handleCaptureFrame();
-        return;
-    }
-
     mon_peak = channelPeak();
     mon_fullscale = fullscaleFor(mon_atime, mon_astep);
+    monitor_fresh = true;
+    monitor_frame_available = true;
 
     if (stream_remaining > 0) {
         char row[512];
@@ -687,7 +840,7 @@ static void onMonitorFrame() {
 
     updateCaptureStage();
     mon_frame_count++;
-    if (mon_frame_count >= 4) {
+    if (mon_frame_count >= 2) {
         mon_frame_count = 0;
         autoGainMonitor();
     }
@@ -741,11 +894,18 @@ static void clearSamples() {
     sample_count = 0;
     next_id = 1;
     cursor_idx = 0;
+    inference_sample = 0;
     Serial.println("#CLEARED");
 }
 
 static void handleCommand(String line) {
     line.trim();
+    if ((capture_active || stream_remaining) &&
+        (line.startsWith("AE ") || line.startsWith("T ") || line.startsWith("G ") ||
+         line == "A" || line == "CLEAR" || line == "EXPORT" || line.startsWith("P "))) {
+        Serial.println("#ERROR,code=SENSOR_BUSY");
+        return;
+    }
     if (line == "I") {
         printInfo();
     } else if (line == "STATE") {
@@ -758,6 +918,9 @@ static void handleCommand(String line) {
         ESP.restart();
     } else if (line == "AE 0" || line == "AE 1") {
         auto_exposure = (line == "AE 1");
+        monitor_frame_available = false;
+        stage_candidate_count = 0;
+        setStage(0);
         applyMonitor();
         printInfo();
     } else if (line.startsWith("T ")) {
@@ -788,6 +951,8 @@ static void handleCommand(String line) {
         Serial.println("#AGC_REQUEST");
     } else if (line == "S") {
         startCapture();
+    } else if (line.startsWith("P ")) {
+        printPhysicalSpectrum((uint32_t)line.substring(2).toInt());
     } else if (line.startsWith("V")) {
         printSample((uint32_t)line.substring(1).toInt());
     } else if (line.startsWith("R")) {
@@ -810,10 +975,11 @@ static void drawBusy(U8G2& u) {
     u.drawStr(0, 10, "BUSY");
     u.setFont(u8g2_font_5x8_tf);
     u.drawStr(0, 26, status_msg);
-    snprintf(buf, sizeof(buf), "%.1fs/%.1fs", (float)elapsed / 1000.0f,
-             (float)capture_estimate_ms / 1000.0f);
+    snprintf(buf, sizeof(buf), "ELAPSED %.1fs", (float)elapsed / 1000.0f);
     u.drawStr(0, 40, buf);
-    u.drawStr(0, 63, "PLEASE WAIT");
+    snprintf(buf, sizeof(buf), "T %.2fms TRY %u", integrationFor(cap_atime, cap_astep),
+             capture_attempt + 1);
+    u.drawStr(0, 58, buf);
 }
 
 static void drawFlash(U8G2& u) {
@@ -829,27 +995,28 @@ static void drawPageA(U8G2& u) {
         return;
     }
     u.setFont(u8g2_font_5x8_tf);
-    snprintf(buf, sizeof(buf), "TCS3448 S%u/%u", cap_stage + 1, CAPTURE_STAGE_COUNT);
+    snprintf(buf, sizeof(buf), "%s N:%lu LAST:%lu", auto_exposure ? "AUTO" : "MAN",
+             (unsigned long)sample_count, (unsigned long)(sample_count ? next_id - 1 : 0));
     u.drawStr(0, 8, buf);
-    snprintf(buf, sizeof(buf), "M%.0f %s pk:%u/%lu",
+    snprintf(buf, sizeof(buf), "T%.2f %s PK:%u",
              integrationFor(mon_atime, mon_astep), gainLabel(mon_gain),
-             mon_peak, (unsigned long)mon_fullscale);
+             monitor_fresh ? mon_peak : 0);
     u.drawStr(0, 18, buf);
-    snprintf(buf, sizeof(buf), "C:S%u %.0fms %s", cap_stage + 1,
-             integrationFor(cap_atime, cap_astep), gainLabel(cap_gain));
+    const char* quality = !exposure_ready ? "CONFIG ERR" :
+                          !monitor_fresh ? "WAIT FRAME" :
+                          (last_sat || last_asat || last_dsat) ? "SAT - LOWER G/T" :
+                          mon_peak == 0 ? "ZERO SIGNAL" : "FRAME OK";
+    snprintf(buf, sizeof(buf), "%s", quality);
     u.drawStr(0, 28, buf);
-    snprintf(buf, sizeof(buf), "N:%lu %s%s", (unsigned long)sample_count,
-             status_msg, last_store_sat ? " OVR" : "");
-    u.drawStr(0, 38, buf);
+    u.drawStr(0, 39, "K1:S K2:- K3:+ K4:T");
+    u.drawStr(0, 48, "K5:AUTO K6:LIST");
 
     uint16_t peak = channelPeak();
     for (uint8_t i = 0; i < 13; i++) {
-        int h = (peak > 0) ? ((int)last_ch[i] * 16 / peak) : 0;
-        if (h < 1 && last_ch[i] > 0) h = 1;
-        u.drawBox(2 + i * 9, 60 - h, 8, h);
+        int h = (monitor_fresh && peak > 0) ? ((int)last_ch[i] * 9 / peak) : 0;
+        if (h > 0) u.drawBox(2 + i * 9, 60 - h, 8, h);
     }
     u.drawHLine(0, 61, 128);
-    u.drawStr(0, 63, "K1:S K6:PAGE");
     drawFlash(u);
 }
 
@@ -884,7 +1051,8 @@ static void drawSampleDetail(U8G2& u) {
 static const char* curveLabel(uint8_t model) {
     if (model == 0) return "PCA";
     if (model == 1) return "PCA+Ridge";
-    return "PCA+MLP";
+    if (model == 2) return "PCA+MLP";
+    return "R3 11CH";
 }
 
 static void drawCurvePage(U8G2& u) {
@@ -895,10 +1063,12 @@ static void drawCurvePage(U8G2& u) {
         u.drawStr(0, 63, "K6:BACK");
         return;
     }
-    uint8_t model = (uint8_t)pb_view - PB_PCA;
-    if (!inference_ok || inference_sample != sample_ids[cursor_idx] || inference_model != model) {
+    uint8_t model = pb_view == PB_R3 ? 3 : (uint8_t)pb_view - PB_PCA;
+    if (inference_sample != sample_ids[cursor_idx] || inference_model != model) {
         StoredSample sample;
         inference_ok = false;
+        inference_sample = sample_ids[cursor_idx];
+        inference_model = model;
         if (readSample(sample_ids[cursor_idx], &sample)) {
             computeInference(model, sample);
         }
@@ -908,7 +1078,7 @@ static void drawCurvePage(U8G2& u) {
              (unsigned long)sample_ids[cursor_idx]);
     u.drawStr(0, 8, buf);
     if (!inference_ok) {
-        u.drawStr(0, 30, "INFERENCE ERROR");
+        u.drawStr(0, 30, "NO VALID SPECTRUM");
         u.drawStr(0, 63, "K1:NEXT K6:BACK");
         return;
     }
@@ -924,8 +1094,9 @@ static void drawCurvePage(U8G2& u) {
         if (y1 > 49) y1 = 49;
         u.drawLine(x0, y0, x1, y1);
     }
-    snprintf(buf, sizeof(buf), "PK%unm K1:NEXT K6:BACK", inference_peak_nm);
-    u.drawStr(0, 63, buf);
+    snprintf(buf, sizeof(buf), "400  PK:%unm    780", inference_peak_nm);
+    u.drawStr(0, 56, buf);
+    u.drawStr(0, 63, model == 3 ? "K1:NEXT K6:MEASURE" : "K1:NEXT K6:BACK");
 }
 
 static void drawPageB(U8G2& u) {
@@ -938,7 +1109,7 @@ static void drawPageB(U8G2& u) {
         drawSampleDetail(u);
         return;
     }
-    if (pb_view >= PB_PCA) {
+    if (pb_view >= PB_R3) {
         drawCurvePage(u);
         return;
     }
@@ -995,11 +1166,15 @@ static void handleButtons(uint8_t pressed) {
             case PB_DETAIL:
                 if (pressed & (1 << 0)) {
                     if (n > 0) {
-                        pb_view = PB_PCA;
+                        pb_view = PB_R3;
                         inference_ok = false;
                     }
                 }
                 if (pressed & (1 << 5)) pb_view = PB_LIST;
+                break;
+            case PB_R3:
+                if (pressed & (1 << 0)) pb_view = PB_PCA;
+                if (pressed & (1 << 5)) page_b = false;
                 break;
             case PB_PCA:
                 if (pressed & (1 << 0)) {
@@ -1022,7 +1197,38 @@ static void handleButtons(uint8_t pressed) {
         return;
     }
 
-    if (pressed & (1 << 0)) startCapture();
+    if (stream_remaining == 0) {
+        if (pressed & (1 << 0)) {
+            startCapture();
+            return;
+        }
+        if (pressed & (1 << 4)) {
+            auto_exposure = !auto_exposure;
+            monitor_frame_available = false;
+            stage_candidate_count = 0;
+            setStage(0);
+            applyMonitor();
+        }
+        if (!auto_exposure) {
+            bool changed = false;
+            if ((pressed & (1 << 1)) && mon_gain > 0) {
+                --mon_gain;
+                changed = true;
+            }
+            if ((pressed & (1 << 2)) && mon_gain < GAIN_MAX) {
+                ++mon_gain;
+                changed = true;
+            }
+            if (pressed & (1 << 3)) {
+                size_t i = 0;
+                while (i < sizeof(FIELD_ATIMES) && FIELD_ATIMES[i] != mon_atime) ++i;
+                mon_atime = FIELD_ATIMES[i == sizeof(FIELD_ATIMES) ? 0 : (i + 1) % sizeof(FIELD_ATIMES)];
+                mon_astep = 999;
+                changed = true;
+            }
+            if (changed) applyMonitor();
+        }
+    }
     if (pressed & (1 << 5)) {
         page_b = true;
         pb_view = PB_LIST;
@@ -1035,7 +1241,7 @@ void setup() {
     Serial.begin(115200);
     delay(500);
 
-    if (!SPIFFS.begin(true)) Serial.println("#ERROR,code=SPIFFS_MOUNT");
+    if (!SPIFFS.begin(false)) Serial.println("#ERROR,code=SPIFFS_MOUNT");
     scanSamples();
 
     dev.operate_mode = TCS3448_OPERAT_MODE_PON | TCS3448_OPERAT_MODE_ALS_EN;
@@ -1049,7 +1255,13 @@ void setup() {
     if (sensor_ok) sensor_ok = tcs.getID();
     if (!sensor_ok) Serial.println("#ERROR,code=SENSOR_INIT");
 
-    if (sensor_ok) applyMonitor();
+    if (sensor_ok) {
+        delay(150);
+        for (uint8_t attempt = 0; attempt < 3; ++attempt) {
+            if (applyMonitor()) break;
+            delay(150);
+        }
+    }
     printInfo();
     buttons.begin(BTN_PINS);
     oled.begin(OLED_SCK, OLED_MOSI, OLED_CS, OLED_DC, OLED_RES);
@@ -1078,19 +1290,13 @@ void loop() {
         handleButtons(pressed);
     }
 
-    if (capture_active && (millis() - capture_t0) > (capture_estimate_ms * 2 + 3000)) {
+    if (capture_active && millis() - capture_attempt_t0 > capture_attempt_timeout_ms) {
         failCapture("CAPTURE_TIMEOUT");
     }
 
     if (pollSensor()) {
-        if (capture_active) {
-            if (millis() >= capture_ready_ms && frame_seq > capture_frame_seq) {
-                capture_frame_seq = frame_seq;
-                handleCaptureFrame();
-            }
-        } else {
-            onMonitorFrame();
-        }
+        if (capture_active) handleCaptureFrame();
+        else onMonitorFrame();
     }
 
     static uint32_t render_t0 = 0;

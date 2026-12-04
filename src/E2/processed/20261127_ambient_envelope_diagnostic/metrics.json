@@ -1,0 +1,53 @@
+{
+  "status": "exploratory; reference pairing unverified; S00123 dsat=1",
+  "settings": {
+    "sigma_nm": 20.0,
+    "wide_peak_search_nm": [
+      500,
+      680
+    ],
+    "band_share_denominator_nm": [
+      400,
+      780
+    ],
+    "regularization": 0.03
+  },
+  "led_reference": {
+    "wide_peak_nm": 580,
+    "band_600_780_share_percent": 28.568580962840418
+  },
+  "real_reconstruction": {
+    "wide_peak_nm": 547,
+    "band_600_780_share_percent": 25.707974570278015
+  },
+  "cases": {
+    "144715": {
+      "target": {
+        "wide_peak_nm": 548,
+        "band_600_780_share_percent": 25.524694375906382
+      },
+      "ideal": {
+        "wide_peak_nm": 548,
+        "band_600_780_share_percent": 24.654013617840654
+      },
+      "ideal_rel_l2": 0.10207482213727585,
+      "real_rel_l2": 0.10201324094548704,
+      "led_template_rel_l2": 0.16169449855911047,
+      "r3_channel_forward_rel_l2": 0.06083177365480231
+    },
+    "145719": {
+      "target": {
+        "wide_peak_nm": 548,
+        "band_600_780_share_percent": 25.270050798906247
+      },
+      "ideal": {
+        "wide_peak_nm": 548,
+        "band_600_780_share_percent": 24.37457082556279
+      },
+      "ideal_rel_l2": 0.10308570524131193,
+      "real_rel_l2": 0.09383514226520476,
+      "led_template_rel_l2": 0.1609638825211241,
+      "r3_channel_forward_rel_l2": 0.056869142509248786
+    }
+  }
+}

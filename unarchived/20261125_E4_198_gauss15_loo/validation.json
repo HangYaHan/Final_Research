@@ -1,0 +1,29 @@
+{
+  "n_pairs": 198,
+  "n_rows": 2772,
+  "n_samples_per_method": 198,
+  "nonfinite_rows": 0,
+  "smooth_recompute_max_abs_diff": 0.0,
+  "sigma_nm": 15.0,
+  "selected_bspline": {
+    "n_basis": 12,
+    "lambda": 0.0,
+    "loo_rel_l2_median": 0.2672472361848463
+  },
+  "methods": [
+    "PCA+OLS",
+    "PCA+Ridge",
+    "PCA+MLP",
+    "PCA+XGBoost",
+    "BSpline+Ridge",
+    "BSpline+MLP"
+  ],
+  "seeds": [
+    20261125,
+    20261126,
+    20261127,
+    20261128,
+    20261129
+  ],
+  "note": "LOO predictions come from per-fold models; examples are not one model."
+}

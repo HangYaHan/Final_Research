@@ -1,0 +1,628 @@
+{
+  "status": "exploratory; same-day data used for diagnosis, not independent validation",
+  "fallback_when_peak_rejected": "current OLED output",
+  "thresholds": {
+    "minimum_in_sample_rel_l2_gain": 0.003,
+    "held_channel_relative_gain": 0.1,
+    "minimum_supported_channel_omissions": 9,
+    "minimum_narrow_area_share": 0.02
+  },
+  "samples": {
+    "LED A": {
+      "tcs": "src/G0/raw/20261127_184348_G0_LED_formal_A_round1/A_round1_frames.csv",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185211.csv",
+      "gate": {
+        "accepted_peak": true,
+        "candidate_nm": 450,
+        "candidate_sigma_nm": 6,
+        "channel_rel_l2_without_peak": 0.011147973761681543,
+        "channel_rel_l2_with_peak": 0.0026030842556780853,
+        "held_channel_rel_l2_without_peak": 0.04416416422109899,
+        "held_channel_rel_l2_with_peak": 0.03353996766425242,
+        "positive_peak_in_channel_omissions": 10,
+        "narrow_component_area_share": 0.04605918740095655
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 624,
+          "blue_window_max_nm": 451,
+          "blue_to_broad_ratio": 0.36610204929062046,
+          "distinctive_peaks_nm": [
+            451,
+            624
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.09021789931553248,
+          "main_peak_nm": 625,
+          "blue_window_max_nm": 466,
+          "blue_to_broad_ratio": 0.24115780382810387,
+          "distinctive_peaks_nm": [
+            625
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.06785922097118316,
+          "main_peak_nm": 626,
+          "blue_window_max_nm": 459,
+          "blue_to_broad_ratio": 0.3377053365929547,
+          "distinctive_peaks_nm": [
+            459,
+            626
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.07692129642340828,
+          "main_peak_nm": 628,
+          "blue_window_max_nm": 450,
+          "blue_to_broad_ratio": 0.5255726269396762,
+          "distinctive_peaks_nm": [
+            450,
+            628
+          ]
+        }
+      }
+    },
+    "LED B": {
+      "tcs": "src/G0/raw/20261127_184510_G0_LED_formal_B_round1/B_round1_frames.csv",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185425.csv",
+      "gate": {
+        "accepted_peak": true,
+        "candidate_nm": 450,
+        "candidate_sigma_nm": 6,
+        "channel_rel_l2_without_peak": 0.021305014025183297,
+        "channel_rel_l2_with_peak": 0.002248452444573636,
+        "held_channel_rel_l2_without_peak": 0.0646910622209767,
+        "held_channel_rel_l2_with_peak": 0.025433552013182294,
+        "positive_peak_in_channel_omissions": 11,
+        "narrow_component_area_share": 0.08887262420990383
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 614,
+          "blue_window_max_nm": 450,
+          "blue_to_broad_ratio": 0.8529836264348339,
+          "distinctive_peaks_nm": [
+            450,
+            614
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.12916959708191925,
+          "main_peak_nm": 612,
+          "blue_window_max_nm": 462,
+          "blue_to_broad_ratio": 0.5000276039745365,
+          "distinctive_peaks_nm": [
+            612
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.11542444133017371,
+          "main_peak_nm": 608,
+          "blue_window_max_nm": 457,
+          "blue_to_broad_ratio": 0.7545844860604245,
+          "distinctive_peaks_nm": [
+            457,
+            529,
+            608
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.20704763740546908,
+          "main_peak_nm": 450,
+          "blue_window_max_nm": 450,
+          "blue_to_broad_ratio": 1.253153899327052,
+          "distinctive_peaks_nm": [
+            450,
+            617
+          ]
+        }
+      }
+    },
+    "LED C": {
+      "tcs": "src/G0/raw/20261127_184716_G0_LED_formal_C_round1/C_round1_frames.csv",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-185543.csv",
+      "gate": {
+        "accepted_peak": true,
+        "candidate_nm": 450,
+        "candidate_sigma_nm": 6,
+        "channel_rel_l2_without_peak": 0.04062593865757803,
+        "channel_rel_l2_with_peak": 0.002287855780398293,
+        "held_channel_rel_l2_without_peak": 0.11710993135386037,
+        "held_channel_rel_l2_with_peak": 0.028751627410076808,
+        "positive_peak_in_channel_omissions": 11,
+        "narrow_component_area_share": 0.1593125942443667
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 450,
+          "blue_window_max_nm": 450,
+          "blue_to_broad_ratio": 1.8064363330837916,
+          "distinctive_peaks_nm": [
+            450,
+            558
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.7452406667778775,
+          "main_peak_nm": 540,
+          "blue_window_max_nm": 458,
+          "blue_to_broad_ratio": 0.9460378083578015,
+          "distinctive_peaks_nm": [
+            458,
+            540
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.26853967888380487,
+          "main_peak_nm": 456,
+          "blue_window_max_nm": 456,
+          "blue_to_broad_ratio": 1.2667403175552163,
+          "distinctive_peaks_nm": [
+            456,
+            528,
+            598
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.3359190944442356,
+          "main_peak_nm": 450,
+          "blue_window_max_nm": 450,
+          "blue_to_broad_ratio": 2.6924525653534377,
+          "distinctive_peaks_nm": [
+            450,
+            551
+          ]
+        }
+      }
+    },
+    "S00124": {
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00124.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165623.csv",
+      "gate": {
+        "accepted_peak": false,
+        "candidate_nm": 470,
+        "candidate_sigma_nm": 9,
+        "channel_rel_l2_without_peak": 0.00457412970698666,
+        "channel_rel_l2_with_peak": 0.0022548212893971327,
+        "held_channel_rel_l2_without_peak": 0.029411975356329965,
+        "held_channel_rel_l2_with_peak": 0.027376272666317873,
+        "positive_peak_in_channel_omissions": 11,
+        "narrow_component_area_share": 0.029317305427972094
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 494,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9834449236967137,
+          "distinctive_peaks_nm": [
+            494,
+            678,
+            709,
+            748
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.12726264660456496,
+          "main_peak_nm": 496,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9581101959517044,
+          "distinctive_peaks_nm": [
+            496
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.12159938740300774,
+          "main_peak_nm": 484,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 1.0158954193903305,
+          "distinctive_peaks_nm": [
+            484,
+            655
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.12726264660456496,
+          "main_peak_nm": 496,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9581101959517044,
+          "distinctive_peaks_nm": [
+            496
+          ]
+        }
+      }
+    },
+    "S00125": {
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00125.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165643.csv",
+      "gate": {
+        "accepted_peak": false,
+        "candidate_nm": 470,
+        "candidate_sigma_nm": 9,
+        "channel_rel_l2_without_peak": 0.004196128870150218,
+        "channel_rel_l2_with_peak": 0.0019536206483877546,
+        "held_channel_rel_l2_without_peak": 0.03159029492060222,
+        "held_channel_rel_l2_with_peak": 0.027986521063976855,
+        "positive_peak_in_channel_omissions": 11,
+        "narrow_component_area_share": 0.027228621916921977
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 494,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9995938630166835,
+          "distinctive_peaks_nm": [
+            494,
+            678,
+            709,
+            747
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.13046074035661115,
+          "main_peak_nm": 495,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9630041300322377,
+          "distinctive_peaks_nm": [
+            495
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.11662911441336572,
+          "main_peak_nm": 483,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 1.0227381919502592,
+          "distinctive_peaks_nm": [
+            483,
+            654
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.13046074035661115,
+          "main_peak_nm": 495,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9630041300322377,
+          "distinctive_peaks_nm": [
+            495
+          ]
+        }
+      }
+    },
+    "S00126": {
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00126.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165706.csv",
+      "gate": {
+        "accepted_peak": false,
+        "candidate_nm": 460,
+        "candidate_sigma_nm": 6,
+        "channel_rel_l2_without_peak": 0.00473776258232788,
+        "channel_rel_l2_with_peak": 0.0019086815551290724,
+        "held_channel_rel_l2_without_peak": 0.04952748417479626,
+        "held_channel_rel_l2_with_peak": 0.03773319042043841,
+        "positive_peak_in_channel_omissions": 8,
+        "narrow_component_area_share": 0.024225601814095884
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 449,
+          "blue_window_max_nm": 449,
+          "blue_to_broad_ratio": 1.048676987757678,
+          "distinctive_peaks_nm": [
+            449,
+            510
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.12598340167462202,
+          "main_peak_nm": 519,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9438221670729587,
+          "distinctive_peaks_nm": [
+            519
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.08706337256798408,
+          "main_peak_nm": 520,
+          "blue_window_max_nm": 462,
+          "blue_to_broad_ratio": 0.9357276327627195,
+          "distinctive_peaks_nm": [
+            520
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.12598340167462202,
+          "main_peak_nm": 519,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9438221670729587,
+          "distinctive_peaks_nm": [
+            519
+          ]
+        }
+      }
+    },
+    "S00127": {
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00127.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165744.csv",
+      "gate": {
+        "accepted_peak": true,
+        "candidate_nm": 460,
+        "candidate_sigma_nm": 9,
+        "channel_rel_l2_without_peak": 0.006251174182503989,
+        "channel_rel_l2_with_peak": 0.0016204039893115256,
+        "held_channel_rel_l2_without_peak": 0.0425023303045452,
+        "held_channel_rel_l2_with_peak": 0.023846877790662656,
+        "positive_peak_in_channel_omissions": 10,
+        "narrow_component_area_share": 0.0403135769513961
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 456,
+          "blue_window_max_nm": 456,
+          "blue_to_broad_ratio": 1.0990785253414874,
+          "distinctive_peaks_nm": [
+            456,
+            709,
+            747
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.14501986054794866,
+          "main_peak_nm": 487,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9957863920149086,
+          "distinctive_peaks_nm": [
+            487
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.10266991714394472,
+          "main_peak_nm": 468,
+          "blue_window_max_nm": 468,
+          "blue_to_broad_ratio": 1.069427089868314,
+          "distinctive_peaks_nm": [
+            468
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.1375777553783911,
+          "main_peak_nm": 461,
+          "blue_window_max_nm": 461,
+          "blue_to_broad_ratio": 1.2182573210299803,
+          "distinctive_peaks_nm": [
+            461
+          ]
+        }
+      }
+    },
+    "S00128": {
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00128.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165807.csv",
+      "gate": {
+        "accepted_peak": false,
+        "candidate_nm": 460,
+        "candidate_sigma_nm": 9,
+        "channel_rel_l2_without_peak": 0.004444356221401848,
+        "channel_rel_l2_with_peak": 0.002271763980057859,
+        "held_channel_rel_l2_without_peak": 0.04050812090682393,
+        "held_channel_rel_l2_with_peak": 0.01923161625209362,
+        "positive_peak_in_channel_omissions": 9,
+        "narrow_component_area_share": 0.025887967818779438
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 494,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9743029821775188,
+          "distinctive_peaks_nm": [
+            494,
+            745
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.09683756623568186,
+          "main_peak_nm": 502,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9479097517775815,
+          "distinctive_peaks_nm": [
+            502
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.08263338184516168,
+          "main_peak_nm": 508,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9561361007724003,
+          "distinctive_peaks_nm": [
+            508
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.09683756623568186,
+          "main_peak_nm": 502,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9479097517775815,
+          "distinctive_peaks_nm": [
+            502
+          ]
+        }
+      }
+    },
+    "S00129": {
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00129.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165905.csv",
+      "gate": {
+        "accepted_peak": true,
+        "candidate_nm": 450,
+        "candidate_sigma_nm": 6,
+        "channel_rel_l2_without_peak": 0.023867476536696106,
+        "channel_rel_l2_with_peak": 0.006157045514649156,
+        "held_channel_rel_l2_without_peak": 0.08099046007415653,
+        "held_channel_rel_l2_with_peak": 0.061892417655212625,
+        "positive_peak_in_channel_omissions": 10,
+        "narrow_component_area_share": 0.0964943920796269
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 449,
+          "blue_window_max_nm": 449,
+          "blue_to_broad_ratio": 1.5905078643157933,
+          "distinctive_peaks_nm": [
+            449,
+            534
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.4385021309607639,
+          "main_peak_nm": 455,
+          "blue_window_max_nm": 455,
+          "blue_to_broad_ratio": 1.1493409743192347,
+          "distinctive_peaks_nm": [
+            455,
+            533
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.1746148926620447,
+          "main_peak_nm": 454,
+          "blue_window_max_nm": 454,
+          "blue_to_broad_ratio": 1.3319635083519412,
+          "distinctive_peaks_nm": [
+            454,
+            526
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.2739577024055909,
+          "main_peak_nm": 450,
+          "blue_window_max_nm": 450,
+          "blue_to_broad_ratio": 2.2087350324407526,
+          "distinctive_peaks_nm": [
+            450,
+            535
+          ]
+        }
+      }
+    },
+    "S00130": {
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00130.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165917.csv",
+      "gate": {
+        "accepted_peak": true,
+        "candidate_nm": 460,
+        "candidate_sigma_nm": 6,
+        "channel_rel_l2_without_peak": 0.01609514866076691,
+        "channel_rel_l2_with_peak": 0.003463263220056452,
+        "held_channel_rel_l2_without_peak": 0.06418353784006225,
+        "held_channel_rel_l2_with_peak": 0.03282305413560114,
+        "positive_peak_in_channel_omissions": 10,
+        "narrow_component_area_share": 0.07993474608135696
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 450,
+          "blue_window_max_nm": 450,
+          "blue_to_broad_ratio": 1.2085425633544007,
+          "distinctive_peaks_nm": [
+            450
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.18346524779873782,
+          "main_peak_nm": 467,
+          "blue_window_max_nm": 467,
+          "blue_to_broad_ratio": 1.0790488233711415,
+          "distinctive_peaks_nm": [
+            467
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.13734710816284804,
+          "main_peak_nm": 460,
+          "blue_window_max_nm": 460,
+          "blue_to_broad_ratio": 1.2180470056999446,
+          "distinctive_peaks_nm": [
+            460
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.38473498217971336,
+          "main_peak_nm": 460,
+          "blue_window_max_nm": 460,
+          "blue_to_broad_ratio": 1.8907335480324723,
+          "distinctive_peaks_nm": [
+            460,
+            515
+          ]
+        }
+      }
+    },
+    "S00131": {
+      "tcs": "src/G0/raw/20261127_165230_G0_field_export/DATA/S00131.CSV",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-165956.csv",
+      "gate": {
+        "accepted_peak": false,
+        "candidate_nm": 470,
+        "candidate_sigma_nm": 9,
+        "channel_rel_l2_without_peak": 0.005443891729637145,
+        "channel_rel_l2_with_peak": 0.0031670782598318277,
+        "held_channel_rel_l2_without_peak": 0.033672266330346104,
+        "held_channel_rel_l2_with_peak": 0.039161374454192696,
+        "positive_peak_in_channel_omissions": 11,
+        "narrow_component_area_share": 0.03236017490671566
+      },
+      "spectra": {
+        "hpcs_raw": {
+          "raw_rel_l2": 0.0,
+          "main_peak_nm": 494,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 1.0016671120606695,
+          "distinctive_peaks_nm": [
+            494,
+            667,
+            709,
+            748
+          ]
+        },
+        "oled": {
+          "raw_rel_l2": 0.12666906929994304,
+          "main_peak_nm": 492,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9736741247613214,
+          "distinctive_peaks_nm": [
+            492
+          ]
+        },
+        "before_smoothing": {
+          "raw_rel_l2": 0.1247179911114195,
+          "main_peak_nm": 481,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 1.0337570744925182,
+          "distinctive_peaks_nm": [
+            481,
+            655
+          ]
+        },
+        "optional_peak": {
+          "raw_rel_l2": 0.12666906929994304,
+          "main_peak_nm": 492,
+          "blue_window_max_nm": 475,
+          "blue_to_broad_ratio": 0.9736741247613214,
+          "distinctive_peaks_nm": [
+            492
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "n": 8,
+  "pairing": "operator confirmed corresponding files; paired in ascending sample ID and HPCS filename time order",
+  "clock_sync_verified": false,
+  "scene_labels": "pending",
+  "alpha": 0.03,
+  "new_method_improved_pairs": 1,
+  "channel_peak_vs_lux_pearson": 0.991723974168839,
+  "medians": {
+    "forward_rel_l2": 0.02745709932728887,
+    "direct_measured_rel_l2": 0.06114680600228619,
+    "direct_ideal_rel_l2": 0.049250897664620055,
+    "latent_then_envelope_measured_rel_l2": 0.09130816533407718,
+    "latent_then_envelope_ideal_rel_l2": 0.008810140950740626
+  }
+}

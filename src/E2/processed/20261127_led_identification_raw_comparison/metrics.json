@@ -1,0 +1,81 @@
+{
+  "status": "illustrative only; operator confirmed A/B/C pairing and non-strict measurement conditions",
+  "scored_reference": "unsmoothed HPCS peak normalized from 400 to 780 nm",
+  "samples": [
+    {
+      "lamp": "A",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-183859.csv",
+      "tcs": "src/G0/raw/20261127_182114_G0_LED_identification_A_round1/A_round1_frames.csv",
+      "hpcs_lux": 5017.83,
+      "hpcs_cct": 2546.0,
+      "raw_hpcs_dominant_peak_nm": 624,
+      "latent_dominant_peak_nm": 630,
+      "oled_dominant_peak_nm": 626,
+      "raw_hpcs_peaks_nm": [
+        451,
+        624
+      ],
+      "latent_peaks_nm": [
+        458,
+        630
+      ],
+      "raw_target_rel_l2_latent": 0.05943360028912459,
+      "raw_target_rel_l2_oled": 0.09121301971996397,
+      "raw_target_rel_l2_ideal_latent": 0.042219591139677826,
+      "raw_target_rel_l2_hpcs_smoothed": 0.09818361068174254,
+      "envelope_target_rel_l2_oled": 0.019515814473759587,
+      "forward_rel_l2": 0.0103331153833761
+    },
+    {
+      "lamp": "B",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-183904.csv",
+      "tcs": "src/G0/raw/20261127_182254_G0_LED_identification_B_round1/B_round1_frames.csv",
+      "hpcs_lux": 7513.96,
+      "hpcs_cct": 3703.0,
+      "raw_hpcs_dominant_peak_nm": 619,
+      "latent_dominant_peak_nm": 605,
+      "oled_dominant_peak_nm": 612,
+      "raw_hpcs_peaks_nm": [
+        450,
+        619
+      ],
+      "latent_peaks_nm": [
+        457,
+        529,
+        605
+      ],
+      "raw_target_rel_l2_latent": 0.12425859227553784,
+      "raw_target_rel_l2_oled": 0.13887816907512407,
+      "raw_target_rel_l2_ideal_latent": 0.09533811839205314,
+      "raw_target_rel_l2_hpcs_smoothed": 0.14294139579920218,
+      "envelope_target_rel_l2_oled": 0.04661230546228587,
+      "forward_rel_l2": 0.019808498631709533
+    },
+    {
+      "lamp": "C",
+      "hpcs": "src/G0/raw/20261127_HPCS_bench_reference/reference/OHS-183909.csv",
+      "tcs": "src/G0/raw/20261127_182438_G0_LED_identification_C_round1/C_round1_frames.csv",
+      "hpcs_lux": 7818.99,
+      "hpcs_cct": 5325.0,
+      "raw_hpcs_dominant_peak_nm": 449,
+      "latent_dominant_peak_nm": 456,
+      "oled_dominant_peak_nm": 540,
+      "raw_hpcs_peaks_nm": [
+        449,
+        548
+      ],
+      "latent_peaks_nm": [
+        456,
+        528,
+        594
+      ],
+      "raw_target_rel_l2_latent": 0.31743277371462475,
+      "raw_target_rel_l2_oled": 0.7992009491186093,
+      "raw_target_rel_l2_ideal_latent": 0.3649335303992997,
+      "raw_target_rel_l2_hpcs_smoothed": 0.8387242862426312,
+      "envelope_target_rel_l2_oled": 0.05709054597518294,
+      "forward_rel_l2": 0.02223835605006791
+    }
+  ],
+  "usage": "qualitative illustration of spectral shape differences; exclude from formal performance, tuning and independent validation"
+}
